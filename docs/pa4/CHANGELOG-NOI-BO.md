@@ -39,6 +39,11 @@ Mỗi dòng: ngày · ai · đổi gì · vì sao (PhanCongPA4 §6). Đọc trư
 - **`tools/contract-check.mjs --only <file>`**: file không có ví dụ đăng nhập nay mượn ví dụ `POST …/login` của file khác, nên `{{token:…}}` chạy được khi kiểm từng file.
 - **Còn chờ:** route `/thanh-toan/ket-qua` và gỡ `/payments/test/:id` trong `App.jsx` khi Phúc push `client/src/pages/PaymentResultPage.jsx` (export default).
 
+## 11/12/2026 — Tuấn
+
+- **Phúc đã xác nhận (10/12):** `VNP_URL` là `https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html` (đã sửa ở `1e26488`); upload đọc bảng `jobs` chỉ để kiểm nhân viên được gán, Phúc giữ nguyên cột `booking_id, staff_id, work, status`; trang kết quả thanh toán là `client/src/pages/PaymentResultPage.jsx` (export default), route `/thanh-toan/ket-qua` — Phúc push rồi nhắn Tuấn nối `App.jsx`.
+- **Phúc lưu ý — Tuấn đã sửa file của Phúc:** `client/src/components/BookingPhotoGallery.jsx` đổi `<img>` của ảnh preview sang `<AuthImage className="preview-photo-card__image" …>` và `client/src/styles/customerFlow.css` thêm luật cho `.preview-photo-card__media > .auth-image` (giữ khung 3:2 khi đang tải/lỗi). Không đổi gì khác. Khi Phúc sửa Gallery tiếp thì pull trước để khỏi xung đột. `StaffPage.jsx` (danh sách "Ảnh vừa tải lên") vẫn chờ Phúc đổi sang `AuthImage`.
+
 ## 10/12/2026 — Phúc (Mở khóa Ngày 2)
 
 - **Các hàm dùng chung TN §5.2 đã triển khai thật (giữ nguyên chữ ký, mở khóa Minh làm R7 và `bookings/view.js`):**

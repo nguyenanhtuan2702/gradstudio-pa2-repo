@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ApiError } from '../api/apiClient.js'
 import { CUSTOMER_API_ENDPOINTS } from '../api/customerEndpoints.js'
 import { useAuth } from '../auth/useAuth.js'
+import AuthImage from './AuthImage.jsx'
 import { EmptyState } from './AsyncStates.jsx'
 import '../styles/customerFlow.css'
 
@@ -233,7 +234,8 @@ export default function BookingPhotoGallery({
                     className={`preview-photo-card${isSelected ? ' preview-photo-card--selected' : ''}`}
                   >
                     <figure className="preview-photo-card__media">
-                      <img
+                      <AuthImage
+                        className="preview-photo-card__image"
                         src={photo.url || '/assets/images/TotNghiep.jpg'}
                         alt={photo.alt || photo.title || `Ảnh preview ${photo.id}`}
                         loading="lazy"

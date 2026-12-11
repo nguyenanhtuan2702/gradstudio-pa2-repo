@@ -225,3 +225,13 @@ làm cho tôi phần ### 3.2. ĐẶNG HỒNG MINH — Hội thoại · trùng l�
 ````
 
 Phạm vi: tuân theo AGENTS.md và TN. Giữ app.js, schema, seed và module của Phúc/Tuấn. Ngoại lệ hỗ trợ client cần thiết: một dòng ProtectedRoute truyền authExpiredNotice sang LoginPage khi logout; không thay kiểm quyền, AuthContext hay apiClient.
+
+## Prompt 9 — Tuấn — S1/S4, R4 và AuthImage trong Booking Gallery (11/12/2026)
+
+**Công cụ:** Codex (ChatGPT Work Mode); kiểm lại bằng Claude Code (desktop, Claude Opus 5.5).
+
+Yêu cầu nguyên văn của người dùng:
+
+```text
+S1/S4 cho hội thoại, lịch và booking, Lỗi R4 “lịch bị chiếm sau khi nhận cọc” ,Dùng `AuthImage` trong Booking Gallery  ,làm các việc có thể làm được còn các việc còn chờ thì cứ đợi.
+```

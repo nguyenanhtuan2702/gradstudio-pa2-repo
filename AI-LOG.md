@@ -650,3 +650,22 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
   - Không thay đổi nội dung nghiệp vụ hoặc test trong lượt giải quyết này.
 - **Checked:** Không còn marker `<<<<<<<`, `=======`, `>>>>>>>` trong hai file; `git diff --check` không báo lỗi whitespace.
 - **Rejected:** Không xóa nội dung prompt của một phía; không thêm commit hoặc commit merge trong lượt xử lý này.
+
+### 2026-12-11 — Rà S1/S4, R4 và ảnh Booking Gallery — Tuấn
+
+- **Tool:** Codex (ChatGPT Work Mode); kiểm lại sau đó bằng Claude Code (desktop, Claude Opus 5.5).
+- **Request:** Prompt 9 trong `brief.md` — rà phạm vi S1/S4 hội thoại/lịch/booking, lỗi R4 lịch bị chiếm sau khi nhận cọc, tích hợp `AuthImage` trong Booking Gallery; làm phần sẵn sàng và để phần phụ thuộc thành viên khác chờ.
+- **Changed:**
+  - `BookingPhotoGallery.jsx` dùng `AuthImage` cho ảnh preview, để ảnh `/api/...` được tải kèm token; CSS giữ ảnh và trạng thái đang tải/lỗi trong khung gallery 3:2.
+  - Ghi prompt và kết quả task này vào hồ sơ PA#4.
+  - `BookingPhotoGallery.jsx` và `customerFlow.css` là file của Phúc (PhanCongPA4 §2): Tuấn sửa vì Gallery phải dùng `AuthImage` mới hiện được ảnh upload; đã ghi vào `docs/pa4/CHANGELOG-NOI-BO.md` để Phúc biết, không đổi gì khác trong file.
+  - S1/S4 và R4 đã có implementation/test trong commit pull mới: whitelist filter/sort và ownership cho conversations/bookings (`R2-conversations-bookings.test.js`), kiểm quyền/input clash check (`R1-scheduling.test.js`), các kiểm tra PATCH (`R7-booking-changes.test.js`), receive ownership (`R6-receive.test.js`), và recheck slot sau khi cọc (`bookings/service.js`, `R4-deposit-booking.test.js`). Không sửa những file này trong lượt hiện tại.
+- **Rejected:** Không sửa/bỏ qua/nới test; `git diff -- server/test` rỗng sau thay đổi. Không đổi contract, backend, seed, quyền sở hữu hay module đang chờ Phúc (Staff jobs và PaymentResultPage).
+- **Checked:**
+  - `client`: `npm run lint` exit 0; còn một cảnh báo có sẵn về `resultFor` không dùng trong `tests/mock-mode-regression.mjs`. `npm run build` thành công (61 modules).
+  - `git diff --check` sạch.
+  - Lần chạy đầu bằng Codex không xác minh được server: PostgreSQL tại `127.0.0.1:55432` từ chối kết nối vì Docker chưa chạy (5/91 pass, 86 lỗi kết nối).
+  - **Kiểm lại (Claude Code, 11/12):** bật Docker + `gradstudio-pg17`; trong `server/`: `npm ci --ignore-scripts` rồi `npm test` trên `gradstudio_test` → **91/91 pass** (gồm R4 "lịch bị chiếm sau khi nhận cọc", R1, R2, R6, R7). `git diff -- server/test` rỗng; các file test mới của Minh chỉ thêm dòng, không sửa test cũ.
+  - `contract-check --only` từng file trên seed mới: `01-auth`, `02-catalogue`, `03-chat`, `04-bookings`, `06-admin` không còn ví dụ FAIL; `05-staff` còn 8 FAIL (`/api/staff/jobs` → 404) và `07-payments` còn 9 FAIL (`PUT …/selection`, `POST …/payments/remaining` → 404) — endpoint của Phúc chưa làm.
+  - Trình duyệt với API thật: `tuan` upload một JPEG vào `GS-1001`, `customer2` mở `/bookings/GS-1001` → ảnh upload hiện qua `AuthImage` (`blob:`), 3 ảnh mẫu `/assets` hiện bình thường, khung 3:2 giữ đúng.
+- **Giới hạn còn lại:** Chờ Phúc hoàn tất Staff jobs, `selection`, `payments/remaining` và PaymentResultPage. Chưa xem trạng thái lỗi của `AuthImage` trong Gallery trên giao diện (đã kiểm ở component riêng ngày 10/12).
