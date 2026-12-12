@@ -56,3 +56,38 @@ export async function listActiveForBooking(db, bookingId) {
     emailStatus: row.email_status,
   }))
 }
+
+export async function claimDueReminders(db, now) {
+  const { rows } = await db.query(
+    `SELECT r.id, r.booking_id, r.title, r.body, r.recipient
+       FROM reminders r
+       JOIN bookings b ON b.id = r.booking_id
+      WHERE r.email_status = 'Chờ gửi'
+        AND r.superseded = false
+        AND b.status <> 'Đã hủy'
+        AND r.scheduled_at <= $1
+      ORDER BY r.scheduled_at ASC, r.id ASC
+      FOR UPDATE OF r SKIP LOCKED`,
+    [now],
+  )
+  return rows
+}
+
+export async function markReminderSent(db, id, sentAt) {
+  await db.query(
+    `UPDATE reminders
+        SET email_status = 'Đã gửi',
+            sent_at = $2
+      WHERE id = $1`,
+    [id, sentAt],
+  )
+}
+
+export async function markReminderFailed(db, id) {
+  await db.query(
+    `UPDATE reminders
+        SET email_status = 'Gửi lỗi'
+      WHERE id = $1`,
+    [id],
+  )
+}

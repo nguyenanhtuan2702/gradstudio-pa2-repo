@@ -1,12 +1,17 @@
 // reminders.service (TN §2.8, §5.2). Owner: Phúc.
 import { getSettings } from '../admin/repo.js'
-import { studioInstant } from '../clock.js'
+import { appNow, realNow, studioInstant } from '../clock.js'
 import { config } from '../config.js'
+import { withTx } from '../db/tx.js'
 import { formatRange, toHHMM } from '../http/timeRange.js'
+import { sendReminderEmail } from './mailer.js'
 import {
+  claimDueReminders,
   countAllForBooking,
   insertReminder,
   listActiveForBooking,
+  markReminderFailed,
+  markReminderSent,
   supersedePendingForBooking,
 } from './repo.js'
 
@@ -73,7 +78,28 @@ export async function listForBooking(db, bookingId) {
   return listActiveForBooking(db, bookingId)
 }
 
-// Sends every due reminder once (scheduledAt ≤ appNow()); full R9 implementation lands on Day 3.
+// Sends every due reminder once (scheduledAt ≤ appNow()); used by `npm run reminders`.
 export async function runDueReminders() {
-  return { sent: 0, failed: 0 }
+  return withTx(async (db) => {
+    const due = await claimDueReminders(db, appNow())
+    let sent = 0
+    let failed = 0
+
+    for (const reminder of due) {
+      const subject = `[${config.studio.name}] ${reminder.title} — ${reminder.booking_id}`
+      const locationLine = config.studio.address ? `\nĐịa điểm: ${config.studio.address}` : ''
+      const text = `${reminder.body}${locationLine}`
+
+      try {
+        await sendReminderEmail({ to: reminder.recipient, subject, text })
+        await markReminderSent(db, reminder.id, realNow())
+        sent++
+      } catch {
+        await markReminderFailed(db, reminder.id)
+        failed++
+      }
+    }
+
+    return { sent, failed }
+  })
 }
