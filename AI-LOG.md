@@ -669,3 +669,22 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
   - `contract-check --only` từng file trên seed mới: `01-auth`, `02-catalogue`, `03-chat`, `04-bookings`, `06-admin` không còn ví dụ FAIL; `05-staff` còn 8 FAIL (`/api/staff/jobs` → 404) và `07-payments` còn 9 FAIL (`PUT …/selection`, `POST …/payments/remaining` → 404) — endpoint của Phúc chưa làm.
   - Trình duyệt với API thật: `tuan` upload một JPEG vào `GS-1001`, `customer2` mở `/bookings/GS-1001` → ảnh upload hiện qua `AuthImage` (`blob:`), 3 ảnh mẫu `/assets` hiện bình thường, khung 3:2 giữ đúng.
 - **Giới hạn còn lại:** Chờ Phúc hoàn tất Staff jobs, `selection`, `payments/remaining` và PaymentResultPage. Chưa xem trạng thái lỗi của `AuthImage` trong Gallery trên giao diện (đã kiểm ở component riêng ngày 10/12).
+
+### 2026-12-12 — Ngày 3: Staff Jobs (`G8`), Email nhắc lịch (`R9`) & `PaymentResultPage.jsx` — Phúc
+
+- **Tool:** Antigravity (Google DeepMind, model Gemini 4 Neon (High)); Node.js `v22.17.1`; PostgreSQL 17 (`gradstudio-pg17`) + Mailpit (`gradstudio-mailpit`).
+- **Request:** Prompt 10 trong `brief.md` — kéo `origin/main` mới nhất (đã có `checkSlot` của Minh và `AuthImage` của Tuấn), làm phần Ngày 3 của Phúc theo quy trình TDD Đỏ → Xanh và bàn giao `PaymentResultPage.jsx` cho Tuấn.
+- **Changed (theo thứ tự commit):**
+  - `4279b6f` `test(G8)`: thêm `server/test/G8-staff-jobs.test.js` (4 test: `GET /api/staff/jobs` chỉ trả việc của người gọi kèm `bookingStatus`/`locked`/`lockReason`; `PATCH` chuyển 3 trạng thái theo thứ tự bất kỳ; đủ luật khóa `409` cho `Đã hủy`, `Hoàn thành`, đã trả 70%, đang có khoản 70% chờ còn hạn [B9.1], chỉnh ảnh trước 70%, `finalFileLink`; `S4` cross-staff 403 `"Nhân viên không được phân công công việc này."` và role khác 403). Chạy trước code: **0/4 PASS** (đỏ đúng lý do `404`).
+  - `b20e991` `feat(G8)`: triển khai `server/src/jobs/{repo,service,routes}.js` (dùng `expireStalePending` + `findPending` từ `payments/repo.js` để kiểm khoản 70% còn hạn theo giờ `+07:00`). `G8-staff-jobs.test.js`: **4/4 PASS**.
+  - `4b47361` `test(R9)`: thêm `server/test/R9-reminders.test.js` (6 test với SMTP giả bằng `node:net`: gửi thư đến hạn có mã/ngày/giờ/phòng + chạy lại không gửi thêm; nhắc tương lai giữ nguyên; booking hủy không gửi; `rebuildFor` superseding nhắc `Chờ gửi` và gửi thêm khi nhắc cũ `Đã gửi`; lỗi SMTP ghi `Gửi lỗi` không tự thử lại; CLI `src/reminders/cli.js` thoát 0 và in `Reminders: 1 sent, 0 failed.`). Chạy trước code: **1/6 PASS, 5/6 FAIL** (đỏ vì stub trả `{ sent: 0, failed: 0 }`).
+  - `2df67cb` `feat(R9)`: thêm `server/src/reminders/mailer.js` (`nodemailer` đọc `config.smtp`) và triển khai `claimDueReminders`/`markReminderSent`/`markReminderFailed` (`appNow()`, `FOR UPDATE OF r SKIP LOCKED`, `realNow()` cho `sent_at`) trong `server/src/reminders/{repo,service}.js`. `R9-reminders.test.js`: **6/6 PASS**.
+  - `242708b` `feat(client)`: tạo `client/src/pages/PaymentResultPage.jsx` (`export default`) đọc query `vnp_*`, trích mã booking từ `vnp_OrderInfo`, gọi `POST /api/bookings/:id/payments/confirm` một lần (chống gọi lặp StrictMode) và hiện kết quả/lỗi kèm nút quay về booking.
+- **Lưu ý thiết kế/kỹ thuật đã áp dụng để tránh lỗi:**
+  - Trong `R9-reminders.test.js`, trì hoãn `import('../src/reminders/service.js')` sang sau `startApp({ env: { SMTP_PORT } })` trong `before()` để `src/config.js` đọc đúng cổng SMTP giả của từng file test (vì ES module static import chạy trước `before()`).
+  - Trong `PaymentResultPage.jsx`, dùng `useRef` lưu khóa `bookingId|vnp_TxnRef|vnp_SecureHash` để tránh React StrictMode gọi `confirm` hai lần khi render dev.
+- **Rejected:** `git diff -- server/test` rỗng sau mọi commit `feat`. Không sửa `server/src/app.js`, `config.js`, `fulfilment/*` (Minh đã nối `receive`), `client/src/App.jsx` (chờ Tuấn gắn route), hay test/file của Minh và Tuấn.
+- **Checked:**
+  - `npm test` trên `gradstudio_test` (tuần tự, offline): **101/101 PASS, 0 FAIL, 0 SKIP** (~50 s), gồm đủ `ADMIN`, `APP`, `AUTH`, `CAT`, `G8` (4/4), `R1`, `R2`, `R3`, `R4` (4/4 — xanh sau khi Minh giao `checkSlot`), `R6`, `R7`, `R8` (7/7), `R9` (6/6), `S2`, `S3`, `S5`, `SEED`.
+  - Mailpit smoke test trên `gradstudio` (`npm run seed` → `npm run reminders` → `npm run reminders`): lần 1 `Reminders: 1 sent, 0 failed.` (nhận đúng 1 thư `GS-1001` cho `customer2@gradstudio.test` trong Mailpit `http://127.0.0.1:8025`); lần 2 `Reminders: 0 sent, 0 failed.`.
+  - `client`: `npm run lint` exit 0 (còn 1 cảnh báo `resultFor` có sẵn từ PA#3), `npm run build` exit 0 (61 modules).

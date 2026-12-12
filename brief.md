@@ -235,3 +235,25 @@ Yêu cầu nguyên văn của người dùng:
 ```text
 S1/S4 cho hội thoại, lịch và booking, Lỗi R4 “lịch bị chiếm sau khi nhận cọc” ,Dùng `AuthImage` trong Booking Gallery  ,làm các việc có thể làm được còn các việc còn chờ thì cứ đợi.
 ```
+
+---
+
+## Prompt 10 — Phúc — Ngày 3 PA#4 (12/12/2026)
+
+**Công cụ:** Antigravity (Google DeepMind).
+
+Yêu cầu nguyên văn:
+
+> /plan thực hiện công việc ngày 3 nhưng lên cho tôi plan trước
+> 1. duyệt kế hoạch
+> 2. đã bật docker desktop
+
+Phạm vi áp dụng theo `PhanCongPA4.md` §3.1, §4 (dòng N3 của Phúc) và Prompt khung ở mục 0:
+
+```text
+Nhiệm vụ: Ngày 3 của Phúc — (1) G8/S4 GET/PATCH /api/staff/jobs (3 trạng thái đóng, mọi luật khóa TN §2.7, booking hủy vẫn hiện + khóa);
+(2) R9 reminders/mailer.js + runDueReminders() + CLI npm run reminders (appNow(), FOR UPDATE SKIP LOCKED, nodemailer qua Mailpit/SMTP giả);
+(3) tạo client/src/pages/PaymentResultPage.jsx (export default) cho route /thanh-toan/ket-qua để bàn giao Tuấn gắn App.jsx.
+Phạm vi file: server/test/G8-staff-jobs.test.js, server/test/R9-reminders.test.js, server/src/jobs/*, server/src/reminders/*, client/src/pages/PaymentResultPage.jsx, brief.md, AI-LOG.md.
+Thứ tự commit: test(G8) (đỏ) → feat(G8) (xanh) → test(R9) (đỏ) → feat(R9) (xanh) → feat(client). Không sửa app.js, config.js, App.jsx, hay test/file của Minh/Tuấn.
+```
