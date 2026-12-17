@@ -21,9 +21,9 @@ TODO(cả nhóm): mỗi người đọc lại dòng của mình.
 | Client build | the React app compiles for `client/dist/` | Vite | `cd client && npm run build` | local; CI job `client` | `22a47a9` (23/11) | no red run recorded yet |
 | Client UI tests | PA#4 screens on the real API (proposal notices, `current` thread, package/headcount) in jsdom | `node:test` + jsdom | `cd client && npm run test:pa4` | local; CI job `client` | `fcc80af` (13/12, Minh) | `fef83f6 test(R2)` committed red → `28f94ef fix(R2)` (AI-LOG 2026-12-14 Minh) |
 | Contract check | every example in `docs/api/` against the running API | `tools/contract-check.mjs` (official since `25883bc`) | `cd server && npm run seed && npm start`, then `node tools/contract-check.mjs --only <file>` | local only (needs a seeded, running server) | `86227f8` (ours, 24/11) → `25883bc` (official, 14/12) | `--only 06-admin.md` failed every `{{token:…}}` example with "no sign-in request example"; tool fixed in `ae2f29c` (AI-LOG 2026-12-10 Tuấn) |
-| CI | runs the server and client gates on every push and pull request | GitHub Actions, `.github/workflows/ci.yml` (Node 22, `postgres:17` service) | runs itself | GitHub | `ba2cc1e` (15/12) | TODO(Tuấn): first red run on GitHub, and the commit that turned it green |
-| Formatter check | **not set up yet** | TODO(Phúc) | TODO | local; CI | TODO | TODO |
-| Server linter | Node/ES-module JS in server/src and server/test; errors and warnings fail | Oxlint 1.94.0, server/.oxlintrc.json (Node globals) | `cd server && npm run lint` | local; configured in CI job server before tests | `:/add strict server gate so warnings fail` (15/12 delivery; resolve as explained in §4) | Local lint exit 1 on three pre-existing unused parameters, then exit 0 after renaming them; [raw output](checks/minh-pa5/server-lint-red.txt) and [green output](checks/minh-pa5/server-lint-green.txt) |
+| CI | runs the server and client gates on every push and pull request | GitHub Actions, `.github/workflows/ci.yml` (Node 22, `postgres:17` service) | runs itself | GitHub | `ba2cc1e` (15/12) | run `49960740928` on `2c756e7` (17/12): both jobs red at the new format check, Prettier listed 62 server and 36 client files; lint, build and tests were skipped. TODO: the commit that turns it green |
+| Formatter check | layout of `server/src`, `server/test` and `client/src` (JS, JSX, CSS) | Prettier 3.10.3, `.prettierrc.json` at the root | `cd server && npm run format:check`; `cd client && npm run format:check` | local; CI, first step of both jobs | `96bcd99` scripts and config, `2c756e7` CI step (17/12, Phúc) | run `49960740928` (17/12): 62 server and 36 client files not formatted; TODO(Phúc): the `npm run format` commit that turns it green |
+| Server linter | Node/ES-module JS in server/src and server/test; errors and warnings fail | Oxlint 1.94.0, server/.oxlintrc.json (Node globals) | `cd server && npm run lint` | local; configured in CI job server before tests | `304a67a` (15/12, Minh); CI step `29f217d` | Local lint exit 1 on three pre-existing unused parameters, then exit 0 after renaming them; [raw output](checks/minh-pa5/server-lint-red.txt) and [green output](checks/minh-pa5/server-lint-green.txt) |
 
 A gate that cannot fail is not a gate. Weakening one to go green (test removed or `.skip`ped, assertion loosened, lint rule off, `eslint-disable`, a CI step that cannot fail) is forbidden by `AGENTS.md` unless the reason is written here or in that commit's message. The client linter's only warning, `resultFor` unused in `client/tests/mock-mode-regression.mjs:827`, is a warning, not an error, and has been there since PA#3.
 
@@ -43,8 +43,10 @@ export DATABASE_URL=postgres://user:pass@localhost:5432/gradstudio_test
 Gates, one line each, from the repository root:
 
 ```sh
+(cd server && npm run format:check)      # server formatter check
 (cd server && npm run lint)              # server linter: warnings also fail
 (cd server && npm test)                  # server tests
+(cd client && npm run format:check)      # client formatter check
 (cd client && npm run lint)              # client linter
 (cd client && npm run build)             # client build
 (cd client && npm run test:pa4)          # client UI tests (start the real API from server/)
@@ -52,9 +54,9 @@ Gates, one line each, from the repository root:
 
 Contract check (needs a seeded server): copy `server/.env.example` to `server/.env`, set `DATABASE_URL` (another empty database) and a long random `JWT_SECRET`, then `cd server && npm run seed && npm start`, and in a second shell `node tools/contract-check.mjs --only 01-auth.md` (seed and restart before each file of `docs/api/`).
 
-The workflow configures these five gate commands on every push and pull request (subshells above keep the local shell at the root): <https://github.com/nguyenanhtuan2702/gradstudio-pa2-repo/actions>. These are the same commands as `AGENTS.md` ("Kiểm tra xong") and `.github/workflows/ci.yml`.
+The workflow configures these seven gate commands on every push and pull request (subshells above keep the local shell at the root): <https://github.com/nguyenanhtuan2702/gradstudio-pa2-repo/actions>. These are the same commands as `AGENTS.md` ("Kiểm tra xong") and `.github/workflows/ci.yml`.
 
-Local verification for Minh's changes before the delivery commits is documented in [checks/minh-pa5/README.md](checks/minh-pa5/README.md). It is not an Actions run or final-tag evidence. The server lint step has not been pushed, so the earlier CI run does not demonstrate this new step. The initial delivery had no commits; the later git am request authorized separate delivery commits. These were prepared after the implementation and local checks, not recorded during those earlier steps.
+Local verification for Minh's changes before the delivery commits is documented in [checks/minh-pa5/README.md](checks/minh-pa5/README.md). It is not an Actions run or final-tag evidence. The server lint step ran on GitHub for the first time in run `49591320626` (`26aaa78`, 15/12), green. The initial delivery had no commits; the later git am request authorized separate delivery commits. These were prepared after the implementation and local checks, not recorded during those earlier steps.
 
 Output of every gate on the final commit in a fresh copy: [`checks/gates-final.txt`](checks/gates-final.txt). Actions page: [`checks/ci-runs.png`](checks/ci-runs.png).
 
@@ -79,11 +81,12 @@ The rules file is `AGENTS.md` at the root. From PA#2 to PA#3 it was moved to `do
 | 2026-12-15 | `4c9ff6c` | Tuấn | Added the client gate commands (`lint`, `build`, `test:pa4`) and "a new gate changes this file, HARNESS.md §3 and `ci.yml` together" | CI added in `ba2cc1e` |
 | 2026-12-15 | `180e31b` | Tuấn | Added: never exclude a path by a bare name that is also a code folder; anchor it and check a fresh clone | Incident B (§5): `.gitignore` `uploads/` (fixed `2935e20`) and `robocopy /XD uploads` (AI-LOG 2026-12-15 "Tạo thư mục nộp bài") |
 
-| 2026-12-15 | `:/require the same server lint command as CI` | Minh | Added server `npm run lint` between install and tests; same command as the workflow and §3 | The new strict lint gate caught three unused parameters on the existing code; see local evidence and the PA#5 Minh log |
+| 2026-12-15 | `f47fb63` | Minh | Added server `npm run lint` between install and tests; same command as the workflow and §3 | The new strict lint gate caught three unused parameters on the existing code; see local evidence and the PA#5 Minh log |
+| 2026-12-17 | `f41729f` | Tuấn | Added `npm run format:check` to the server and client gate lines | Formatter gate added by Phúc in `96bcd99`, `2c756e7`; the three places must list the same commands |
 
 The last row refers to the rules-only delivery commit created after the user requested git am. Earlier timeline rows are unchanged. The gate, cleanup, CI, rules, evidence, dossier and log are separate delivery commits, but were packaged after implementation; this does not retroactively prove that each was committed when the original work happened.
 
-Delivery references beginning with `:/` are Git commit-message lookups, not invented hashes. Use `git rev-parse ':/add strict server gate so warnings fail'` or `git show ':/require the same server lint command as CI'`. They resolve on both the source branch and a git-am copy, whose hashes may differ because of committer metadata. Historical hashes elsewhere in this document are unchanged.
+Minh first gave the commits as `:/<message>` lookups because they were delivered with `git am` and the final hashes were not known yet; they are now on `main` and replaced by their hashes (`304a67a`, `29f217d`, `f47fb63`).
 
 Every new change to `AGENTS.md`: its own commit, the reason in the message, and a row here the same day.
 
