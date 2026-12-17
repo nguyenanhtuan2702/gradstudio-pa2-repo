@@ -169,3 +169,13 @@ Phạm vi: chuyển cách bàn giao của phần Minh đã làm, không thay đ�
 Ghi nhận: các thay đổi đã được triển khai và kiểm thử trong working tree trước khi chuẩn bị chuỗi bàn giao này. Ghi rõ thời điểm tạo commit hiện tại, không nhận đó là lịch sử phát triển đã được ghi từ trước, không sửa ngày/tác giả hoặc viết lại các commit đã chia sẻ.
 Kiểm tra: áp dụng toàn bộ chuỗi bằng git am trên nền sạch; so sánh tree với bản đã kiểm thử, xác minh test/rule không đổi và metadata tác giả đúng. Bằng chứng chạy local trước đó vẫn là bằng chứng local; không bịa run CI, tag final hay điểm lịch sử.
 ```
+
+---
+
+## Prompt 5 — Tuấn — Kiểm phần của Phúc, Minh và việc 20–21/12 (17/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.5.
+
+Yêu cầu nguyên văn:
+
+> Đọc pj và xem Minh và Phúc đã làm tới đâu rồi Tuấn làm việc của ngày 20-21/12 dc chưa

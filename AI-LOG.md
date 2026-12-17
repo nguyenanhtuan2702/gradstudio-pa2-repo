@@ -1143,3 +1143,16 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Ghi nhận thời điểm:** Tám commit này được tạo lúc chuẩn bị bản bàn giao hiện tại, sau khi code và kết quả local đã có trong working tree. Việc tách bàn giao không phục hồi bằng chứng commit đúng thời điểm phát triển còn thiếu và không tự bảo đảm điểm lịch sử của rubric. Bốn mục Minh ở trên mô tả lượt git apply trước; chỉ đạo và cách giao mới được ghi ở mục này, không sửa lời kể cũ thành một lịch sử khác.
 - **Rejected:** Không sửa production/test hoặc làm yếu gate chỉ để đổi định dạng patch; không tạo run CI, ảnh, tag final hay push. Các commit lịch sử gốc được giữ nguyên. HARNESS dùng biểu thức tra commit theo message cho các commit bàn giao mới, vì hash sau git am có thể khác; không điền một hash không tồn tại trên máy nhận.
 - **Bàn giao:** File mail patch được kiểm bằng git am trên nền sạch và so tree với bản đã kiểm thử; chỉ dùng git am khi bắt đầu từ nền đã nêu. Nhật ký có commit riêng, không gộp với thay đổi code/gate/rules.
+
+### 2026-12-17 — Kiểm gate của Phúc và Minh; lần CI đỏ đầu tiên — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.5; `gh`; Docker `postgres:17`.
+- **Request:** Prompt 5 trong `docs/pa5/brief.md`.
+- **Checked:**
+  - Minh (`304a67a`, `a04c1e6`, `29f217d`, `f47fb63`, 15/12): server lint Oxlint `--deny-warnings`; CI run `49591320626` xanh có bước lint. Code chỉ đổi tên ba tham số không dùng thành `_…`.
+  - Phúc (`96bcd99`, `2c756e7`, 17/12): Prettier 3.10.3 và `format:check` cho server, client; không thêm gói có install script (gói duy nhất có cờ này vẫn là `fsevents`, optional, macOS, có từ trước).
+  - CI run `49960740928` trên `2c756e7`: **đỏ thật** ở bước format check của cả hai job (62 file server, 36 file client chưa format); lint, build, test bị bỏ qua.
+  - Trên một bản `git clone` mới, chạy `prettier --write` rồi mọi gate: format check 0, server lint 0, server test 111/111, client lint 0 (cảnh báo cũ `resultFor`), build OK, `test:pa4` 7/7. Thay đổi chạm 98 file, trong đó 26 file `server/test` — chỉ là dàn trang. Không commit bản này.
+  - `git diff 16e9371..HEAD -- server/test client/tests` rỗng: không ai sửa test.
+- **Changed:** `f41729f` `AGENTS.md` thêm `npm run format:check`; `HARNESS.md` §2 (dòng formatter, lần CI đỏ), §3 (hai lệnh format), §4 (dòng `f41729f`); thay tham chiếu `:/…` của Minh bằng hash thật.
+- **Rejected / để người khác:** không tự chạy `npm run format` trên toàn repo — chạm thư mục của cả nhóm và 26 file test; để Phúc (chủ gate formatter) làm commit `style:` riêng, message ghi "chỉ dàn trang, không đổi logic test". Phúc chưa ghi AI-LOG/brief cho hai commit 17/12.
