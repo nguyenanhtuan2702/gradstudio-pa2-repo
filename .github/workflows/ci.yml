@@ -10,7 +10,7 @@ on:
 
 jobs:
   server:
-    name: server — lint, tests
+    name: server — format, lint, tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -41,13 +41,15 @@ jobs:
           cache-dependency-path: server/package-lock.json
       - name: Install (no install scripts)
         run: npm ci --ignore-scripts
+      - name: Format check
+        run: npm run format:check
       - name: Lint
         run: npm run lint
       - name: Tests
         run: npm test
 
   client:
-    name: client — lint, build, test:pa4
+    name: client — format, lint, build, test:pa4
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -81,6 +83,9 @@ jobs:
       - name: Install client (no install scripts)
         working-directory: client
         run: npm ci --ignore-scripts
+      - name: Format check
+        working-directory: client
+        run: npm run format:check
       - name: Lint
         working-directory: client
         run: npm run lint
