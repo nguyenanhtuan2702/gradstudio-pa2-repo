@@ -55,7 +55,11 @@ test('R4 successful deposit on makeup booking (GS-1024) holds slot, creates 3 jo
   assert.equal(confirmed.body.paymentStatus, 'Đã cọc 30%')
   assert.equal(confirmed.body.remaining, 1260000)
 
-  const jobs = await sql(app, 'SELECT id, staff_id, work, status FROM jobs WHERE booking_id = $1 ORDER BY id', ['GS-1024'])
+  const jobs = await sql(
+    app,
+    'SELECT id, staff_id, work, status FROM jobs WHERE booking_id = $1 ORDER BY id',
+    ['GS-1024'],
+  )
   assert.deepEqual(
     jobs.map((j) => ({ id: j.id, staff_id: j.staff_id, work: j.work, status: j.status })),
     [
@@ -71,7 +75,10 @@ test('R4 successful deposit on makeup booking (GS-1024) holds slot, creates 3 jo
     ['GS-1024'],
   )
   assert.equal(reminders.length, 1)
-  assert.equal(new Date(reminders[0].scheduled_at).getTime(), new Date('2026-10-23T13:00:00+07:00').getTime())
+  assert.equal(
+    new Date(reminders[0].scheduled_at).getTime(),
+    new Date('2026-10-23T13:00:00+07:00').getTime(),
+  )
   assert.equal(reminders[0].recipient, 'linh@gradstudio.test')
   assert.equal(reminders[0].email_status, 'Chờ gửi')
   assert.match(reminders[0].body, /GS-1024/)
@@ -94,7 +101,9 @@ test('R4 successful deposit on non-makeup booking creates photo and edit jobs on
   assert.equal(confirmed.status, 200)
   assert.equal(confirmed.body.bookingStatus, 'Đã đặt lịch')
 
-  const jobs = await sql(app, 'SELECT id, work FROM jobs WHERE booking_id = $1 ORDER BY id', ['GS-1003'])
+  const jobs = await sql(app, 'SELECT id, work FROM jobs WHERE booking_id = $1 ORDER BY id', [
+    'GS-1003',
+  ])
   assert.deepEqual(
     jobs.map((j) => ({ id: j.id, work: j.work })),
     [
@@ -103,9 +112,16 @@ test('R4 successful deposit on non-makeup booking creates photo and edit jobs on
     ],
   )
 
-  const reminders = await sql(app, 'SELECT scheduled_at, body FROM reminders WHERE booking_id = $1', ['GS-1003'])
+  const reminders = await sql(
+    app,
+    'SELECT scheduled_at, body FROM reminders WHERE booking_id = $1',
+    ['GS-1003'],
+  )
   assert.equal(reminders.length, 1)
-  assert.equal(new Date(reminders[0].scheduled_at).getTime(), new Date('2026-10-25T09:00:00+07:00').getTime())
+  assert.equal(
+    new Date(reminders[0].scheduled_at).getTime(),
+    new Date('2026-10-25T09:00:00+07:00').getTime(),
+  )
   assert.match(reminders[0].body, /09:00/)
   assert.match(reminders[0].body, /Phòng C/)
 })
@@ -148,10 +164,14 @@ test('R4 deposit confirmed after slot was taken keeps booking awaiting deposit a
   assert.equal(confirmed.status, 409)
   assert.equal(confirmed.body.error.code, 'CONFLICT')
 
-  const [payment] = await sql(app, 'SELECT status FROM payments WHERE id = $1', [started.body.paymentId])
+  const [payment] = await sql(app, 'SELECT status FROM payments WHERE id = $1', [
+    started.body.paymentId,
+  ])
   assert.equal(payment.status, 'Đã thanh toán')
 
-  const [booking] = await sql(app, 'SELECT status, payment_status FROM bookings WHERE id = $1', ['GS-1003'])
+  const [booking] = await sql(app, 'SELECT status, payment_status FROM bookings WHERE id = $1', [
+    'GS-1003',
+  ])
   assert.equal(booking.status, 'Chờ cọc 30%')
   assert.equal(booking.payment_status, 'Đã nhận cọc, chờ đổi giờ')
 

@@ -6,8 +6,12 @@ import assert from 'node:assert/strict'
 import { client, startApp } from './helpers.js'
 
 let app
-before(async () => { app = await startApp() })
-after(async () => { await app?.close() })
+before(async () => {
+  app = await startApp()
+})
+after(async () => {
+  await app?.close()
+})
 
 const isErrorShape = (body, code) => {
   assert.equal(typeof body, 'object')
@@ -27,7 +31,10 @@ test('APP unknown route answers 404 in the error shape without X-Powered-By', as
 
 test('APP broken JSON answers 400 and a body over 100 KB answers 413', async () => {
   const api = client(app)
-  const broken = await api.send('POST', '/api/auth/login', { raw: '{"email":', headers: { 'Content-Type': 'application/json' } })
+  const broken = await api.send('POST', '/api/auth/login', {
+    raw: '{"email":',
+    headers: { 'Content-Type': 'application/json' },
+  })
   assert.equal(broken.status, 400)
   isErrorShape(broken.body, 'VALIDATION_ERROR')
 

@@ -175,7 +175,10 @@ test('R9 runDueReminders sends due email with booking code, date, time and room 
   assert.match(mail.text, /09:00/)
   assert.match(mail.text, /Phòng A/)
 
-  const [row] = await sql(app, "SELECT email_status, sent_at FROM reminders WHERE id = 'rem-1001-24h'")
+  const [row] = await sql(
+    app,
+    "SELECT email_status, sent_at FROM reminders WHERE id = 'rem-1001-24h'",
+  )
   assert.equal(row.email_status, 'Đã gửi')
   assert.ok(row.sent_at)
 
@@ -217,9 +220,18 @@ test('R9 cancelled booking reminder is never sent', async () => {
 
 test('R9 rebuildFor supersedes unsent reminder and sends an additional email when an earlier reminder was already sent', async () => {
   const [gs1001] = await sql(app, "SELECT * FROM bookings WHERE id = 'GS-1001'")
-  await remindersService.rebuildFor(app.pool, { ...gs1001, makeup_start: 600, makeup_end: 660, shoot_start: 660, shoot_end: 780 })
+  await remindersService.rebuildFor(app.pool, {
+    ...gs1001,
+    makeup_start: 600,
+    makeup_end: 660,
+    shoot_start: 660,
+    shoot_end: 780,
+  })
 
-  const gs1001Rows = await sql(app, "SELECT id, superseded FROM reminders WHERE booking_id = 'GS-1001' ORDER BY id")
+  const gs1001Rows = await sql(
+    app,
+    "SELECT id, superseded FROM reminders WHERE booking_id = 'GS-1001' ORDER BY id",
+  )
   assert.equal(gs1001Rows.find((r) => r.id === 'rem-1001-24h').superseded, true)
   assert.equal(gs1001Rows.filter((r) => !r.superseded).length, 1)
 
@@ -270,8 +282,12 @@ test('R9 CLI npm run reminders executes one pass against SMTP and exits 0', asyn
     })
     let stdout = ''
     let stderr = ''
-    child.stdout.on('data', (chunk) => { stdout += chunk })
-    child.stderr.on('data', (chunk) => { stderr += chunk })
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk
+    })
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk
+    })
     child.on('exit', (code) => resolve({ code, stdout, stderr }))
   })
 

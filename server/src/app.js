@@ -65,7 +65,14 @@ export function createApp() {
   app.use('/api/conversations', requireAuth, conversationsRouter)
   app.use('/api/clash-check', requireAuth, schedulingRouter)
   app.use('/api/staff', requireAuth, jobsRouter)
-  app.use('/api/bookings', requireAuth, bookingsRouter, paymentsRouter, fulfilmentRouter, uploadsRouter)
+  app.use(
+    '/api/bookings',
+    requireAuth,
+    bookingsRouter,
+    paymentsRouter,
+    fulfilmentRouter,
+    uploadsRouter,
+  )
 
   app.use(notFoundHandler)
   app.use(errorHandler)

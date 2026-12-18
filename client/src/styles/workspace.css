@@ -22,7 +22,7 @@
   gap: var(--gs-space-2);
 }
 
-.ops-filter[aria-pressed="true"] {
+.ops-filter[aria-pressed='true'] {
   border-width: 2px;
   background: var(--gs-color-primary-soft);
   text-decoration: underline;
@@ -82,7 +82,7 @@
   white-space: nowrap;
 }
 
-.ops-main input[type="file"] {
+.ops-main input[type='file'] {
   padding: var(--gs-space-2);
 }
 

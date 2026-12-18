@@ -45,8 +45,9 @@ export default function BookingPhotoGallery({
 
   const safePreviewPhotos = Array.isArray(previewPhotos) ? previewPhotos : []
   const validPhotoIds = new Set(safePreviewPhotos.map((photo) => photo?.id).filter(Boolean))
-  const normalizedPropIds = (Array.isArray(selectedPhotoIds) ? selectedPhotoIds : [])
-    .filter((id) => validPhotoIds.has(id))
+  const normalizedPropIds = (Array.isArray(selectedPhotoIds) ? selectedPhotoIds : []).filter((id) =>
+    validPhotoIds.has(id),
+  )
   const propSelectionKey = normalizedPropIds.join('\u0000')
 
   const [selectedIds, setSelectedIds] = useState(() => normalizedPropIds)
@@ -76,11 +77,11 @@ export default function BookingPhotoGallery({
   const isCompleted = !isCancelled && bookingStatus === 'Hoàn thành'
   const isFullyPaid = !isCancelled && remainingAmount === 0 && paymentStatus === 'Đã thanh toán đủ'
   const isDepositPaid = !isCancelled && (paymentStatus === 'Đã cọc 30%' || isFullyPaid)
-  const canPayRemaining = canAct && !isCancelled && !isCompleted && paymentStatus === 'Đã cọc 30%' && remainingAmount > 0
+  const canPayRemaining =
+    canAct && !isCancelled && !isCompleted && paymentStatus === 'Đã cọc 30%' && remainingAmount > 0
   const canEditSelection = canPayRemaining && !remainingSubmitting && !savingSelection
-  const pendingRemainingPayment = pendingPayment?.kind === 'remaining' && pendingPayment.gatewayUrl
-    ? pendingPayment
-    : null
+  const pendingRemainingPayment =
+    pendingPayment?.kind === 'remaining' && pendingPayment.gatewayUrl ? pendingPayment : null
 
   const trimmedFinalLink = typeof finalFileLink === 'string' ? finalFileLink.trim() : ''
   const hasFinalFileLink = Boolean(trimmedFinalLink)
@@ -210,9 +211,13 @@ export default function BookingPhotoGallery({
         method: 'POST',
       })
       onBookingUpdated?.(updatedBooking)
-      setReceiveNotice('Đã xác nhận nhận ảnh hoàn thiện. Booking và hội thoại đã chuyển sang trạng thái Hoàn thành.')
+      setReceiveNotice(
+        'Đã xác nhận nhận ảnh hoàn thiện. Booking và hội thoại đã chuyển sang trạng thái Hoàn thành.',
+      )
     } catch (error) {
-      setReceiveError(describeApiError(error, 'Chưa thể hoàn tất thao tác nhận ảnh. Vui lòng thử lại.'))
+      setReceiveError(
+        describeApiError(error, 'Chưa thể hoàn tất thao tác nhận ảnh. Vui lòng thử lại.'),
+      )
       if (error instanceof ApiError && error.status === 409) {
         onRefreshBooking?.()
       }
@@ -229,9 +234,17 @@ export default function BookingPhotoGallery({
       : isFullyPaid && hasFinalFileLink
         ? { className: 'badge badge--ok', symbol: '✓', text: 'Đủ điều kiện nhận ảnh hoàn thiện' }
         : isFullyPaid
-          ? { className: 'badge badge--wait', symbol: '◷', text: 'Đã thanh toán đủ · Chờ studio gửi link ảnh' }
+          ? {
+              className: 'badge badge--wait',
+              symbol: '◷',
+              text: 'Đã thanh toán đủ · Chờ studio gửi link ảnh',
+            }
           : isDepositPaid
-            ? { className: 'badge badge--wait', symbol: '◷', text: 'Chờ chọn ảnh & thanh toán 70% còn lại' }
+            ? {
+                className: 'badge badge--wait',
+                symbol: '◷',
+                text: 'Chờ chọn ảnh & thanh toán 70% còn lại',
+              }
             : { className: 'badge badge--wait', symbol: '◷', text: 'Chờ xác nhận cọc 30%' }
 
   return (
@@ -239,35 +252,35 @@ export default function BookingPhotoGallery({
       <div>
         <h2 id="gallery-title">Thư viện ảnh preview &amp; nhận file hoàn thiện</h2>
         <p className="muted">
-          Xem ảnh preview do nhân sự tải lên, chọn tối đa {maxEditedPhotos} ảnh cần chỉnh sửa theo gói, thanh toán 70% còn lại và nhận link file hoàn thiện.
+          Xem ảnh preview do nhân sự tải lên, chọn tối đa {maxEditedPhotos} ảnh cần chỉnh sửa theo
+          gói, thanh toán 70% còn lại và nhận link file hoàn thiện.
         </p>
       </div>
 
       <div className="gallery-toolbar" role="status" aria-live="polite">
         <div className="gallery-toolbar__meta">
           <p>
-            Đã chọn: <strong>{selectedCount} / {maxEditedPhotos}</strong> ảnh chỉnh theo gói
+            Đã chọn:{' '}
+            <strong>
+              {selectedCount} / {maxEditedPhotos}
+            </strong>{' '}
+            ảnh chỉnh theo gói
           </p>
           {canEditSelection && selectedCount > 0 && (
-            <button
-              className="gs-btn gs-btn--ghost"
-              type="button"
-              onClick={handleClearSelection}
-            >
+            <button className="gs-btn gs-btn--ghost" type="button" onClick={handleClearSelection}>
               Bỏ chọn tất cả
             </button>
           )}
         </div>
         <span className={toolbarBadge.className}>
-          <span aria-hidden="true">{toolbarBadge.symbol}</span>
-          {' '}
-          {toolbarBadge.text}
+          <span aria-hidden="true">{toolbarBadge.symbol}</span> {toolbarBadge.text}
         </span>
       </div>
 
       {reachedLimit && canEditSelection && (
         <p className="gs-help" role="status">
-          Bạn đã chọn đủ tối đa {maxEditedPhotos} ảnh chỉnh sửa theo gói. Bỏ chọn bớt ảnh nếu muốn thay đổi lựa chọn.
+          Bạn đã chọn đủ tối đa {maxEditedPhotos} ảnh chỉnh sửa theo gói. Bỏ chọn bớt ảnh nếu muốn
+          thay đổi lựa chọn.
         </p>
       )}
 
@@ -298,12 +311,13 @@ export default function BookingPhotoGallery({
                       <div className="preview-photo-card__head">
                         <h3>{photo.title || `Ảnh preview ${photo.id}`}</h3>
                         <span className={`badge ${isSelected ? 'badge--ok' : 'badge--wait'}`}>
-                          <span aria-hidden="true">{isSelected ? '✓' : '○'}</span>
-                          {' '}
+                          <span aria-hidden="true">{isSelected ? '✓' : '○'}</span>{' '}
                           {isSelected ? 'Đã chọn' : 'Chưa chọn'}
                         </span>
                       </div>
-                      <p className="meta">Mã ảnh: <code>{photo.id}</code></p>
+                      <p className="meta">
+                        Mã ảnh: <code>{photo.id}</code>
+                      </p>
                       <label
                         className={`checkbox-pill${disableSelect ? ' checkbox-pill--disabled' : ''}`}
                         htmlFor={checkboxId}
@@ -324,7 +338,8 @@ export default function BookingPhotoGallery({
             </div>
           ) : (
             <EmptyState title="Chưa có ảnh preview" headingLevel={3}>
-              Nhân sự chụp ảnh sẽ tải ảnh preview của {bookingId ? `booking ${bookingId}` : 'booking này'} lên sau buổi chụp (bước G8).
+              Nhân sự chụp ảnh sẽ tải ảnh preview của{' '}
+              {bookingId ? `booking ${bookingId}` : 'booking này'} lên sau buổi chụp (bước G8).
             </EmptyState>
           )}
         </div>
@@ -335,7 +350,9 @@ export default function BookingPhotoGallery({
           <div className="price-box">
             <p className="price-row">
               <span>Số ảnh đang chọn</span>
-              <strong>{selectedCount} / {maxEditedPhotos} ảnh</strong>
+              <strong>
+                {selectedCount} / {maxEditedPhotos} ảnh
+              </strong>
             </p>
             <p className="price-row price-row--due">
               <span>Còn lại 70%</span>
@@ -353,12 +370,15 @@ export default function BookingPhotoGallery({
 
           {isCancelled ? (
             <div className="chat-feedback-error" role="alert">
-              Booking <strong>{bookingId}</strong> đã bị studio hủy. Không thể thanh toán phần còn lại hoặc nhận ảnh hoàn thiện.
+              Booking <strong>{bookingId}</strong> đã bị studio hủy. Không thể thanh toán phần còn
+              lại hoặc nhận ảnh hoàn thiện.
             </div>
           ) : isFullyPaid ? (
             <div className="chat-feedback-ok" role="status">
               Đã thanh toán đủ 100% chi phí gói chụp (còn lại 0đ).
-              {selectedCount > 0 ? ` Đã chốt ${selectedCount} ảnh chỉnh sửa theo lựa chọn của bạn.` : ''}
+              {selectedCount > 0
+                ? ` Đã chốt ${selectedCount} ảnh chỉnh sửa theo lựa chọn của bạn.`
+                : ''}
             </div>
           ) : (
             <>
@@ -436,7 +456,10 @@ export default function BookingPhotoGallery({
               {isCompleted ? (
                 <div className="chat-feedback-ok gs-stack" role="status">
                   <p>
-                    <strong>{receiveNotice || 'Đã nhận ảnh hoàn thiện — Booking đã chuyển sang trạng thái Hoàn thành.'}</strong>
+                    <strong>
+                      {receiveNotice ||
+                        'Đã nhận ảnh hoàn thiện — Booking đã chuyển sang trạng thái Hoàn thành.'}
+                    </strong>
                   </p>
                   {safeFinalFileLink ? (
                     <>
@@ -465,16 +488,14 @@ export default function BookingPhotoGallery({
                     <li className="g9-requirements__item">
                       <span>1. Thanh toán đủ 100%</span>
                       <span className={`badge ${isFullyPaid ? 'badge--ok' : 'badge--wait'}`}>
-                        <span aria-hidden="true">{isFullyPaid ? '✓' : '◷'}</span>
-                        {' '}
+                        <span aria-hidden="true">{isFullyPaid ? '✓' : '◷'}</span>{' '}
                         {isFullyPaid ? 'Đã đạt' : 'Chưa đạt'}
                       </span>
                     </li>
                     <li className="g9-requirements__item">
                       <span>2. Link file hoàn thiện từ studio</span>
                       <span className={`badge ${hasFinalFileLink ? 'badge--ok' : 'badge--wait'}`}>
-                        <span aria-hidden="true">{hasFinalFileLink ? '✓' : '◷'}</span>
-                        {' '}
+                        <span aria-hidden="true">{hasFinalFileLink ? '✓' : '◷'}</span>{' '}
                         {hasFinalFileLink ? 'Đã có link' : 'Chờ Admin cập nhật'}
                       </span>
                     </li>
@@ -482,7 +503,8 @@ export default function BookingPhotoGallery({
 
                   {safeFinalFileLink && (
                     <p className="meta">
-                      Studio đã cập nhật link: <code className="final-link-code">{safeFinalFileLink}</code>
+                      Studio đã cập nhật link:{' '}
+                      <code className="final-link-code">{safeFinalFileLink}</code>
                     </p>
                   )}
 

@@ -24,7 +24,10 @@ export async function getSettings(db) {
 }
 
 // Writes the single settings row (minutes from 00:00). Caller validates the values.
-export async function saveSettings(db, { openingMin, closingMin, weekendOpeningMin, weekendClosingMin, reminderHoursBefore }) {
+export async function saveSettings(
+  db,
+  { openingMin, closingMin, weekendOpeningMin, weekendClosingMin, reminderHoursBefore },
+) {
   await db.query(
     `UPDATE settings
         SET opening_min = $1, closing_min = $2, weekend_opening_min = $3, weekend_closing_min = $4,
@@ -34,7 +37,13 @@ export async function saveSettings(db, { openingMin, closingMin, weekendOpeningM
   )
 }
 
-const toAccount = (row) => ({ id: row.id, name: row.name, email: row.email, role: row.role, active: row.active })
+const toAccount = (row) => ({
+  id: row.id,
+  name: row.name,
+  email: row.email,
+  role: row.role,
+  active: row.active,
+})
 
 export async function listAdminAccounts(db) {
   const { rows } = await db.query(

@@ -21,9 +21,9 @@ function parseIsoDateUtc(isoDate) {
   const [year, month, day] = isoDate.split('-').map(Number)
   const date = new Date(Date.UTC(year, month - 1, day))
   if (
-    date.getUTCFullYear() !== year
-    || date.getUTCMonth() !== month - 1
-    || date.getUTCDate() !== day
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
   ) {
     return null
   }
@@ -45,7 +45,7 @@ function getIsoWeekNumber(date) {
   const dayNum = target.getUTCDay() || 7
   target.setUTCDate(target.getUTCDate() + 4 - dayNum)
   const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1))
-  return Math.ceil((((target - yearStart) / 86400000) + 1) / 7)
+  return Math.ceil(((target - yearStart) / 86400000 + 1) / 7)
 }
 
 function buildWeekStrip(isoDate) {
@@ -139,9 +139,8 @@ export default function BookingPage() {
   const currentFeedbackKey = paymentFeedback
     ? `${paymentFeedback.paymentId}-${paymentFeedback.result}-${paymentFeedback.kind}`
     : ''
-  const visiblePaymentFeedback = paymentFeedback && dismissedFeedbackKey !== currentFeedbackKey
-    ? paymentFeedback
-    : null
+  const visiblePaymentFeedback =
+    paymentFeedback && dismissedFeedbackKey !== currentFeedbackKey ? paymentFeedback : null
 
   const canAccessBooking = isAuthenticated && (user?.role === 'customer' || user?.role === 'admin')
   const isBookingCustomer = isAuthenticated && user?.role === 'customer'
@@ -199,11 +198,12 @@ export default function BookingPage() {
   }
 
   const booking = hasBookingId ? (resource?.booking ?? null) : null
-  const loadState = !canAccessBooking || !hasBookingId
-    ? 'idle'
-    : resource?.key === requestKey || (isRefreshing && resource?.booking)
-      ? resource.status
-      : 'loading'
+  const loadState =
+    !canAccessBooking || !hasBookingId
+      ? 'idle'
+      : resource?.key === requestKey || (isRefreshing && resource?.booking)
+        ? resource.status
+        : 'loading'
   const loadError = resource?.error ?? null
 
   async function handleStartDepositPayment() {
@@ -236,15 +236,20 @@ export default function BookingPage() {
   const weekStrip = booking ? buildWeekStrip(booking.date) : null
   const reminders = Array.isArray(booking?.reminders) ? booking.reminders : []
   const statusBadge = booking ? getBookingStatusBadge(booking) : null
-  const isWaitingDeposit = Boolean(booking && !booking.cancelled && booking.status === 'Chờ cọc 30%')
+  const isWaitingDeposit = Boolean(
+    booking && !booking.cancelled && booking.status === 'Chờ cọc 30%',
+  )
   const hasDepositReceivedClash = Boolean(
     booking && (booking.depositReceived || booking.paymentStatus === 'Đã nhận cọc, chờ đổi giờ'),
   )
-  const pendingDepositPayment = booking?.pendingPayment?.kind === 'deposit' && booking.pendingPayment.gatewayUrl
-    ? booking.pendingPayment
-    : null
+  const pendingDepositPayment =
+    booking?.pendingPayment?.kind === 'deposit' && booking.pendingPayment.gatewayUrl
+      ? booking.pendingPayment
+      : null
   const isDepositConfirmed = Boolean(
-    booking && !booking.cancelled && (booking.status === 'Đã đặt lịch' || booking.status === 'Hoàn thành'),
+    booking &&
+    !booking.cancelled &&
+    (booking.status === 'Đã đặt lịch' || booking.status === 'Hoàn thành'),
   )
   const makeupArtist = booking?.assignments?.makeupArtist || ''
   const photographer = booking?.assignments?.photographer || ''
@@ -254,11 +259,13 @@ export default function BookingPage() {
     ? `${booking?.makeup || 'Theo lịch'}${makeupArtist ? ` với ${makeupArtist}` : ''}`
     : 'Không bao gồm makeup'
   const shootSummary = `${booking?.shoot || 'Chưa xác định'}${photographer ? ` với ${photographer}` : ''}${booking?.room ? ` · ${booking.room}` : ''}`
-  const extrasSummary = Array.isArray(booking?.extras) && booking.extras.length
-    ? ` · Dịch vụ kèm: ${booking.extras.join(', ')}`
-    : ''
-  const packageSummary = booking?.packageSummary
-    || `Tối đa ${booking?.maxEditedPhotos ?? 0} ảnh chỉnh sửa theo gói${extrasSummary}`
+  const extrasSummary =
+    Array.isArray(booking?.extras) && booking.extras.length
+      ? ` · Dịch vụ kèm: ${booking.extras.join(', ')}`
+      : ''
+  const packageSummary =
+    booking?.packageSummary ||
+    `Tối đa ${booking?.maxEditedPhotos ?? 0} ảnh chỉnh sửa theo gói${extrasSummary}`
 
   return (
     <>
@@ -269,7 +276,8 @@ export default function BookingPage() {
             <div>
               <h1 id="page-title">Lịch chụp của tôi</h1>
               <p className="lead">
-                Xem lại lịch đã thống nhất với studio. Lịch chỉ được giữ sau khi thanh toán cọc 30% thành công và hệ thống kiểm tra lại tài nguyên.
+                Xem lại lịch đã thống nhất với studio. Lịch chỉ được giữ sau khi thanh toán cọc 30%
+                thành công và hệ thống kiểm tra lại tài nguyên.
               </p>
             </div>
             {canAccessBooking && loadState === 'success' && (
@@ -287,7 +295,11 @@ export default function BookingPage() {
 
         {visiblePaymentFeedback && (
           <div
-            className={visiblePaymentFeedback.result === 'success' ? 'chat-feedback-ok booking-feedback-banner' : 'chat-feedback-error booking-feedback-banner'}
+            className={
+              visiblePaymentFeedback.result === 'success'
+                ? 'chat-feedback-ok booking-feedback-banner'
+                : 'chat-feedback-error booking-feedback-banner'
+            }
             role={visiblePaymentFeedback.result === 'success' ? 'status' : 'alert'}
             aria-live="polite"
           >
@@ -295,12 +307,12 @@ export default function BookingPage() {
               <p>
                 <strong>
                   {visiblePaymentFeedback.result === 'success'
-                    ? (visiblePaymentFeedback.kind === 'remaining'
+                    ? visiblePaymentFeedback.kind === 'remaining'
                       ? 'Thanh toán 70% còn lại thành công — đã thanh toán đủ 100%.'
-                      : 'Thanh toán cọc 30% thành công — lịch chụp đã được giữ chỗ.')
-                    : (visiblePaymentFeedback.kind === 'remaining'
+                      : 'Thanh toán cọc 30% thành công — lịch chụp đã được giữ chỗ.'
+                    : visiblePaymentFeedback.kind === 'remaining'
                       ? 'Thanh toán 70% còn lại thất bại — trạng thái vẫn giữ Đã cọc 30% và số tiền còn lại.'
-                      : 'Thanh toán cọc 30% thất bại — booking vẫn ở trạng thái Chờ cọc 30%.')}
+                      : 'Thanh toán cọc 30% thất bại — booking vẫn ở trạng thái Chờ cọc 30%.'}
                 </strong>
               </p>
               <p className="meta">
@@ -325,7 +337,15 @@ export default function BookingPage() {
           <div className="chat-auth-banner" role="region" aria-label="Yêu cầu đăng nhập">
             <p>
               Vui lòng đăng nhập bằng tài khoản <strong>Khách hàng</strong> để xem chi tiết booking
-              {hasBookingId ? <> <code>{bookingId}</code></> : ''} và thực hiện thanh toán cọc 30%.
+              {hasBookingId ? (
+                <>
+                  {' '}
+                  <code>{bookingId}</code>
+                </>
+              ) : (
+                ''
+              )}{' '}
+              và thực hiện thanh toán cọc 30%.
             </p>
             <Link className="gs-btn gs-btn--primary" to="/login">
               Đăng nhập tài khoản Khách hàng
@@ -346,7 +366,8 @@ export default function BookingPage() {
           />
         ) : loadState === 'not_found' || !booking ? (
           <EmptyState title={`Không tìm thấy booking ${bookingId}`} headingLevel={2}>
-            Booking có thể chưa được tạo từ hội thoại hoặc mã đặt lịch không tồn tại. Vui lòng kiểm tra lại danh sách lịch chụp hoặc hội thoại tư vấn với studio.
+            Booking có thể chưa được tạo từ hội thoại hoặc mã đặt lịch không tồn tại. Vui lòng kiểm
+            tra lại danh sách lịch chụp hoặc hội thoại tư vấn với studio.
           </EmptyState>
         ) : (
           <>
@@ -406,14 +427,19 @@ export default function BookingPage() {
                 <section className="gs-card gs-stack" aria-labelledby="reminders-title">
                   <h2 id="reminders-title">Nhắc lịch &amp; thông báo email</h2>
                   <p className="meta">
-                    Danh sách nhắc lịch email tự động của booking (tạo sau khi xác nhận cọc 30% và gửi qua SMTP khi đến hạn).
+                    Danh sách nhắc lịch email tự động của booking (tạo sau khi xác nhận cọc 30% và
+                    gửi qua SMTP khi đến hạn).
                   </p>
                   {reminders.length ? (
                     <ul className="reminder-list gs-list-reset">
                       {reminders.map((reminder) => {
                         const isSent = reminder.emailStatus === 'Đã gửi'
                         const isFailed = reminder.emailStatus === 'Gửi lỗi'
-                        const badgeClass = isSent ? 'badge--ok' : isFailed ? 'badge--bad' : 'badge--wait'
+                        const badgeClass = isSent
+                          ? 'badge--ok'
+                          : isFailed
+                            ? 'badge--bad'
+                            : 'badge--wait'
                         const badgeSymbol = isSent ? '✓' : isFailed ? '✕' : '◷'
                         return (
                           <li className="reminder-item" key={reminder.id}>
@@ -424,10 +450,14 @@ export default function BookingPage() {
                               </span>
                             </div>
                             <p className="meta">
-                              Kênh: <strong>{reminder.channel}</strong> · Người nhận: <code>{reminder.recipient}</code>
+                              Kênh: <strong>{reminder.channel}</strong> · Người nhận:{' '}
+                              <code>{reminder.recipient}</code>
                             </p>
                             <p className="meta">
-                              Thời điểm gửi: <time dateTime={reminder.scheduledAt}>{formatScheduledAt(reminder.scheduledAt)}</time>
+                              Thời điểm gửi:{' '}
+                              <time dateTime={reminder.scheduledAt}>
+                                {formatScheduledAt(reminder.scheduledAt)}
+                              </time>
                             </p>
                           </li>
                         )
@@ -455,8 +485,16 @@ export default function BookingPage() {
                 </p>
                 <h2 id="booking-title">{booking.packageName}</h2>
                 <dl className="details">
-                  <div><dt>Khách hàng</dt><dd>{booking.customerName}</dd></div>
-                  {booking.shootType && <div><dt>Loại buổi chụp</dt><dd>{booking.shootType}</dd></div>}
+                  <div>
+                    <dt>Khách hàng</dt>
+                    <dd>{booking.customerName}</dd>
+                  </div>
+                  {booking.shootType && (
+                    <div>
+                      <dt>Loại buổi chụp</dt>
+                      <dd>{booking.shootType}</dd>
+                    </div>
+                  )}
                   {booking.headcount != null && (
                     <div>
                       <dt>Số người</dt>
@@ -466,12 +504,32 @@ export default function BookingPage() {
                       </dd>
                     </div>
                   )}
-                  <div><dt>Ngày</dt><dd>{dateLabel}</dd></div>
-                  <div><dt>Makeup</dt><dd>{makeupSummary}</dd></div>
-                  <div><dt>Chụp ảnh</dt><dd>{shootSummary}</dd></div>
-                  {editor && <div><dt>Chỉnh ảnh</dt><dd>{editor}</dd></div>}
-                  <div><dt>Bao gồm</dt><dd>{packageSummary}</dd></div>
-                  <div><dt>Thanh toán</dt><dd>{booking.paymentStatus}</dd></div>
+                  <div>
+                    <dt>Ngày</dt>
+                    <dd>{dateLabel}</dd>
+                  </div>
+                  <div>
+                    <dt>Makeup</dt>
+                    <dd>{makeupSummary}</dd>
+                  </div>
+                  <div>
+                    <dt>Chụp ảnh</dt>
+                    <dd>{shootSummary}</dd>
+                  </div>
+                  {editor && (
+                    <div>
+                      <dt>Chỉnh ảnh</dt>
+                      <dd>{editor}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>Bao gồm</dt>
+                    <dd>{packageSummary}</dd>
+                  </div>
+                  <div>
+                    <dt>Thanh toán</dt>
+                    <dd>{booking.paymentStatus}</dd>
+                  </div>
                 </dl>
 
                 <div className="price-box">
@@ -491,12 +549,14 @@ export default function BookingPage() {
 
                 {booking.cancelled ? (
                   <div className="chat-feedback-error" role="alert">
-                    Booking <strong>{booking.id}</strong> đã bị studio hủy. Không thể tiếp tục khởi tạo thanh toán cho lịch này.
+                    Booking <strong>{booking.id}</strong> đã bị studio hủy. Không thể tiếp tục khởi
+                    tạo thanh toán cho lịch này.
                   </div>
                 ) : isWaitingDeposit ? (
                   hasDepositReceivedClash ? (
                     <div className="chat-feedback-error" role="status">
-                      {booking.slotNotice || `Đã nhận cọc ${formatCurrency(booking.deposit)} nhưng lịch vừa bị trùng, studio sẽ liên hệ đổi giờ.`}
+                      {booking.slotNotice ||
+                        `Đã nhận cọc ${formatCurrency(booking.deposit)} nhưng lịch vừa bị trùng, studio sẽ liên hệ đổi giờ.`}
                     </div>
                   ) : (
                     <>
@@ -536,7 +596,9 @@ export default function BookingPage() {
                         </button>
                       )}
                       <p className="note" id="pay-note">
-                        <strong>Lưu ý giữ chỗ:</strong> Bạn sẽ được chuyển sang cổng thanh toán VNPay sandbox. Nhân sự và phòng chỉ được giữ sau khi cổng trả kết quả xác minh chữ ký hợp lệ và hệ thống kiểm tra lại lịch trống.
+                        <strong>Lưu ý giữ chỗ:</strong> Bạn sẽ được chuyển sang cổng thanh toán
+                        VNPay sandbox. Nhân sự và phòng chỉ được giữ sau khi cổng trả kết quả xác
+                        minh chữ ký hợp lệ và hệ thống kiểm tra lại lịch trống.
                       </p>
                     </>
                   )
@@ -575,8 +637,12 @@ export default function BookingPage() {
         <nav className="next-step" aria-label="Điều hướng khách hàng">
           <p className="meta">Khách hàng: xem danh sách lịch chụp hoặc tiếp tục khám phá dịch vụ</p>
           <div className="hero-actions">
-            <Link className="gs-btn gs-btn--secondary" to="/bookings">Danh sách lịch chụp của tôi</Link>
-            <Link className="gs-btn gs-btn--secondary" to="/">Quay lại trang dịch vụ</Link>
+            <Link className="gs-btn gs-btn--secondary" to="/bookings">
+              Danh sách lịch chụp của tôi
+            </Link>
+            <Link className="gs-btn gs-btn--secondary" to="/">
+              Quay lại trang dịch vụ
+            </Link>
           </div>
         </nav>
       </main>

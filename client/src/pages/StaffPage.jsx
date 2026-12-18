@@ -19,9 +19,7 @@ export default function StaffPage() {
 
   const uploadBookingIds = [
     ...new Set(
-      jobs.items
-        .filter((job) => job.bookingStatus === 'Đã đặt lịch')
-        .map((job) => job.bookingId),
+      jobs.items.filter((job) => job.bookingStatus === 'Đã đặt lịch').map((job) => job.bookingId),
     ),
   ]
 
@@ -47,26 +45,46 @@ export default function StaffPage() {
       <main className="site-main gs-stack ops-main" id="main-content">
         <section aria-labelledby="page-title">
           <h1 id="page-title">Công việc của tôi</h1>
-          <p className="role-strip">Xin chào {user?.name}. Xem lịch được giao, cập nhật tiến độ và thêm ảnh xem trước cho booking.</p>
+          <p className="role-strip">
+            Xin chào {user?.name}. Xem lịch được giao, cập nhật tiến độ và thêm ảnh xem trước cho
+            booking.
+          </p>
         </section>
 
         <section aria-labelledby="jobs-title">
           <h2 id="jobs-title">Công việc được phân công</h2>
           {jobs.status === 'success' ? (
             <>
-              <button className="gs-btn gs-btn--ghost ops-action" type="button" onClick={refresh} disabled={refreshing}>
+              <button
+                className="gs-btn gs-btn--ghost ops-action"
+                type="button"
+                onClick={refresh}
+                disabled={refreshing}
+              >
                 {refreshing ? 'Đang cập nhật…' : 'Cập nhật công việc'}
               </button>
-              {refreshError && <p className="login-form-error" role="alert">{refreshError}</p>}
+              {refreshError && (
+                <p className="login-form-error" role="alert">
+                  {refreshError}
+                </p>
+              )}
               {jobs.items.length === 0 ? (
-                <EmptyState title="Chưa có công việc">Công việc xuất hiện sau khi khách thanh toán cọc 30% thành công.</EmptyState>
+                <EmptyState title="Chưa có công việc">
+                  Công việc xuất hiện sau khi khách thanh toán cọc 30% thành công.
+                </EmptyState>
               ) : (
                 <ul className="ops-cards gs-list-reset">
                   {jobs.items.map((job) => (
                     <JobCard
                       key={job.id}
                       job={job}
-                      onUpdated={(saved) => jobs.update((items) => items.map((item) => (item.id === saved.id ? { ...item, ...saved } : item)))}
+                      onUpdated={(saved) =>
+                        jobs.update((items) =>
+                          items.map((item) =>
+                            item.id === saved.id ? { ...item, ...saved } : item,
+                          ),
+                        )
+                      }
                       onRefresh={refresh}
                     />
                   ))}
@@ -74,7 +92,11 @@ export default function StaffPage() {
               )}
             </>
           ) : (
-            <ResourceStatus resource={jobs} loadingLabel="Đang tải công việc…" errorLabel="Chưa tải được công việc." />
+            <ResourceStatus
+              resource={jobs}
+              loadingLabel="Đang tải công việc…"
+              errorLabel="Chưa tải được công việc."
+            />
           )}
         </section>
 
@@ -95,8 +117,14 @@ export default function StaffPage() {
                           {added.map((photo) => (
                             <li key={photo.id}>
                               <figure className="sample-photo">
-                                <AuthImage className="ops-preview" src={photo.url} alt={photo.title} />
-                                <figcaption>{photo.title} · mã {photo.id}</figcaption>
+                                <AuthImage
+                                  className="ops-preview"
+                                  src={photo.url}
+                                  alt={photo.title}
+                                />
+                                <figcaption>
+                                  {photo.title} · mã {photo.id}
+                                </figcaption>
                               </figure>
                             </li>
                           ))}

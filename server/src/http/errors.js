@@ -12,7 +12,13 @@ export class HttpError extends Error {
   }
 
   toBody() {
-    return { error: { code: this.code, message: this.message, ...(this.fields ? { fields: this.fields } : {}) } }
+    return {
+      error: {
+        code: this.code,
+        message: this.message,
+        ...(this.fields ? { fields: this.fields } : {}),
+      },
+    }
   }
 }
 
@@ -28,10 +34,14 @@ export const MESSAGES = Object.freeze({
   serverPrice: 'Giá do máy chủ tính.',
 })
 
-export const badRequest = (message = MESSAGES.validation, fields) => new HttpError(400, 'VALIDATION_ERROR', message, fields)
-export const invalidSignature = (message, fields) => new HttpError(400, 'INVALID_SIGNATURE', message, fields)
-export const unauthorized = (message = MESSAGES.unauthorized) => new HttpError(401, 'UNAUTHORIZED', message)
+export const badRequest = (message = MESSAGES.validation, fields) =>
+  new HttpError(400, 'VALIDATION_ERROR', message, fields)
+export const invalidSignature = (message, fields) =>
+  new HttpError(400, 'INVALID_SIGNATURE', message, fields)
+export const unauthorized = (message = MESSAGES.unauthorized) =>
+  new HttpError(401, 'UNAUTHORIZED', message)
 export const forbidden = (message = MESSAGES.forbidden) => new HttpError(403, 'FORBIDDEN', message)
 export const notFound = (message = MESSAGES.notFound) => new HttpError(404, 'NOT_FOUND', message)
 export const conflict = (message, fields) => new HttpError(409, 'CONFLICT', message, fields)
-export const payloadTooLarge = (message = MESSAGES.tooLarge, fields) => new HttpError(413, 'PAYLOAD_TOO_LARGE', message, fields)
+export const payloadTooLarge = (message = MESSAGES.tooLarge, fields) =>
+  new HttpError(413, 'PAYLOAD_TOO_LARGE', message, fields)

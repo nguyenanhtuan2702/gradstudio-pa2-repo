@@ -9,7 +9,10 @@ export function isValidId(value) {
 
 // Returns the validated id or throws 400 with a message for that path field.
 export function requireId(value, field = 'id') {
-  if (!isValidId(value)) throw badRequest('Mã không hợp lệ.', { [field]: 'Mã chỉ gồm chữ, số, "-" hoặc "_" (tối đa 64 ký tự).' })
+  if (!isValidId(value))
+    throw badRequest('Mã không hợp lệ.', {
+      [field]: 'Mã chỉ gồm chữ, số, "-" hoặc "_" (tối đa 64 ký tự).',
+    })
   return value
 }
 

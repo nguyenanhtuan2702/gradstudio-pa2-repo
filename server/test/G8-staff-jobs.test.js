@@ -74,7 +74,10 @@ test('G8 PATCH /api/staff/jobs/:id transitions in any order among 3 closed statu
   assert.equal(legacy.body.error.code, 'VALIDATION_ERROR')
   assert.ok(legacy.body.error.fields.status)
 
-  const extra = await mai.patch('/api/staff/jobs/job-1001-makeup', { status: 'Đang làm', note: 'extra' })
+  const extra = await mai.patch('/api/staff/jobs/job-1001-makeup', {
+    status: 'Đang làm',
+    note: 'extra',
+  })
   assert.equal(extra.status, 400)
   assert.equal(extra.body.error.code, 'VALIDATION_ERROR')
   assert.ok(extra.body.error.fields.note)
@@ -109,17 +112,25 @@ test('G8 job locks enforce cancelled, completed, paid 70%, pending 70%, edit bef
   assert.equal(makeupPending.status, 409)
   assert.match(makeupPending.body.error.message, /\d{2}:\d{2}/)
 
-  const photoPending = await tuan.patch('/api/staff/jobs/job-1001-photo', { status: 'Chưa bắt đầu' })
+  const photoPending = await tuan.patch('/api/staff/jobs/job-1001-photo', {
+    status: 'Chưa bắt đầu',
+  })
   assert.equal(photoPending.status, 409)
   assert.match(photoPending.body.error.message, /\d{2}:\d{2}/)
 
   // Once expired, lazy expiry unlocks the job.
-  await sql(app, "UPDATE payments SET expires_at = now() - interval '1 minute' WHERE id = 'pay700100000001'")
+  await sql(
+    app,
+    "UPDATE payments SET expires_at = now() - interval '1 minute' WHERE id = 'pay700100000001'",
+  )
   const makeupUnlocked = await mai.patch('/api/staff/jobs/job-1001-makeup', { status: 'Đang làm' })
   assert.equal(makeupUnlocked.status, 200)
 
   // Setting finalFileLink locks Chỉnh ảnh.
-  await sql(app, "UPDATE bookings SET final_file_link = 'https://example.test/GS-1002' WHERE id = 'GS-1002'")
+  await sql(
+    app,
+    "UPDATE bookings SET final_file_link = 'https://example.test/GS-1002' WHERE id = 'GS-1002'",
+  )
   const s3AfterLink = await staff3.get('/api/staff/jobs')
   const editAfterLinkView = s3AfterLink.body.items.find((item) => item.id === 'job-1002-edit')
   assert.equal(editAfterLinkView.locked, true)
@@ -135,7 +146,9 @@ test('G8 job locks enforce cancelled, completed, paid 70%, pending 70%, edit bef
   assert.equal(maiCancelledList.body.items[0].locked, true)
   assert.equal(maiCancelledList.body.items[0].lockReason, 'Booking đã hủy')
 
-  const patchCancelled = await mai.patch('/api/staff/jobs/job-1001-makeup', { status: 'Hoàn thành' })
+  const patchCancelled = await mai.patch('/api/staff/jobs/job-1001-makeup', {
+    status: 'Hoàn thành',
+  })
   assert.equal(patchCancelled.status, 409)
 
   // Completed booking locks all jobs.
@@ -161,6 +174,9 @@ test("S4 staff cannot update another staff member's job and non-staff roles get 
 
   for (const caller of [linh, thao]) {
     assert.equal((await caller.get('/api/staff/jobs')).status, 403)
-    assert.equal((await caller.patch('/api/staff/jobs/job-1001-makeup', { status: 'Đang làm' })).status, 403)
+    assert.equal(
+      (await caller.patch('/api/staff/jobs/job-1001-makeup', { status: 'Đang làm' })).status,
+      403,
+    )
   }
 })

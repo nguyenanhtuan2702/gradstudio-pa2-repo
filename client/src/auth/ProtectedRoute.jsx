@@ -8,11 +8,16 @@ export default function ProtectedRoute({ allowedRoles, children }) {
 
   if (!user) {
     // sessionNotice explains a forced sign-out (401); LoginPage shows it.
-    return <Navigate
-      to="/login"
-      state={{ from: location, notice: sessionNotice || location.state?.authExpiredNotice || undefined }}
-      replace
-    />
+    return (
+      <Navigate
+        to="/login"
+        state={{
+          from: location,
+          notice: sessionNotice || location.state?.authExpiredNotice || undefined,
+        }}
+        replace
+      />
+    )
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {

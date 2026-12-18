@@ -30,12 +30,15 @@ export default function useResource(key, loader) {
         if (active) setResult({ key, loader, attempt, status: 'error', data: null, error })
       })
 
-    return () => { active = false }
+    return () => {
+      active = false
+    }
   }, [key, loader, attempt])
 
-  const state = result?.key === key && result?.loader === loader && result?.attempt === attempt
-    ? result
-    : { status: 'loading', data: null, error: null }
+  const state =
+    result?.key === key && result?.loader === loader && result?.attempt === attempt
+      ? result
+      : { status: 'loading', data: null, error: null }
 
   return {
     ...state,

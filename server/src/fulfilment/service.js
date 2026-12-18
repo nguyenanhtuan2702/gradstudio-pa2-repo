@@ -12,13 +12,14 @@ export async function saveSelectionInTx(db, booking, selectedPhotoIds) {
 
   const unique = new Set(selectedPhotoIds)
   if (unique.size !== selectedPhotoIds.length) {
-    throw badRequest('Dữ liệu không hợp lệ.', { selectedPhotoIds: 'Danh sách ảnh chọn không được trùng lặp.' })
+    throw badRequest('Dữ liệu không hợp lệ.', {
+      selectedPhotoIds: 'Danh sách ảnh chọn không được trùng lặp.',
+    })
   }
 
-  const { rows: [pkg] } = await db.query(
-    'SELECT edited_photos FROM packages WHERE id = $1',
-    [booking.package_id],
-  )
+  const {
+    rows: [pkg],
+  } = await db.query('SELECT edited_photos FROM packages WHERE id = $1', [booking.package_id])
   const maxEdited = pkg?.edited_photos ?? 0
   if (selectedPhotoIds.length > maxEdited) {
     throw badRequest('Dữ liệu không hợp lệ.', {
@@ -72,10 +73,14 @@ export async function receivePhotos(bookingId, user) {
     const booking = await getById(db, bookingId, { forUpdate: true })
     if (!booking) throw notFound('Không tìm thấy booking.')
     if (user.role !== 'customer' || booking.customer_id !== user.id) throw forbidden()
-    if (booking.status !== 'Đã đặt lịch'
-      || booking.payment_status !== 'Đã thanh toán đủ'
-      || !booking.final_file_link.trim()) {
-      throw conflict('Chưa đủ điều kiện nhận ảnh: cần thanh toán đủ 100% và có link file hoàn thiện từ studio.')
+    if (
+      booking.status !== 'Đã đặt lịch' ||
+      booking.payment_status !== 'Đã thanh toán đủ' ||
+      !booking.final_file_link.trim()
+    ) {
+      throw conflict(
+        'Chưa đủ điều kiện nhận ảnh: cần thanh toán đủ 100% và có link file hoàn thiện từ studio.',
+      )
     }
 
     // setState owns both writes. Keep view construction in this transaction too,

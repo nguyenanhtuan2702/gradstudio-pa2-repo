@@ -9,14 +9,22 @@ import { fileURLToPath } from 'node:url'
 import { client, startApp } from './helpers.js'
 
 let app
-before(async () => { app = await startApp() })
-after(async () => { await app?.close() })
+before(async () => {
+  app = await startApp()
+})
+after(async () => {
+  await app?.close()
+})
 
 test('S3 with CORS_ORIGIN empty no origin ever gets a CORS header', async () => {
   for (const origin of ['http://attacker.example', 'http://localhost:4173', 'null']) {
     const response = await client(app).get('/api/catalogue', { headers: { Origin: origin } })
     assert.equal(response.status, 200)
-    assert.deepEqual(Object.keys(response.headers).filter((name) => name.startsWith('access-control-')), [], origin)
+    assert.deepEqual(
+      Object.keys(response.headers).filter((name) => name.startsWith('access-control-')),
+      [],
+      origin,
+    )
   }
   const preflight = await client(app).send('OPTIONS', '/api/auth/login', {
     headers: { Origin: 'http://attacker.example', 'Access-Control-Request-Method': 'POST' },
@@ -29,14 +37,30 @@ test('S3 the server refuses to start with CORS_ORIGIN="*"', async () => {
   const env = { ...process.env, CORS_ORIGIN: '*', PORT: '0', REMINDER_INTERVAL_SECONDS: '0' }
   const result = await new Promise((resolve) => {
     let output = ''
-    const child = spawn(process.execPath, ['src/server.js'], { cwd: serverDir, env, stdio: ['ignore', 'pipe', 'pipe'] })
-    const timer = setTimeout(() => { child.kill(); resolve({ code: 'timeout', output }) }, 20_000)
+    const child = spawn(process.execPath, ['src/server.js'], {
+      cwd: serverDir,
+      env,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
+    const timer = setTimeout(() => {
+      child.kill()
+      resolve({ code: 'timeout', output })
+    }, 20_000)
     child.stdout.on('data', (chunk) => {
       output += chunk
-      if (/listening on port/i.test(output)) { clearTimeout(timer); child.kill(); resolve({ code: 'started', output }) }
+      if (/listening on port/i.test(output)) {
+        clearTimeout(timer)
+        child.kill()
+        resolve({ code: 'started', output })
+      }
     })
-    child.stderr.on('data', (chunk) => { output += chunk })
-    child.on('exit', (code) => { clearTimeout(timer); resolve({ code, output }) })
+    child.stderr.on('data', (chunk) => {
+      output += chunk
+    })
+    child.on('exit', (code) => {
+      clearTimeout(timer)
+      resolve({ code, output })
+    })
   })
   assert.notEqual(result.code, 'started', 'the server must not listen with CORS_ORIGIN="*"')
   assert.notEqual(result.code, 0)

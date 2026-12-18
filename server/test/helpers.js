@@ -43,13 +43,19 @@ let openApps = 0
 // read once per process (node --test runs each file in its own process), so pass them to the
 // first startApp() call of the file.
 export async function startApp({ env = {} } = {}) {
-  if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL must point to an empty test database')
+  if (!process.env.DATABASE_URL)
+    throw new Error('DATABASE_URL must point to an empty test database')
   if (!modules) {
-    Object.assign(process.env, TEST_ENV, {
-      JWT_SECRET: randomBytes(32).toString('hex'),
-      VNP_HASH_SECRET: randomBytes(32).toString('hex').toUpperCase(),
-      UPLOAD_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'gradstudio-uploads-')),
-    }, env)
+    Object.assign(
+      process.env,
+      TEST_ENV,
+      {
+        JWT_SECRET: randomBytes(32).toString('hex'),
+        VNP_HASH_SECRET: randomBytes(32).toString('hex').toUpperCase(),
+        UPLOAD_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'gradstudio-uploads-')),
+      },
+      env,
+    )
     const [{ createApp }, { pool }, { seed }] = await Promise.all([
       import('../src/app.js'),
       import('../src/db/pool.js'),
@@ -57,10 +63,13 @@ export async function startApp({ env = {} } = {}) {
     ])
     modules = { createApp, pool, seed, poolEnded: false }
   }
-  if (modules.poolEnded) throw new Error('startApp() after the last close(): use one app per test file')
+  if (modules.poolEnded)
+    throw new Error('startApp() after the last close(): use one app per test file')
 
   const server = await new Promise((resolve, reject) => {
-    const listening = modules.createApp().listen(0, '127.0.0.1', (error) => (error ? reject(error) : resolve(listening)))
+    const listening = modules
+      .createApp()
+      .listen(0, '127.0.0.1', (error) => (error ? reject(error) : resolve(listening)))
   })
   openApps++
   let closed = false
@@ -93,7 +102,10 @@ export async function login(app, name) {
   const { DEMO_ACCOUNTS } = await import('../src/db/seedData.js')
   const account = DEMO_ACCOUNTS[name]
   if (!account) throw new Error(`unknown demo account "${name}"`)
-  const response = await client(app).post('/api/auth/login', { email: account.email, password: account.password })
+  const response = await client(app).post('/api/auth/login', {
+    email: account.email,
+    password: account.password,
+  })
   if (response.status !== 200 || typeof response.body?.token !== 'string') {
     throw new Error(`login(${name}) answered ${response.status}: ${JSON.stringify(response.body)}`)
   }
@@ -104,7 +116,11 @@ async function readBody(response) {
   const type = response.headers.get('content-type') || ''
   if (type.includes('application/json')) {
     const text = await response.text()
-    try { return JSON.parse(text) } catch { return text }
+    try {
+      return JSON.parse(text)
+    } catch {
+      return text
+    }
   }
   if (type.startsWith('text/')) return response.text()
   const buffer = Buffer.from(await response.arrayBuffer())
@@ -114,7 +130,13 @@ async function readBody(response) {
 export function client(app, token) {
   const send = async (method, urlPath, { json, raw, form, headers = {} } = {}) => {
     const finalHeaders = { ...headers }
-    if (token && !('authorization' in Object.fromEntries(Object.keys(finalHeaders).map((key) => [key.toLowerCase(), 1])))) {
+    if (
+      token &&
+      !(
+        'authorization' in
+        Object.fromEntries(Object.keys(finalHeaders).map((key) => [key.toLowerCase(), 1]))
+      )
+    ) {
       finalHeaders.Authorization = `Bearer ${token}`
     }
     let body
@@ -124,8 +146,17 @@ export function client(app, token) {
       body = JSON.stringify(json)
       finalHeaders['Content-Type'] ??= 'application/json'
     }
-    const response = await fetch(`${app.baseUrl}${urlPath}`, { method, headers: finalHeaders, body, redirect: 'manual' })
-    return { status: response.status, body: await readBody(response), headers: Object.fromEntries(response.headers) }
+    const response = await fetch(`${app.baseUrl}${urlPath}`, {
+      method,
+      headers: finalHeaders,
+      body,
+      redirect: 'manual',
+    })
+    return {
+      status: response.status,
+      body: await readBody(response),
+      headers: Object.fromEntries(response.headers),
+    }
   }
 
   return {
@@ -143,7 +174,11 @@ export function client(app, token) {
         form = new FormData()
         for (const [key, value] of Object.entries(fields)) {
           if (value && typeof value === 'object' && 'data' in value) {
-            form.append(key, new Blob([value.data], { type: value.type || 'application/octet-stream' }), value.filename || 'file')
+            form.append(
+              key,
+              new Blob([value.data], { type: value.type || 'application/octet-stream' }),
+              value.filename || 'file',
+            )
           } else {
             form.append(key, String(value))
           }

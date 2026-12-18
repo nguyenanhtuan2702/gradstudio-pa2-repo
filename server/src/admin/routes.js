@@ -24,33 +24,48 @@ const NAME_TAKEN = 'Tên đã được dùng cho một tài khoản khác.'
 
 // No `role` here: it is an unknown field (400); the new account is always an Admin.
 const accountBody = z.strictObject({
-  name: z.string({ error: NAME_MESSAGE }).trim().min(2, { error: NAME_MESSAGE }).max(100, { error: NAME_MESSAGE }),
+  name: z
+    .string({ error: NAME_MESSAGE })
+    .trim()
+    .min(2, { error: NAME_MESSAGE })
+    .max(100, { error: NAME_MESSAGE }),
   email: z.email({ error: EMAIL_MESSAGE }).max(254, { error: EMAIL_MESSAGE }),
-  password: z.string({ error: PASSWORD_MESSAGE }).min(8, { error: PASSWORD_MESSAGE }).max(72, { error: PASSWORD_MESSAGE }),
+  password: z
+    .string({ error: PASSWORD_MESSAGE })
+    .min(8, { error: PASSWORD_MESSAGE })
+    .max(72, { error: PASSWORD_MESSAGE }),
 })
 
 router.get('/accounts', async (req, res) => {
   res.json({ items: await listAdminAccounts(pool) })
 })
 
-router.post('/accounts', validate({ body: accountBody, message: 'Dữ liệu tài khoản không hợp lệ.' }), async (req, res) => {
-  const { name, password } = req.valid.body
-  const email = req.valid.body.email.toLowerCase()
-  const passwordHash = await hashPassword(password)
+router.post(
+  '/accounts',
+  validate({ body: accountBody, message: 'Dữ liệu tài khoản không hợp lệ.' }),
+  async (req, res) => {
+    const { name, password } = req.valid.body
+    const email = req.valid.body.email.toLowerCase()
+    const passwordHash = await hashPassword(password)
 
-  const account = await withTx(async (db) => {
-    const taken = await findTaken(db, { email, name })
-    if (taken.email || taken.name) throw takenError(taken)
-    try {
-      return await insertAdmin(db, { name, email, passwordHash })
-    } catch (error) {
-      // Two requests at the same moment: the unique index decides.
-      if (error.code === '23505') throw takenError({ email: /email/.test(error.constraint || ''), name: /name/.test(error.constraint || '') })
-      throw error
-    }
-  })
-  res.status(201).json(account)
-})
+    const account = await withTx(async (db) => {
+      const taken = await findTaken(db, { email, name })
+      if (taken.email || taken.name) throw takenError(taken)
+      try {
+        return await insertAdmin(db, { name, email, passwordHash })
+      } catch (error) {
+        // Two requests at the same moment: the unique index decides.
+        if (error.code === '23505')
+          throw takenError({
+            email: /email/.test(error.constraint || ''),
+            name: /name/.test(error.constraint || ''),
+          })
+        throw error
+      }
+    })
+    res.status(201).json(account)
+  },
+)
 
 function takenError(taken) {
   const fields = {}
@@ -66,7 +81,13 @@ const CLOSING_MESSAGE = 'Giờ đóng cửa phải sau giờ mở cửa.'
 const WEEKEND_CLOSING_MESSAGE = 'Giờ đóng cửa cuối tuần phải sau giờ mở cửa cuối tuần.'
 const HOURS_MESSAGE = 'Nhập số giờ nguyên từ 1 đến 168.'
 const UNKNOWN_FIELD = 'Trường này không được hỗ trợ.'
-const SETTINGS_FIELDS = ['openingTime', 'closingTime', 'weekendOpeningTime', 'weekendClosingTime', 'reminderHoursBefore']
+const SETTINGS_FIELDS = [
+  'openingTime',
+  'closingTime',
+  'weekendOpeningTime',
+  'weekendClosingTime',
+  'reminderHoursBefore',
+]
 const OPTIONAL = new Set(['weekendOpeningTime', 'weekendClosingTime'])
 
 const toBody = (settings) => ({
@@ -84,14 +105,16 @@ function checkSettings(body, stored) {
     return { fields: { body: 'Body phải là một đối tượng JSON.' } }
   }
   const fields = {}
-  for (const key of Object.keys(body)) if (!SETTINGS_FIELDS.includes(key)) fields[key] = UNKNOWN_FIELD
+  for (const key of Object.keys(body))
+    if (!SETTINGS_FIELDS.includes(key)) fields[key] = UNKNOWN_FIELD
 
   for (const key of ['openingTime', 'closingTime', 'weekendOpeningTime', 'weekendClosingTime']) {
     if (OPTIONAL.has(key) && body[key] === undefined) continue
     if (!isValidTime(body[key])) fields[key] = TIME_MESSAGE
   }
   const hours = body.reminderHoursBefore
-  if (!Number.isInteger(hours) || hours < 1 || hours > 168) fields.reminderHoursBefore = HOURS_MESSAGE
+  if (!Number.isInteger(hours) || hours < 1 || hours > 168)
+    fields.reminderHoursBefore = HOURS_MESSAGE
 
   const value = {
     openingTime: body.openingTime,
@@ -100,11 +123,18 @@ function checkSettings(body, stored) {
     weekendClosingTime: body.weekendClosingTime ?? stored.weekendClosingTime,
     reminderHoursBefore: hours,
   }
-  if (!fields.openingTime && !fields.closingTime && toMinutes(value.closingTime) <= toMinutes(value.openingTime)) {
+  if (
+    !fields.openingTime &&
+    !fields.closingTime &&
+    toMinutes(value.closingTime) <= toMinutes(value.openingTime)
+  ) {
     fields.closingTime = CLOSING_MESSAGE
   }
-  if (!fields.weekendOpeningTime && !fields.weekendClosingTime
-    && toMinutes(value.weekendClosingTime) <= toMinutes(value.weekendOpeningTime)) {
+  if (
+    !fields.weekendOpeningTime &&
+    !fields.weekendClosingTime &&
+    toMinutes(value.weekendClosingTime) <= toMinutes(value.weekendOpeningTime)
+  ) {
     fields.weekendClosingTime = WEEKEND_CLOSING_MESSAGE
   }
   return Object.keys(fields).length ? { fields } : { value }

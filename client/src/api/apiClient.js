@@ -9,7 +9,9 @@ export class ApiError extends Error {
 
   /** The server's per-field reasons, e.g. ["Nhập e-mail hợp lệ.", …]. */
   fieldMessages() {
-    return [...new Set(Object.values(this.fields).filter((value) => typeof value === 'string' && value))]
+    return [
+      ...new Set(Object.values(this.fields).filter((value) => typeof value === 'string' && value)),
+    ]
   }
 }
 
@@ -54,7 +56,10 @@ export async function apiRequest(path, { method = 'GET', token, body, headers, s
     })
   } catch (cause) {
     if (cause?.name === 'AbortError') throw cause
-    throw new ApiError('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.', { status: 0, code: 'NETWORK_ERROR' })
+    throw new ApiError('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.', {
+      status: 0,
+      code: 'NETWORK_ERROR',
+    })
   }
 
   let payload = null

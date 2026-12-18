@@ -22,7 +22,8 @@ const servicePresentation = Object.freeze({
   'svc-graduation': {
     image: '/assets/images/TotNghiep.jpg',
     alt: 'Mèo con nhìn nghiêng giữa những tán cây xanh',
-    description: 'Chụp cá nhân hoặc nhóm nhỏ, tùy chọn makeup. Gói Tốt nghiệp Premium gồm 2 giờ chụp và 30 ảnh chỉnh.',
+    description:
+      'Chụp cá nhân hoặc nhóm nhỏ, tùy chọn makeup. Gói Tốt nghiệp Premium gồm 2 giờ chụp và 30 ảnh chỉnh.',
   },
   'svc-portrait': {
     image: '/assets/images/ChanDung.jpg',
@@ -42,7 +43,9 @@ function formatHours(value) {
 
 // per_person packages: price is per person, total = price × headcount (docs/api/02-catalogue.md).
 function packagePrice(item) {
-  return item.pricing === 'per_person' ? `${formatPrice(item.price)}/người` : formatPrice(item.price)
+  return item.pricing === 'per_person'
+    ? `${formatPrice(item.price)}/người`
+    : formatPrice(item.price)
 }
 
 function CatalogueSections({ catalogue, onSelectPackage }) {
@@ -51,10 +54,15 @@ function CatalogueSections({ catalogue, onSelectPackage }) {
   const extras = Array.isArray(catalogue.extras) ? catalogue.extras : []
   const photos = Array.isArray(catalogue.photos) ? catalogue.photos : []
   const reviews = Array.isArray(catalogue.reviews) ? catalogue.reviews : []
-  const noItems = !services.length && !packages.length && !extras.length && !photos.length && !reviews.length
+  const noItems =
+    !services.length && !packages.length && !extras.length && !photos.length && !reviews.length
 
   if (noItems) {
-    return <EmptyState title="Danh mục hiện chưa có dữ liệu" headingLevel={2}>Vui lòng quay lại sau.</EmptyState>
+    return (
+      <EmptyState title="Danh mục hiện chưa có dữ liệu" headingLevel={2}>
+        Vui lòng quay lại sau.
+      </EmptyState>
+    )
   }
 
   return (
@@ -66,7 +74,9 @@ function CatalogueSections({ catalogue, onSelectPackage }) {
             {services.map((service) => (
               <article className="gs-card catalogue-card" key={service.id}>
                 {servicePresentation[service.id] && (
-                  <div className={`service-art${service.id === 'svc-graduation' ? ' service-art--b' : service.id === 'svc-portrait' ? ' service-art--c' : ''}`}>
+                  <div
+                    className={`service-art${service.id === 'svc-graduation' ? ' service-art--b' : service.id === 'svc-portrait' ? ' service-art--c' : ''}`}
+                  >
                     <img
                       className="service-art__image"
                       src={servicePresentation[service.id].image}
@@ -76,18 +86,33 @@ function CatalogueSections({ catalogue, onSelectPackage }) {
                   </div>
                 )}
                 <h3>{service.name}</h3>
-                {servicePresentation[service.id] && <p>{servicePresentation[service.id].description}</p>}
+                {servicePresentation[service.id] && (
+                  <p>{servicePresentation[service.id].description}</p>
+                )}
                 <p className="price">
                   Từ {formatPrice(service.fromPrice)}
-                  {packages.some((item) => item.serviceId === service.id && item.pricing === 'per_person' && item.price === service.fromPrice) && '/người'}
+                  {packages.some(
+                    (item) =>
+                      item.serviceId === service.id &&
+                      item.pricing === 'per_person' &&
+                      item.price === service.fromPrice,
+                  ) && '/người'}
                 </p>
-                <a className="gs-btn gs-btn--secondary catalogue-inquiry" href="#chat" onClick={() => onSelectPackage(service.name)}>
+                <a
+                  className="gs-btn gs-btn--secondary catalogue-inquiry"
+                  href="#chat"
+                  onClick={() => onSelectPackage(service.name)}
+                >
                   Hỏi về gói này
                 </a>
               </article>
             ))}
           </div>
-        ) : <EmptyState title="Chưa có dịch vụ">Danh sách dịch vụ hiện chưa được cung cấp.</EmptyState>}
+        ) : (
+          <EmptyState title="Chưa có dịch vụ">
+            Danh sách dịch vụ hiện chưa được cung cấp.
+          </EmptyState>
+        )}
       </section>
 
       <section aria-labelledby="packages-title">
@@ -97,21 +122,30 @@ function CatalogueSections({ catalogue, onSelectPackage }) {
             {packages.map((item) => (
               <article className="gs-card catalogue-card" key={item.id}>
                 <h3>{item.name}</h3>
-                <p>{formatHours(item.shootHours)} giờ chụp · {item.editedPhotos} ảnh chỉnh{item.includesMakeup ? ' · đã gồm makeup' : ''}</p>
+                <p>
+                  {formatHours(item.shootHours)} giờ chụp · {item.editedPhotos} ảnh chỉnh
+                  {item.includesMakeup ? ' · đã gồm makeup' : ''}
+                </p>
                 {item.pricing === 'per_person' && (
                   <p className="meta">
-                    Tính theo số người ({item.minHeadcount}–{item.maxHeadcount} người): tổng tiền = giá mỗi người × số người.
-                    Số ảnh chỉnh không đổi theo số người.
+                    Tính theo số người ({item.minHeadcount}–{item.maxHeadcount} người): tổng tiền =
+                    giá mỗi người × số người. Số ảnh chỉnh không đổi theo số người.
                   </p>
                 )}
                 <p className="price">{packagePrice(item)}</p>
-                <a className="gs-btn gs-btn--secondary catalogue-inquiry" href="#chat" onClick={() => onSelectPackage(item.name)}>
+                <a
+                  className="gs-btn gs-btn--secondary catalogue-inquiry"
+                  href="#chat"
+                  onClick={() => onSelectPackage(item.name)}
+                >
                   Hỏi về gói này
                 </a>
               </article>
             ))}
           </div>
-        ) : <EmptyState title="Chưa có gói chụp">Danh sách gói hiện chưa được cung cấp.</EmptyState>}
+        ) : (
+          <EmptyState title="Chưa có gói chụp">Danh sách gói hiện chưa được cung cấp.</EmptyState>
+        )}
       </section>
 
       <section aria-labelledby="extras-title">
@@ -121,12 +155,22 @@ function CatalogueSections({ catalogue, onSelectPackage }) {
             {extras.map((extra) => (
               <li className="gs-card catalogue-list__item" key={extra.id}>
                 <h3>{extra.name}</h3>
-                <p className="price">{extra.price ? formatPrice(extra.price) : 'Không tính thêm phí'}</p>
-                {!extra.price && <p className="meta">Studio ghi nhận yêu cầu này trên booking; giá booking là giá gói.</p>}
+                <p className="price">
+                  {extra.price ? formatPrice(extra.price) : 'Không tính thêm phí'}
+                </p>
+                {!extra.price && (
+                  <p className="meta">
+                    Studio ghi nhận yêu cầu này trên booking; giá booking là giá gói.
+                  </p>
+                )}
               </li>
             ))}
           </ul>
-        ) : <EmptyState title="Chưa có dịch vụ bổ sung">Danh sách dịch vụ bổ sung hiện chưa được cung cấp.</EmptyState>}
+        ) : (
+          <EmptyState title="Chưa có dịch vụ bổ sung">
+            Danh sách dịch vụ bổ sung hiện chưa được cung cấp.
+          </EmptyState>
+        )}
       </section>
 
       <section aria-labelledby="photos-title">
@@ -137,8 +181,13 @@ function CatalogueSections({ catalogue, onSelectPackage }) {
               const src = photo.url || localPhotoAssets[photo.id]
               return (
                 <figure className="gs-card sample-photo" key={photo.id}>
-                  {src ? <img src={src} alt={photo.alt || 'Ảnh mẫu GradStudio'} loading="lazy" /> : (
-                    <div className="sample-photo__placeholder" aria-label={photo.alt || 'Ảnh mẫu GradStudio'}>
+                  {src ? (
+                    <img src={src} alt={photo.alt || 'Ảnh mẫu GradStudio'} loading="lazy" />
+                  ) : (
+                    <div
+                      className="sample-photo__placeholder"
+                      aria-label={photo.alt || 'Ảnh mẫu GradStudio'}
+                    >
                       <span>{photo.alt || `Ảnh mẫu ${index + 1}`}</span>
                     </div>
                   )}
@@ -147,7 +196,9 @@ function CatalogueSections({ catalogue, onSelectPackage }) {
               )
             })}
           </div>
-        ) : <EmptyState title="Chưa có ảnh mẫu">Ảnh mẫu hiện chưa được cung cấp.</EmptyState>}
+        ) : (
+          <EmptyState title="Chưa có ảnh mẫu">Ảnh mẫu hiện chưa được cung cấp.</EmptyState>
+        )}
       </section>
 
       <section aria-labelledby="reviews-title">
@@ -162,7 +213,11 @@ function CatalogueSections({ catalogue, onSelectPackage }) {
               </article>
             ))}
           </div>
-        ) : <EmptyState title="Chưa có đánh giá">Đánh giá của khách hàng hiện chưa được cung cấp.</EmptyState>}
+        ) : (
+          <EmptyState title="Chưa có đánh giá">
+            Đánh giá của khách hàng hiện chưa được cung cấp.
+          </EmptyState>
+        )}
       </section>
     </div>
   )
@@ -181,23 +236,46 @@ export default function HomePage() {
           <div className="hero__body">
             <p className="meta">Studio ảnh tốt nghiệp &amp; chân dung</p>
             <h1 id="hero-title">Lưu lại ngày ra trường theo cách của bạn</h1>
-            <p className="lead">Kỷ yếu lớp, tốt nghiệp, chân dung CV — khám phá dịch vụ và cùng GradStudio lên kế hoạch cho buổi chụp của bạn.</p>
+            <p className="lead">
+              Kỷ yếu lớp, tốt nghiệp, chân dung CV — khám phá dịch vụ và cùng GradStudio lên kế
+              hoạch cho buổi chụp của bạn.
+            </p>
             <div className="gs-cluster">
-              <a className="gs-btn gs-btn--primary" href="#dich-vu">Xem gói chụp</a>
-              <a className="gs-btn gs-btn--secondary" href="#chat">Hỏi studio về lịch</a>
+              <a className="gs-btn gs-btn--primary" href="#dich-vu">
+                Xem gói chụp
+              </a>
+              <a className="gs-btn gs-btn--secondary" href="#chat">
+                Hỏi studio về lịch
+              </a>
               {user ? (
-                user.role === 'customer' && <Link className="gs-btn gs-btn--secondary" to="/bookings">Lịch chụp của tôi</Link>
-              ) : <Link className="gs-btn gs-btn--secondary" to="/login">Đăng nhập để tiếp tục</Link>}
+                user.role === 'customer' && (
+                  <Link className="gs-btn gs-btn--secondary" to="/bookings">
+                    Lịch chụp của tôi
+                  </Link>
+                )
+              ) : (
+                <Link className="gs-btn gs-btn--secondary" to="/login">
+                  Đăng nhập để tiếp tục
+                </Link>
+              )}
             </div>
           </div>
           <figure className="hero__art">
-            <img src="/assets/images/hero1.avif" alt="Ảnh mèo minh họa cho GradStudio" width="493" height="740" fetchPriority="high" />
+            <img
+              src="/assets/images/hero1.avif"
+              alt="Ảnh mèo minh họa cho GradStudio"
+              width="493"
+              height="740"
+              fetchPriority="high"
+            />
           </figure>
         </section>
 
         <div id="dich-vu">
           {status === 'loading' && <LoadingState label="Đang tải dịch vụ và danh mục…" />}
-          {status === 'error' && <ErrorState error={error} onRetry={retry} label="Không tải được danh mục" />}
+          {status === 'error' && (
+            <ErrorState error={error} onRetry={retry} label="Không tải được danh mục" />
+          )}
           {status === 'success' && (
             <CatalogueSections catalogue={data || {}} onSelectPackage={setSelectedPackageName} />
           )}
@@ -221,15 +299,23 @@ export default function HomePage() {
             </li>
             <li className="gs-card">
               <h3>Thống nhất giờ</h3>
-              <p>Studio kiểm tra lịch và đề xuất giờ phù hợp. Thống nhất giờ chưa có nghĩa là lịch đã được giữ.</p>
+              <p>
+                Studio kiểm tra lịch và đề xuất giờ phù hợp. Thống nhất giờ chưa có nghĩa là lịch đã
+                được giữ.
+              </p>
             </li>
             <li className="gs-card">
               <h3>Đặt cọc</h3>
-              <p>Lịch chỉ được giữ sau khi thanh toán cọc thành công và studio kiểm tra lại tài nguyên.</p>
+              <p>
+                Lịch chỉ được giữ sau khi thanh toán cọc thành công và studio kiểm tra lại tài
+                nguyên.
+              </p>
             </li>
             <li className="gs-card">
               <h3>Buổi chụp &amp; nhận ảnh</h3>
-              <p>Ekip chuẩn bị theo lịch đã giữ; bạn chọn ảnh cần chỉnh và nhận file khi hoàn tất.</p>
+              <p>
+                Ekip chuẩn bị theo lịch đã giữ; bạn chọn ảnh cần chỉnh và nhận file khi hoàn tất.
+              </p>
             </li>
           </ol>
         </section>

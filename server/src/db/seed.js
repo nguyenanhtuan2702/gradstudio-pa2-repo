@@ -8,7 +8,10 @@ import { pool as defaultPool } from './pool.js'
 import { hashPassword } from '../auth/passwords.js'
 import { DEMO_ACCOUNTS, seedData } from './seedData.js'
 
-const schemaSql = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'schema.sql'), 'utf8')
+const schemaSql = fs.readFileSync(
+  path.join(path.dirname(fileURLToPath(import.meta.url)), 'schema.sql'),
+  'utf8',
+)
 
 // Inserts every row of seedData.js. Values always go in as $n parameters.
 async function loadData(client, data) {
@@ -18,7 +21,15 @@ async function loadData(client, data) {
     await client.query(
       `INSERT INTO users (id, email, password_hash, name, role, skills, active, created_at)
        VALUES ($1, $2, $3, $4, $5, $6, true, $7)`,
-      [account.id, account.email, hashes[index], account.name, account.role, account.skills, data.accountsCreatedAt],
+      [
+        account.id,
+        account.email,
+        hashes[index],
+        account.name,
+        account.role,
+        account.skills,
+        data.accountsCreatedAt,
+      ],
     )
   }
 
@@ -40,17 +51,37 @@ async function loadData(client, data) {
 
   // position = order in seedData, so the catalogue keeps the contract's order after edits.
   for (const [position, service] of data.services.entries()) {
-    await client.query('INSERT INTO services (id, name, from_price, position) VALUES ($1, $2, $3, $4)', [service.id, service.name, service.fromPrice, position])
+    await client.query(
+      'INSERT INTO services (id, name, from_price, position) VALUES ($1, $2, $3, $4)',
+      [service.id, service.name, service.fromPrice, position],
+    )
   }
   for (const [position, pkg] of data.packages.entries()) {
     await client.query(
       `INSERT INTO packages (id, service_id, name, shoot_minutes, edited_photos, price, pricing, min_headcount, max_headcount, includes_makeup, position)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
-      [pkg.id, pkg.serviceId, pkg.name, pkg.shootMinutes, pkg.editedPhotos, pkg.price, pkg.pricing, pkg.minHeadcount, pkg.maxHeadcount, pkg.includesMakeup, position],
+      [
+        pkg.id,
+        pkg.serviceId,
+        pkg.name,
+        pkg.shootMinutes,
+        pkg.editedPhotos,
+        pkg.price,
+        pkg.pricing,
+        pkg.minHeadcount,
+        pkg.maxHeadcount,
+        pkg.includesMakeup,
+        position,
+      ],
     )
   }
   for (const [position, extra] of data.extras.entries()) {
-    await client.query('INSERT INTO extras (id, name, price, position) VALUES ($1, $2, $3, $4)', [extra.id, extra.name, extra.price, position])
+    await client.query('INSERT INTO extras (id, name, price, position) VALUES ($1, $2, $3, $4)', [
+      extra.id,
+      extra.name,
+      extra.price,
+      position,
+    ])
   }
   for (const [position, review] of data.reviews.entries()) {
     await client.query(
@@ -59,14 +90,23 @@ async function loadData(client, data) {
     )
   }
   for (const [position, photo] of data.samplePhotos.entries()) {
-    await client.query('INSERT INTO sample_photos (id, alt, url, position) VALUES ($1, $2, $3, $4)', [photo.id, photo.alt, photo.url, position])
+    await client.query(
+      'INSERT INTO sample_photos (id, alt, url, position) VALUES ($1, $2, $3, $4)',
+      [photo.id, photo.alt, photo.url, position],
+    )
   }
 
   for (const conversation of data.conversations) {
     await client.query(
       `INSERT INTO conversations (id, customer_id, status, day, request, block_reason, updated_at)
        VALUES ($1, $2, $3, $4, NULL, NULL, $5)`,
-      [conversation.id, conversation.customerId, conversation.status, conversation.day, conversation.updatedAt],
+      [
+        conversation.id,
+        conversation.customerId,
+        conversation.status,
+        conversation.day,
+        conversation.updatedAt,
+      ],
     )
     for (const message of conversation.messages) {
       await client.query(
@@ -78,8 +118,20 @@ async function loadData(client, data) {
       await client.query(
         `INSERT INTO proposals (id, conversation_id, status, day, makeup_start, makeup_end, shoot_start, shoot_end, room, makeup_artist, photographer, created_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
-        [proposal.id, conversation.id, proposal.status, proposal.day, proposal.makeupStart, proposal.makeupEnd,
-          proposal.shootStart, proposal.shootEnd, proposal.room, proposal.makeupArtist, proposal.photographer, proposal.createdAt],
+        [
+          proposal.id,
+          conversation.id,
+          proposal.status,
+          proposal.day,
+          proposal.makeupStart,
+          proposal.makeupEnd,
+          proposal.shootStart,
+          proposal.shootEnd,
+          proposal.room,
+          proposal.makeupArtist,
+          proposal.photographer,
+          proposal.createdAt,
+        ],
       )
     }
   }
@@ -91,10 +143,31 @@ async function loadData(client, data) {
                              makeup_artist_id, photographer_id, editor_id, extras,
                              status, payment_status, total, deposit, remaining_due, final_file_link, created_at)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)`,
-      [b.id, b.conversationId, b.proposalId, b.customerId, b.packageId, b.headcount, b.day,
-        b.makeupStart, b.makeupEnd, b.shootStart, b.shootEnd, b.room,
-        b.makeupArtistId, b.photographerId, b.editorId, b.extras,
-        b.status, b.paymentStatus, b.total, b.deposit, b.remainingDue, b.finalFileLink, b.createdAt],
+      [
+        b.id,
+        b.conversationId,
+        b.proposalId,
+        b.customerId,
+        b.packageId,
+        b.headcount,
+        b.day,
+        b.makeupStart,
+        b.makeupEnd,
+        b.shootStart,
+        b.shootEnd,
+        b.room,
+        b.makeupArtistId,
+        b.photographerId,
+        b.editorId,
+        b.extras,
+        b.status,
+        b.paymentStatus,
+        b.total,
+        b.deposit,
+        b.remainingDue,
+        b.finalFileLink,
+        b.createdAt,
+      ],
     )
   }
 
@@ -106,13 +179,25 @@ async function loadData(client, data) {
     )
   }
   for (const selection of data.selections) {
-    await client.query('INSERT INTO booking_selection (booking_id, photo_id) VALUES ($1, $2)', [selection.bookingId, selection.photoId])
+    await client.query('INSERT INTO booking_selection (booking_id, photo_id) VALUES ($1, $2)', [
+      selection.bookingId,
+      selection.photoId,
+    ])
   }
   for (const payment of data.payments) {
     await client.query(
       `INSERT INTO payments (id, booking_id, kind, amount, status, expires_at, received_late, received_at, raw_result, created_at)
        VALUES ($1, $2, $3, $4, $5, $6, false, $7, NULL, $8)`,
-      [payment.id, payment.bookingId, payment.kind, payment.amount, payment.status, payment.expiresAt, payment.receivedAt, payment.createdAt],
+      [
+        payment.id,
+        payment.bookingId,
+        payment.kind,
+        payment.amount,
+        payment.status,
+        payment.expiresAt,
+        payment.receivedAt,
+        payment.createdAt,
+      ],
     )
   }
   for (const job of data.jobs) {
@@ -125,7 +210,16 @@ async function loadData(client, data) {
     await client.query(
       `INSERT INTO reminders (id, booking_id, title, body, scheduled_at, recipient, email_status, superseded, sent_at)
        VALUES ($1, $2, $3, $4, $5, $6, $7, false, $8)`,
-      [reminder.id, reminder.bookingId, reminder.title, reminder.body, reminder.scheduledAt, reminder.recipient, reminder.emailStatus, reminder.sentAt],
+      [
+        reminder.id,
+        reminder.bookingId,
+        reminder.title,
+        reminder.body,
+        reminder.scheduledAt,
+        reminder.recipient,
+        reminder.emailStatus,
+        reminder.sentAt,
+      ],
     )
   }
 }
@@ -147,7 +241,8 @@ export async function seed({ pool = defaultPool } = {}) {
   }
 }
 
-const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+const isMain =
+  process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
 if (isMain) {
   try {
     assertConfig()

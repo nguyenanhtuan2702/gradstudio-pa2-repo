@@ -25,7 +25,9 @@ test('R3 deposit payment computes vnp_Amount on the server and refuses money or 
   assert.equal(withAmount.body.error.code, 'VALIDATION_ERROR')
   assert.ok(withAmount.body.error.fields.amount)
 
-  const withScenario = await api.post('/api/bookings/GS-1003/deposit/payment', { scenario: 'success' })
+  const withScenario = await api.post('/api/bookings/GS-1003/deposit/payment', {
+    scenario: 'success',
+  })
   assert.equal(withScenario.status, 400)
   assert.equal(withScenario.body.error.code, 'VALIDATION_ERROR')
   assert.ok(withScenario.body.error.fields.scenario)
@@ -59,7 +61,12 @@ test('R8 confirm rejects missing, forged, wrong TmnCode and wrong amount signatu
   const badCases = [
     missingHash,
     { ...validParams, vnp_SecureHash: '0'.repeat(128) },
-    buildSignedReturnParams({ paymentId, bookingId: 'GS-1003', amount: 207000, tmnCode: 'WRONG999' }),
+    buildSignedReturnParams({
+      paymentId,
+      bookingId: 'GS-1003',
+      amount: 207000,
+      tmnCode: 'WRONG999',
+    }),
     buildSignedReturnParams({ paymentId, bookingId: 'GS-1003', amount: 1000 }),
   ]
 
@@ -71,7 +78,9 @@ test('R8 confirm rejects missing, forged, wrong TmnCode and wrong amount signatu
 
   const [payment] = await sql(app, 'SELECT status FROM payments WHERE id = $1', [paymentId])
   assert.equal(payment.status, 'Chờ thanh toán')
-  const [booking] = await sql(app, 'SELECT status, payment_status FROM bookings WHERE id = $1', ['GS-1003'])
+  const [booking] = await sql(app, 'SELECT status, payment_status FROM bookings WHERE id = $1', [
+    'GS-1003',
+  ])
   assert.equal(booking.status, 'Chờ cọc 30%')
   assert.equal(booking.payment_status, 'Chờ cọc')
 })
@@ -117,13 +126,17 @@ test('R8 failed or cancelled gateway result marks payment failed, leaves booking
     amount: 207000,
     responseCode: '24',
   })
-  const confirmed = await api.post('/api/bookings/GS-1003/payments/confirm', { params: cancelParams })
+  const confirmed = await api.post('/api/bookings/GS-1003/payments/confirm', {
+    params: cancelParams,
+  })
   assert.equal(confirmed.status, 200)
   assert.equal(confirmed.body.result, 'failure')
   assert.equal(confirmed.body.bookingStatus, 'Chờ cọc 30%')
   assert.equal(confirmed.body.paymentStatus, 'Chờ cọc')
 
-  const [payment] = await sql(app, 'SELECT status FROM payments WHERE id = $1', [started.body.paymentId])
+  const [payment] = await sql(app, 'SELECT status FROM payments WHERE id = $1', [
+    started.body.paymentId,
+  ])
   assert.equal(payment.status, 'Thất bại')
 
   const retried = await api.post('/api/bookings/GS-1003/deposit/payment', {})
@@ -139,18 +152,24 @@ test('R8 expired payment confirmed after deadline records received_late and leav
   assert.equal(started.status, 200)
   const paymentId = started.body.paymentId
 
-  await sql(app, "UPDATE payments SET expires_at = now() - interval '1 minute' WHERE id = $1", [paymentId])
+  await sql(app, "UPDATE payments SET expires_at = now() - interval '1 minute' WHERE id = $1", [
+    paymentId,
+  ])
 
   const params = buildSignedReturnParams({ paymentId, bookingId: 'GS-1003', amount: 207000 })
   const late = await api.post('/api/bookings/GS-1003/payments/confirm', { params })
   assert.equal(late.status, 409)
   assert.equal(late.body.error.code, 'CONFLICT')
 
-  const [payment] = await sql(app, 'SELECT status, received_late FROM payments WHERE id = $1', [paymentId])
+  const [payment] = await sql(app, 'SELECT status, received_late FROM payments WHERE id = $1', [
+    paymentId,
+  ])
   assert.equal(payment.status, 'Thất bại')
   assert.equal(payment.received_late, true)
 
-  const [booking] = await sql(app, 'SELECT status, payment_status FROM bookings WHERE id = $1', ['GS-1003'])
+  const [booking] = await sql(app, 'SELECT status, payment_status FROM bookings WHERE id = $1', [
+    'GS-1003',
+  ])
   assert.equal(booking.status, 'Chờ cọc 30%')
   assert.equal(booking.payment_status, 'Chờ cọc')
 })
@@ -173,7 +192,7 @@ test('R8 parallel deposit starts on the same booking allow only one pending paym
   assert.equal(pending.length, 1)
 })
 
-test('S4 another customer cannot start or confirm payment on someone else\'s booking', async () => {
+test("S4 another customer cannot start or confirm payment on someone else's booking", async () => {
   const customer2Token = await login(app, 'customer2')
   const linhToken = await login(app, 'linh')
   const c2 = client(app, customer2Token)

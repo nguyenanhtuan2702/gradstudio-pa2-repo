@@ -7,19 +7,29 @@ export async function listForBooking(db, bookingId) {
       ORDER BY created_at, id`,
     [bookingId],
   )
-  return rows.map((row) => ({ id: row.id, bookingId: row.booking_id, title: row.title, url: row.url }))
+  return rows.map((row) => ({
+    id: row.id,
+    bookingId: row.booking_id,
+    title: row.title,
+    url: row.url,
+  }))
 }
 
 // Staff "assigned" to a booking = has any job on it (TN §2.9). Read-only on Phúc's jobs
 // table, agreed with Phúc (CHANGELOG-NOI-BO 11/12); uploads never write to jobs.
 export async function isAssignedStaff(db, bookingId, staffId) {
-  const { rows } = await db.query('SELECT 1 FROM jobs WHERE booking_id = $1 AND staff_id = $2 LIMIT 1', [bookingId, staffId])
+  const { rows } = await db.query(
+    'SELECT 1 FROM jobs WHERE booking_id = $1 AND staff_id = $2 LIMIT 1',
+    [bookingId, staffId],
+  )
   return rows.length > 0
 }
 
 // New uploaded preview: id photo-<n> (photo_seq starts at 2), url = the protected file endpoint.
 export async function insertUploadedPhoto(db, { bookingId, title, storageKey, uploadedBy }) {
-  const { rows: [{ id }] } = await db.query("SELECT 'photo-' || nextval('photo_seq') AS id")
+  const {
+    rows: [{ id }],
+  } = await db.query("SELECT 'photo-' || nextval('photo_seq') AS id")
   const url = `/api/bookings/${bookingId}/photos/${id}/file`
   await db.query(
     `INSERT INTO photos (id, booking_id, title, url, storage_key, uploaded_by)

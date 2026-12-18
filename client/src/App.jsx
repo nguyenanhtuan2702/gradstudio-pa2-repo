@@ -37,7 +37,9 @@ function NotFound() {
       <main className="site-main gs-stack" id="main-content">
         <h1>Không tìm thấy trang</h1>
         <p>Địa chỉ này không có trong GradStudio.</p>
-        <Link className="gs-btn gs-btn--secondary" to="/">Quay lại trang chủ</Link>
+        <Link className="gs-btn gs-btn--secondary" to="/">
+          Quay lại trang chủ
+        </Link>
       </main>
       <SiteFooter />
     </>
@@ -49,38 +51,56 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<HomeRoute />} />
       <Route path="/login" element={<LoginRoute />} />
-      <Route path="/studio" element={(
-        <ProtectedRoute allowedRoles={['admin']}>
-          <StudioPage />
-        </ProtectedRoute>
-      )} />
-      <Route path="/bookings" element={(
-        <ProtectedRoute allowedRoles={['customer']}>
-          <MyBookingsPage />
-        </ProtectedRoute>
-      )} />
-      <Route path="/bookings/:id" element={(
-        <ProtectedRoute allowedRoles={['customer']}>
-          <BookingPage />
-        </ProtectedRoute>
-      )} />
+      <Route
+        path="/studio"
+        element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <StudioPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/bookings"
+        element={
+          <ProtectedRoute allowedRoles={['customer']}>
+            <MyBookingsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/bookings/:id"
+        element={
+          <ProtectedRoute allowedRoles={['customer']}>
+            <BookingPage />
+          </ProtectedRoute>
+        }
+      />
       {/* VNPay return URL (VNP_RETURN_URL). A customer whose session ended while paying signs in
           and comes back here with the vnp_* parameters, so the payment is still confirmed. */}
-      <Route path="/thanh-toan/ket-qua" element={(
-        <ProtectedRoute allowedRoles={['customer']}>
-          <PaymentResultPage />
-        </ProtectedRoute>
-      )} />
-      <Route path="/staff" element={(
-        <ProtectedRoute allowedRoles={['staff']}>
-          <StaffPage />
-        </ProtectedRoute>
-      )} />
-      <Route path="/superadmin" element={(
-        <ProtectedRoute allowedRoles={['superadmin']}>
-          <SuperadminPage />
-        </ProtectedRoute>
-      )} />
+      <Route
+        path="/thanh-toan/ket-qua"
+        element={
+          <ProtectedRoute allowedRoles={['customer']}>
+            <PaymentResultPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/staff"
+        element={
+          <ProtectedRoute allowedRoles={['staff']}>
+            <StaffPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/superadmin"
+        element={
+          <ProtectedRoute allowedRoles={['superadmin']}>
+            <SuperadminPage />
+          </ProtectedRoute>
+        }
+      />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )

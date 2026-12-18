@@ -23,8 +23,14 @@ const integer = (name, defaultValue, { min, max } = {}) => {
   const raw = text(name)
   if (raw === '') return defaultValue
   const value = Number(raw)
-  if (!Number.isInteger(value) || (min !== undefined && value < min) || (max !== undefined && value > max)) {
-    errors.push(`${name} phải là số nguyên${min !== undefined ? ` ≥ ${min}` : ''}${max !== undefined ? ` và ≤ ${max}` : ''}.`)
+  if (
+    !Number.isInteger(value) ||
+    (min !== undefined && value < min) ||
+    (max !== undefined && value > max)
+  ) {
+    errors.push(
+      `${name} phải là số nguyên${min !== undefined ? ` ≥ ${min}` : ''}${max !== undefined ? ` và ≤ ${max}` : ''}.`,
+    )
     return defaultValue
   }
   return value
@@ -34,7 +40,7 @@ const integer = (name, defaultValue, { min, max } = {}) => {
 const durationSeconds = (name, defaultValue) => {
   const raw = text(name, defaultValue)
   const match = /^(\d+)\s*([smh]?)$/.exec(raw)
-  const seconds = match ? Number(match[1]) * ({ '': 1, s: 1, m: 60, h: 3600 })[match[2]] : NaN
+  const seconds = match ? Number(match[1]) * { '': 1, s: 1, m: 60, h: 3600 }[match[2]] : NaN
   if (!Number.isFinite(seconds) || seconds < 60 || seconds > 24 * 3600) {
     errors.push(`${name} phải trong khoảng 1m–24h (ví dụ 8h).`)
     return 8 * 3600
@@ -56,7 +62,8 @@ const appNow = (() => {
 })()
 
 const corsOrigin = text('CORS_ORIGIN')
-if (corsOrigin === '*') errors.push('CORS_ORIGIN không được là "*"; để trống hoặc ghi đúng một origin.')
+if (corsOrigin === '*')
+  errors.push('CORS_ORIGIN không được là "*"; để trống hoặc ghi đúng một origin.')
 
 export const config = Object.freeze({
   serverRoot,

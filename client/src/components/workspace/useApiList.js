@@ -18,17 +18,27 @@ export default function useApiList(path, field = 'items') {
   const loaded = data?.[field] ?? []
   const items = local && local.source === data ? local.items : loaded
 
-  const update = useCallback((change) => {
-    setLocal((current) => ({
-      source: data,
-      items: change(current && current.source === data ? current.items : data?.[field] ?? []),
-    }))
-  }, [data, field])
+  const update = useCallback(
+    (change) => {
+      setLocal((current) => ({
+        source: data,
+        items: change(current && current.source === data ? current.items : (data?.[field] ?? [])),
+      }))
+    },
+    [data, field],
+  )
 
   const refresh = useCallback(async () => {
     const next = await request(path)
     update(() => next?.[field] ?? [])
   }, [request, path, field, update])
 
-  return { status: resource.status, error: resource.error, retry: resource.retry, items, update, refresh }
+  return {
+    status: resource.status,
+    error: resource.error,
+    retry: resource.retry,
+    items,
+    update,
+    refresh,
+  }
 }

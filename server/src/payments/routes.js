@@ -14,11 +14,9 @@ const remainingBody = z.strictObject({
   selectedPhotoIds: z.array(z.string(), { error: 'Danh sách ảnh chọn không hợp lệ.' }).optional(),
 })
 const confirmBody = z.strictObject({
-  params: z.record(
-    z.string(),
-    z.union([z.string(), z.number()]),
-    { error: 'Thiếu tham số trả về từ cổng thanh toán.' },
-  ),
+  params: z.record(z.string(), z.union([z.string(), z.number()]), {
+    error: 'Thiếu tham số trả về từ cổng thanh toán.',
+  }),
 })
 
 function clientIp(req) {

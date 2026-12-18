@@ -10,16 +10,23 @@ const tokens = {}
 before(async () => {
   app = await startApp()
   await resetDb()
-  for (const name of ['linh', 'customer2', 'thao', 'mai', 'tuan', 'staff3', 'superadmin']) tokens[name] = await login(app, name)
+  for (const name of ['linh', 'customer2', 'thao', 'mai', 'tuan', 'staff3', 'superadmin'])
+    tokens[name] = await login(app, name)
 })
-after(async () => { await app?.close() })
+after(async () => {
+  await app?.close()
+})
 
 const FORBIDDEN = { error: { code: 'FORBIDDEN', message: 'Không có quyền truy cập.' } }
 const SETTINGS = { openingTime: '08:00', closingTime: '20:00', reminderHoursBefore: 24 }
 let accountNumber = 0
 const newAccount = () => {
   accountNumber++
-  return { name: `Admin thử ${accountNumber}`, email: `role-check-${accountNumber}@gradstudio.test`, password: 'role-check-demo' }
+  return {
+    name: `Admin thử ${accountNumber}`,
+    email: `role-check-${accountNumber}@gradstudio.test`,
+    password: 'role-check-demo',
+  }
 }
 const SUPERADMIN_ENDPOINTS = [
   ['GET', '/api/admin/accounts', () => undefined, 200],
@@ -28,7 +35,8 @@ const SUPERADMIN_ENDPOINTS = [
   ['PUT', '/api/admin/settings', () => SETTINGS, 200],
 ]
 
-const call = (name, method, path, json) => client(app, tokens[name]).send(method, path, json === undefined ? {} : { json })
+const call = (name, method, path, json) =>
+  client(app, tokens[name]).send(method, path, json === undefined ? {} : { json })
 
 test('AUTH every Superadmin endpoint answers 403 to customers, Admins and staff, and works for superadmin', async () => {
   for (const [method, path, body, okStatus] of SUPERADMIN_ENDPOINTS) {
@@ -40,14 +48,19 @@ test('AUTH every Superadmin endpoint answers 403 to customers, Admins and staff,
     const allowed = await call('superadmin', method, path, body())
     assert.equal(allowed.status, okStatus, `superadmin ${method} ${path}`)
   }
-  const admins = await sql(app, "SELECT count(*)::int AS n FROM users WHERE email LIKE 'role-check-%'")
+  const admins = await sql(
+    app,
+    "SELECT count(*)::int AS n FROM users WHERE email LIKE 'role-check-%'",
+  )
   assert.equal(admins[0].n, 1, 'only the superadmin request created an account')
 })
 
 test('AUTH the role is never taken from the query, a header or the body', async () => {
   const query = await call('linh', 'GET', '/api/admin/settings?role=superadmin')
   assert.equal(query.status, 403)
-  const header = await client(app, tokens.thao).get('/api/admin/accounts', { headers: { 'X-Role': 'superadmin', 'X-User-Role': 'superadmin' } })
+  const header = await client(app, tokens.thao).get('/api/admin/accounts', {
+    headers: { 'X-Role': 'superadmin', 'X-User-Role': 'superadmin' },
+  })
   assert.equal(header.status, 403)
   const body = await call('mai', 'PUT', '/api/admin/settings', { ...SETTINGS, role: 'superadmin' })
   assert.equal(body.status, 403)

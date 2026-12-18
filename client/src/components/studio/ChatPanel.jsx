@@ -39,7 +39,8 @@ export default function ChatPanel({ conversation, onMessage }) {
   return (
     <div className="gs-card chat">
       <p className="status-row">
-        <span className="meta">Trạng thái hội thoại:</span> <StatusBadge status={conversation.status} />
+        <span className="meta">Trạng thái hội thoại:</span>{' '}
+        <StatusBadge status={conversation.status} />
       </p>
       {conversation.messages?.length ? (
         <ol className="msg-list gs-list-reset" aria-label="Nội dung hội thoại">
@@ -47,7 +48,9 @@ export default function ChatPanel({ conversation, onMessage }) {
             const fromStudio = message.sender === 'admin'
             return (
               <li key={message.id} className={fromStudio ? 'msg msg--self' : 'msg msg--other'}>
-                <span className="meta">{fromStudio ? 'GradStudio' : conversation.customerName}</span>
+                <span className="meta">
+                  {fromStudio ? 'GradStudio' : conversation.customerName}
+                </span>
                 <p className="msg__bubble">{message.text}</p>
               </li>
             )
@@ -59,14 +62,32 @@ export default function ChatPanel({ conversation, onMessage }) {
       {proposal && (
         <div className="note">
           <strong>Đề xuất giờ: {PROPOSAL_STATES[proposal.status] || proposal.status}</strong>
-          {proposal.makeup ? `Make-up ${proposal.makeup} · ` : ''}Chụp {proposal.shoot} · {proposal.room}
+          {proposal.makeup ? `Make-up ${proposal.makeup} · ` : ''}Chụp {proposal.shoot} ·{' '}
+          {proposal.room}
         </div>
       )}
-      {(conversation.proposals ?? []).filter(item => item.status === 'superseded').map(item => <p className="gs-help" key={item.proposalId}>Đề xuất {item.proposalId} ({item.shoot}) đã được thay bằng đề xuất mới.</p>)}
+      {(conversation.proposals ?? [])
+        .filter((item) => item.status === 'superseded')
+        .map((item) => (
+          <p className="gs-help" key={item.proposalId}>
+            Đề xuất {item.proposalId} ({item.shoot}) đã được thay bằng đề xuất mới.
+          </p>
+        ))}
       <form className="composer" onSubmit={form.handleSubmit} noValidate>
-        <Field id="admin-reply" name="text" label="Trả lời khách" form={form} as="textarea" rows={3} />
+        <Field
+          id="admin-reply"
+          name="text"
+          label="Trả lời khách"
+          form={form}
+          as="textarea"
+          rows={3}
+        />
         <FormMessages form={form} />
-        <button className="gs-btn gs-btn--primary ops-action" type="submit" disabled={form.submitting}>
+        <button
+          className="gs-btn gs-btn--primary ops-action"
+          type="submit"
+          disabled={form.submitting}
+        >
           {form.submitting ? 'Đang gửi…' : 'Gửi'}
         </button>
       </form>

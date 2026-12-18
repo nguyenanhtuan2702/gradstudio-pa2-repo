@@ -9,7 +9,11 @@ const VERIFY_OPTIONS = Object.freeze({ algorithms: ['HS256'] })
 
 export function signToken(user) {
   const jti = randomUUID()
-  const token = jwt.sign({ sub: user.id, role: user.role, name: user.name, jti }, config.jwtSecret, SIGN_OPTIONS)
+  const token = jwt.sign(
+    { sub: user.id, role: user.role, name: user.name, jti },
+    config.jwtSecret,
+    SIGN_OPTIONS,
+  )
   return { token, jti }
 }
 
@@ -18,9 +22,13 @@ export function signToken(user) {
 export function verifyToken(token) {
   try {
     const payload = jwt.verify(token, config.jwtSecret, VERIFY_OPTIONS)
-    const valid = payload && typeof payload === 'object'
-      && typeof payload.sub === 'string' && ROLES.has(payload.role)
-      && typeof payload.jti === 'string' && Number.isInteger(payload.exp)
+    const valid =
+      payload &&
+      typeof payload === 'object' &&
+      typeof payload.sub === 'string' &&
+      ROLES.has(payload.role) &&
+      typeof payload.jti === 'string' &&
+      Number.isInteger(payload.exp)
     return valid ? payload : null
   } catch {
     return null

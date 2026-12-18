@@ -22,10 +22,25 @@ export async function createForBooking(db, booking) {
   const num = bookingSuffix(booking.id)
   const items = []
   if (booking.makeup_artist_id && booking.makeup_start !== null && booking.makeup_end !== null) {
-    items.push({ id: `job-${num}-makeup`, bookingId: booking.id, staffId: booking.makeup_artist_id, work: 'Make-up' })
+    items.push({
+      id: `job-${num}-makeup`,
+      bookingId: booking.id,
+      staffId: booking.makeup_artist_id,
+      work: 'Make-up',
+    })
   }
-  items.push({ id: `job-${num}-photo`, bookingId: booking.id, staffId: booking.photographer_id, work: 'Chụp ảnh' })
-  items.push({ id: `job-${num}-edit`, bookingId: booking.id, staffId: booking.editor_id, work: 'Chỉnh ảnh' })
+  items.push({
+    id: `job-${num}-photo`,
+    bookingId: booking.id,
+    staffId: booking.photographer_id,
+    work: 'Chụp ảnh',
+  })
+  items.push({
+    id: `job-${num}-edit`,
+    bookingId: booking.id,
+    staffId: booking.editor_id,
+    work: 'Chỉnh ảnh',
+  })
   await insertJobs(db, items)
 }
 
@@ -95,7 +110,10 @@ export async function listStaffJobs(user) {
   for (const row of rows) {
     if (!pendingByBooking.has(row.booking_id)) {
       await expireStalePending(pool, row.booking_id, now)
-      pendingByBooking.set(row.booking_id, await findPending(pool, row.booking_id, 'remaining', now))
+      pendingByBooking.set(
+        row.booking_id,
+        await findPending(pool, row.booking_id, 'remaining', now),
+      )
     }
   }
 

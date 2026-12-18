@@ -37,12 +37,18 @@ export default function PaymentResultPage() {
   }, [searchParams])
 
   const hasVnpParams = Object.keys(vnpParams).length > 0 && Boolean(vnpParams.vnp_TxnRef)
-  const bookingId = extractBookingId(vnpParams.vnp_OrderInfo || '') || (searchParams.get('bookingId') || '').trim().toUpperCase()
+  const bookingId =
+    extractBookingId(vnpParams.vnp_OrderInfo || '') ||
+    (searchParams.get('bookingId') || '').trim().toUpperCase()
   const amountFromQuery = parseVnpAmount(vnpParams.vnp_Amount)
-  const kindLabel = /remaining/i.test(vnpParams.vnp_OrderInfo || '') ? 'Thanh toán 70% còn lại' : 'Đặt cọc 30%'
+  const kindLabel = /remaining/i.test(vnpParams.vnp_OrderInfo || '')
+    ? 'Thanh toán 70% còn lại'
+    : 'Đặt cọc 30%'
 
   const canConfirm = isCustomer && hasVnpParams && Boolean(bookingId)
-  const requestKey = canConfirm ? `${bookingId}|${vnpParams.vnp_TxnRef || ''}|${vnpParams.vnp_SecureHash || ''}` : ''
+  const requestKey = canConfirm
+    ? `${bookingId}|${vnpParams.vnp_TxnRef || ''}|${vnpParams.vnp_SecureHash || ''}`
+    : ''
 
   const [outcome, setOutcome] = useState({ key: '', result: null, error: null })
   const pendingConfirmRef = useRef({ key: '', promise: null })
@@ -98,7 +104,7 @@ export default function PaymentResultPage() {
     ? { className: 'badge badge--wait', symbol: '◷', text: 'Đang xác minh chữ ký VNPay' }
     : confirmResult?.result === 'success'
       ? { className: 'badge badge--ok', symbol: '✓', text: 'Thanh toán thành công' }
-      : (confirmResult?.result === 'failure' || confirmError)
+      : confirmResult?.result === 'failure' || confirmError
         ? { className: 'badge badge--bad', symbol: '✕', text: 'Thanh toán chưa hoàn tất' }
         : { className: 'badge badge--wait', symbol: '◷', text: 'Kết quả thanh toán VNPay' }
 
@@ -116,14 +122,24 @@ export default function PaymentResultPage() {
           </p>
           <h1 id="payment-result-title">Kết quả thanh toán VNPay</h1>
           <p className="muted">
-            Hệ thống luôn xác minh chữ ký HMAC-SHA512, số tiền và thời hạn giao dịch ở máy chủ trước khi cập nhật booking.
+            Hệ thống luôn xác minh chữ ký HMAC-SHA512, số tiền và thời hạn giao dịch ở máy chủ trước
+            khi cập nhật booking.
           </p>
 
           {!isCustomer ? (
             <div className="chat-auth-banner" role="alert">
               <p>
-                Vui lòng đăng nhập bằng tài khoản <strong>Khách hàng</strong> để hoàn tất xác minh giao dịch
-                {bookingId ? <> cho booking <code>{bookingId}</code></> : ''}.
+                Vui lòng đăng nhập bằng tài khoản <strong>Khách hàng</strong> để hoàn tất xác minh
+                giao dịch
+                {bookingId ? (
+                  <>
+                    {' '}
+                    cho booking <code>{bookingId}</code>
+                  </>
+                ) : (
+                  ''
+                )}
+                .
               </p>
               <Link className="gs-btn gs-btn--primary" to="/login">
                 Đăng nhập tài khoản Khách hàng
@@ -131,16 +147,35 @@ export default function PaymentResultPage() {
             </div>
           ) : !hasVnpParams || !bookingId ? (
             <div className="chat-feedback-error" role="alert">
-              Thiếu tham số trả về hợp lệ từ cổng thanh toán VNPay hoặc không xác định được mã booking.
+              Thiếu tham số trả về hợp lệ từ cổng thanh toán VNPay hoặc không xác định được mã
+              booking.
             </div>
           ) : (
             <>
               <dl className="details">
-                <div><dt>Mã booking</dt><dd><strong>{bookingId}</strong></dd></div>
-                <div><dt>Mã giao dịch</dt><dd><code>{vnpParams.vnp_TxnRef}</code></dd></div>
-                <div><dt>Loại khoản thu</dt><dd>{kindLabel}</dd></div>
+                <div>
+                  <dt>Mã booking</dt>
+                  <dd>
+                    <strong>{bookingId}</strong>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Mã giao dịch</dt>
+                  <dd>
+                    <code>{vnpParams.vnp_TxnRef}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Loại khoản thu</dt>
+                  <dd>{kindLabel}</dd>
+                </div>
                 {amountFromQuery !== null && (
-                  <div><dt>Số tiền</dt><dd><strong>{formatCurrency(amountFromQuery)}</strong></dd></div>
+                  <div>
+                    <dt>Số tiền</dt>
+                    <dd>
+                      <strong>{formatCurrency(amountFromQuery)}</strong>
+                    </dd>
+                  </div>
                 )}
               </dl>
 
@@ -154,60 +189,66 @@ export default function PaymentResultPage() {
                 <div className="chat-feedback-error" role="alert">
                   <p>
                     <strong>
-                      Xác nhận không thành công{confirmError.status ? ` (HTTP ${confirmError.status})` : ''}:
+                      Xác nhận không thành công
+                      {confirmError.status ? ` (HTTP ${confirmError.status})` : ''}:
                     </strong>
                   </p>
                   <p>{confirmError.message}</p>
                 </div>
               )}
 
-              {confirmResult && (() => {
-                const remainingAmount = (
-                  confirmResult.remaining === null
-                  || confirmResult.remaining === undefined
-                  || confirmResult.remaining === ''
-                )
-                  ? null
-                  : Number(confirmResult.remaining)
-                const hasPositiveRemaining = (
-                  Number.isFinite(remainingAmount)
-                  && remainingAmount > 0
-                  && confirmResult.paymentStatus !== 'Đã thanh toán đủ'
-                )
-                return (
-                  <div
-                    className={confirmResult.result === 'success' ? 'chat-feedback-ok' : 'chat-feedback-error'}
-                    role={confirmResult.result === 'success' ? 'status' : 'alert'}
-                    aria-live="polite"
-                  >
-                    <p>
-                      <strong>
-                        {confirmResult.result === 'success'
-                          ? (confirmResult.kind === 'remaining'
-                            ? 'Đã xác nhận thanh toán đủ 100%.'
-                            : 'Đã xác nhận đặt cọc 30% thành công và giữ lịch chụp.')
-                          : 'Giao dịch thanh toán không thành công hoặc đã bị hủy.'}
-                      </strong>
-                    </p>
-                    <p className="meta">
-                      Trạng thái booking: <strong>{confirmResult.bookingStatus}</strong>
-                      {' · '}
-                      Thanh toán: <strong>{confirmResult.paymentStatus}</strong>
-                      {hasPositiveRemaining && (
-                        <>
-                          {' · '}
-                          Còn lại: <strong>{formatCurrency(remainingAmount)}</strong>
-                        </>
-                      )}
-                    </p>
-                  </div>
-                )
-              })()}
+              {confirmResult &&
+                (() => {
+                  const remainingAmount =
+                    confirmResult.remaining === null ||
+                    confirmResult.remaining === undefined ||
+                    confirmResult.remaining === ''
+                      ? null
+                      : Number(confirmResult.remaining)
+                  const hasPositiveRemaining =
+                    Number.isFinite(remainingAmount) &&
+                    remainingAmount > 0 &&
+                    confirmResult.paymentStatus !== 'Đã thanh toán đủ'
+                  return (
+                    <div
+                      className={
+                        confirmResult.result === 'success'
+                          ? 'chat-feedback-ok'
+                          : 'chat-feedback-error'
+                      }
+                      role={confirmResult.result === 'success' ? 'status' : 'alert'}
+                      aria-live="polite"
+                    >
+                      <p>
+                        <strong>
+                          {confirmResult.result === 'success'
+                            ? confirmResult.kind === 'remaining'
+                              ? 'Đã xác nhận thanh toán đủ 100%.'
+                              : 'Đã xác nhận đặt cọc 30% thành công và giữ lịch chụp.'
+                            : 'Giao dịch thanh toán không thành công hoặc đã bị hủy.'}
+                        </strong>
+                      </p>
+                      <p className="meta">
+                        Trạng thái booking: <strong>{confirmResult.bookingStatus}</strong>
+                        {' · '}
+                        Thanh toán: <strong>{confirmResult.paymentStatus}</strong>
+                        {hasPositiveRemaining && (
+                          <>
+                            {' · '}
+                            Còn lại: <strong>{formatCurrency(remainingAmount)}</strong>
+                          </>
+                        )}
+                      </p>
+                    </div>
+                  )
+                })()}
             </>
           )}
 
           <Link className="gs-btn gs-btn--primary gs-btn--block" to={backPath}>
-            {bookingId ? `Quay lại chi tiết booking ${bookingId}` : 'Xem danh sách lịch chụp của tôi'}
+            {bookingId
+              ? `Quay lại chi tiết booking ${bookingId}`
+              : 'Xem danh sách lịch chụp của tôi'}
           </Link>
         </section>
       </main>

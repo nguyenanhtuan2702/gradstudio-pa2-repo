@@ -146,7 +146,7 @@
   cursor: pointer;
 }
 
-.checkbox-pill input[type="checkbox"] {
+.checkbox-pill input[type='checkbox'] {
   width: 1.125rem;
   height: 1.125rem;
   accent-color: var(--gs-color-primary);

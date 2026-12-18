@@ -5,8 +5,14 @@ import { statusTone } from './format.js'
 export function FormMessages({ form }) {
   return (
     <>
-      {form.formError && <p className="login-form-error" role="alert">{form.formError}</p>}
-      <p className="ops-notice" role="status">{form.notice}</p>
+      {form.formError && (
+        <p className="login-form-error" role="alert">
+          {form.formError}
+        </p>
+      )}
+      <p className="ops-notice" role="status">
+        {form.notice}
+      </p>
     </>
   )
 }

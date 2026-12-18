@@ -24,9 +24,16 @@ export async function requireAuth(req, res, next) {
     [payload.sub, payload.jti],
   )
   const account = rows[0]
-  if (!account || !account.active || account.revoked || account.role !== payload.role) throw unauthorized()
+  if (!account || !account.active || account.revoked || account.role !== payload.role)
+    throw unauthorized()
 
-  req.user = { id: payload.sub, role: payload.role, name: payload.name, jti: payload.jti, exp: payload.exp }
+  req.user = {
+    id: payload.sub,
+    role: payload.role,
+    name: payload.name,
+    jti: payload.jti,
+    exp: payload.exp,
+  }
   next()
 }
 

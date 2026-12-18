@@ -5,47 +5,67 @@ import { after, before, beforeEach, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { client, login, resetDb, sql, startApp } from './helpers.js'
 
-const PAYLOADS = [
-  "GS-1001' OR '1'='1",
-  "GS-1001'; DROP TABLE users; --",
-  '1 OR 1=1',
-  'GS-1001")--',
-]
+const PAYLOADS = ["GS-1001' OR '1'='1", "GS-1001'; DROP TABLE users; --", '1 OR 1=1', 'GS-1001")--']
 const enc = encodeURIComponent
 
 let app
 
-before(async () => { app = await startApp() })
-beforeEach(async () => { await resetDb() })
-after(async () => { await app?.close() })
+before(async () => {
+  app = await startApp()
+})
+beforeEach(async () => {
+  await resetDb()
+})
+after(async () => {
+  await app?.close()
+})
 
 async function tableCounts() {
-  const [row] = await sql(app, `SELECT
+  const [row] = await sql(
+    app,
+    `SELECT
     (SELECT count(*)::int FROM users) AS users,
     (SELECT count(*)::int FROM bookings) AS bookings,
     (SELECT count(*)::int FROM photos) AS photos,
     (SELECT count(*)::int FROM payments) AS payments,
     (SELECT count(*)::int FROM jobs) AS jobs,
-    (SELECT count(*)::int FROM messages) AS messages`)
+    (SELECT count(*)::int FROM messages) AS messages`,
+  )
   return row
 }
 
 function assertRefused(response, label) {
   assert.notEqual(response.status, 500, `${label}: 500 ${JSON.stringify(response.body)}`)
-  assert.equal(response.status, 400, `${label}: ${response.status} ${JSON.stringify(response.body)}`)
+  assert.equal(
+    response.status,
+    400,
+    `${label}: ${response.status} ${JSON.stringify(response.body)}`,
+  )
   assert.equal(response.body?.error?.code, 'VALIDATION_ERROR', label)
-  assert.doesNotMatch(JSON.stringify(response.body), /syntax|postgres|relation|select |stack/i, `${label}: leaks database detail`)
+  assert.doesNotMatch(
+    JSON.stringify(response.body),
+    /syntax|postgres|relation|select |stack/i,
+    `${label}: leaks database detail`,
+  )
 }
 
 test('S1 login treats SQL text as a plain value: no sign-in, no 500, users table intact', async () => {
   const before = await tableCounts()
   const api = client(app)
-  const wrong = await api.post('/api/auth/login', { email: 'linh@gradstudio.test', password: 'wrong-password' })
+  const wrong = await api.post('/api/auth/login', {
+    email: 'linh@gradstudio.test',
+    password: 'wrong-password',
+  })
   assert.equal(wrong.status, 401)
 
   // Valid e-mail shapes that carry SQL text reach the parameterised query and simply match no one.
   // o'brien has one unbalanced quote: a query built by joining strings breaks on it (500).
-  for (const email of ["o'brien@gradstudio.test", "linh'--@gradstudio.test", "a'||'1@gradstudio.test", 'linh@gradstudio.test']) {
+  for (const email of [
+    "o'brien@gradstudio.test",
+    "linh'--@gradstudio.test",
+    "a'||'1@gradstudio.test",
+    'linh@gradstudio.test',
+  ]) {
     for (const password of ["' OR '1'='1", "'; DROP TABLE users; --"]) {
       const response = await api.post('/api/auth/login', { email, password })
       assert.notEqual(response.status, 500, `${email}: 500`)
@@ -55,7 +75,10 @@ test('S1 login treats SQL text as a plain value: no sign-in, no 500, users table
     }
   }
 
-  const ok = await api.post('/api/auth/login', { email: 'linh@gradstudio.test', password: 'linh-demo' })
+  const ok = await api.post('/api/auth/login', {
+    email: 'linh@gradstudio.test',
+    password: 'linh-demo',
+  })
   assert.equal(ok.status, 200)
   assert.equal(typeof ok.body.token, 'string')
   assert.deepEqual(await tableCounts(), before)
@@ -79,23 +102,53 @@ test('S1 every path id refuses quotes, spaces and SQL text with 400 before any q
     const calls = [
       ['GET /api/bookings/:id', customer2.get(`/api/bookings/${id}`)],
       ['PATCH /api/bookings/:id', admin.patch(`/api/bookings/${id}`, { room: 'Phòng A' })],
-      ['POST /api/conversations/:id/messages', customer2.post(`/api/conversations/${id}/messages`, { text: 'Xin chào' })],
+      [
+        'POST /api/conversations/:id/messages',
+        customer2.post(`/api/conversations/${id}/messages`, { text: 'Xin chào' }),
+      ],
       ['POST /api/conversations/:id/proposal', admin.post(`/api/conversations/${id}/proposal`, {})],
-      ['POST /api/bookings/:id/deposit/payment', customer2.post(`/api/bookings/${id}/deposit/payment`, {})],
-      ['POST /api/bookings/:id/payments/confirm', customer2.post(`/api/bookings/${id}/payments/confirm`, { params: {} })],
+      [
+        'POST /api/bookings/:id/deposit/payment',
+        customer2.post(`/api/bookings/${id}/deposit/payment`, {}),
+      ],
+      [
+        'POST /api/bookings/:id/payments/confirm',
+        customer2.post(`/api/bookings/${id}/payments/confirm`, { params: {} }),
+      ],
       ['POST /api/bookings/:id/receive', customer2.post(`/api/bookings/${id}/receive`, {})],
-      ['PUT /api/bookings/:id/selection', customer2.put(`/api/bookings/${id}/selection`, { selectedPhotoIds: ['photo-1001-1'] })],
-      ['POST /api/bookings/:id/payments/remaining', customer2.post(`/api/bookings/${id}/payments/remaining`, {})],
+      [
+        'PUT /api/bookings/:id/selection',
+        customer2.put(`/api/bookings/${id}/selection`, { selectedPhotoIds: ['photo-1001-1'] }),
+      ],
+      [
+        'POST /api/bookings/:id/payments/remaining',
+        customer2.post(`/api/bookings/${id}/payments/remaining`, {}),
+      ],
       ['PATCH /api/staff/jobs/:id', tuan.patch(`/api/staff/jobs/${id}`, { status: 'Đang làm' })],
-      ['POST /api/bookings/:id/photos/preview', tuan.postForm(`/api/bookings/${id}/photos/preview`, { title: 'x', file: { data: jpeg, filename: 'a.jpg', type: 'image/jpeg' } })],
-      ['GET /api/bookings/:id/photos/:photoId/file (id)', customer2.get(`/api/bookings/${id}/photos/photo-1001-1/file`)],
-      ['GET /api/bookings/:id/photos/:photoId/file (photoId)', customer2.get(`/api/bookings/GS-1001/photos/${id}/file`)],
+      [
+        'POST /api/bookings/:id/photos/preview',
+        tuan.postForm(`/api/bookings/${id}/photos/preview`, {
+          title: 'x',
+          file: { data: jpeg, filename: 'a.jpg', type: 'image/jpeg' },
+        }),
+      ],
+      [
+        'GET /api/bookings/:id/photos/:photoId/file (id)',
+        customer2.get(`/api/bookings/${id}/photos/photo-1001-1/file`),
+      ],
+      [
+        'GET /api/bookings/:id/photos/:photoId/file (photoId)',
+        customer2.get(`/api/bookings/GS-1001/photos/${id}/file`),
+      ],
     ]
     for (const [label, pending] of calls) assertRefused(await pending, `${label} with ${payload}`)
   }
 
   // An id longer than 64 characters is refused the same way.
-  assertRefused(await customer2.get(`/api/bookings/${'A'.repeat(65)}`), 'GET /api/bookings/:id with 65 characters')
+  assertRefused(
+    await customer2.get(`/api/bookings/${'A'.repeat(65)}`),
+    'GET /api/bookings/:id with 65 characters',
+  )
   assert.deepEqual(await tableCounts(), before)
   assert.equal((await customer2.get('/api/bookings/GS-1001')).status, 200)
 })

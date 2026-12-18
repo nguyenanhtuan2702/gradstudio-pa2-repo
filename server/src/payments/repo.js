@@ -32,7 +32,9 @@ export async function expireStalePending(db, bookingId, now = realNow()) {
 
 export async function getById(db, id, { forUpdate = false } = {}) {
   const { rows } = await db.query(
-    forUpdate ? 'SELECT * FROM payments WHERE id = $1 FOR UPDATE' : 'SELECT * FROM payments WHERE id = $1',
+    forUpdate
+      ? 'SELECT * FROM payments WHERE id = $1 FOR UPDATE'
+      : 'SELECT * FROM payments WHERE id = $1',
     [id],
   )
   return rows[0] || null
@@ -75,7 +77,11 @@ export async function markCompleted(db, id, { receivedAt, rawResult }) {
   return rows[0] || null
 }
 
-export async function markFailed(db, id, { receivedLate = false, receivedAt = null, rawResult = null } = {}) {
+export async function markFailed(
+  db,
+  id,
+  { receivedLate = false, receivedAt = null, rawResult = null } = {},
+) {
   const { rows } = await db.query(
     `UPDATE payments
         SET status = 'Thất bại',
@@ -105,7 +111,9 @@ export async function listForBooking(db, bookingId, { viewer } = {}) {
     amount: row.amount,
     status: row.status,
     expiresAt: toStudioIso(row.expires_at),
-    ...(isAdmin ? { receivedLate: row.received_late, receivedAt: toStudioIso(row.received_at) } : {}),
+    ...(isAdmin
+      ? { receivedLate: row.received_late, receivedAt: toStudioIso(row.received_at) }
+      : {}),
   }))
 }
 

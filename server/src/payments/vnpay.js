@@ -18,13 +18,14 @@ export function encodeVnpayValue(value) {
 
 export function buildSignData(params) {
   return Object.entries(params)
-    .filter(([key, value]) => (
-      key !== 'vnp_SecureHash'
-      && key !== 'vnp_SecureHashType'
-      && value !== undefined
-      && value !== null
-      && String(value) !== ''
-    ))
+    .filter(
+      ([key, value]) =>
+        key !== 'vnp_SecureHash' &&
+        key !== 'vnp_SecureHashType' &&
+        value !== undefined &&
+        value !== null &&
+        String(value) !== '',
+    )
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([key, value]) => `${encodeVnpayValue(key)}=${encodeVnpayValue(value)}`)
     .join('&')
@@ -68,7 +69,8 @@ export function buildPaymentUrl({
 export function verifyReturnSignature(params) {
   if (!params || typeof params !== 'object' || Array.isArray(params)) return false
   if (!config.vnpay.hashSecret || !config.vnpay.tmnCode) return false
-  if (typeof params.vnp_SecureHash !== 'string' || !/^[0-9a-f]{128}$/i.test(params.vnp_SecureHash)) return false
+  if (typeof params.vnp_SecureHash !== 'string' || !/^[0-9a-f]{128}$/i.test(params.vnp_SecureHash))
+    return false
   if (params.vnp_TmnCode !== config.vnpay.tmnCode) return false
 
   const expected = signVnpay(params, config.vnpay.hashSecret)

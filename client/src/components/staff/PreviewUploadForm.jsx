@@ -24,12 +24,18 @@ export default function PreviewUploadForm({ bookingId, onUploaded }) {
       const body = new FormData()
       body.append('title', title.trim())
       body.append('file', file)
-      const photo = await request(`/api/bookings/${bookingId}/photos/preview`, { method: 'POST', body })
+      const photo = await request(`/api/bookings/${bookingId}/photos/preview`, {
+        method: 'POST',
+        body,
+      })
       onUploaded(photo, file)
       setSaved(photo)
       // A file input cannot be controlled, so clear it through its element.
       if (fileInput.current) fileInput.current.value = ''
-      return { reset: { title: '', file: null }, notice: `Đã thêm ảnh “${photo.title}” vào booking ${bookingId}.` }
+      return {
+        reset: { title: '', file: null },
+        notice: `Đã thêm ảnh “${photo.title}” vào booking ${bookingId}.`,
+      }
     },
   })
 
@@ -38,9 +44,17 @@ export default function PreviewUploadForm({ bookingId, onUploaded }) {
 
   return (
     <form className="gs-stack" onSubmit={form.handleSubmit} noValidate>
-      <Field id={`preview-title-${bookingId}`} name="title" label="Tiêu đề ảnh" form={form} type="text" />
+      <Field
+        id={`preview-title-${bookingId}`}
+        name="title"
+        label="Tiêu đề ảnh"
+        form={form}
+        type="text"
+      />
       <div className="field">
-        <label className="gs-label" htmlFor={fileId}>Tệp ảnh</label>
+        <label className="gs-label" htmlFor={fileId}>
+          Tệp ảnh
+        </label>
         <input
           ref={fileInput}
           className="gs-input"
@@ -52,17 +66,30 @@ export default function PreviewUploadForm({ bookingId, onUploaded }) {
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${fileId}-help ${fileId}-error` : `${fileId}-help`}
         />
-        <p className="gs-help" id={`${fileId}-help`}>Ảnh JPEG hoặc PNG, tối đa 10 MB. Máy chủ kiểm tra nội dung tệp, không dựa vào tên hay đuôi tệp.</p>
-        {error && <p className="gs-error-text" id={`${fileId}-error`}>{error}</p>}
+        <p className="gs-help" id={`${fileId}-help`}>
+          Ảnh JPEG hoặc PNG, tối đa 10 MB. Máy chủ kiểm tra nội dung tệp, không dựa vào tên hay đuôi
+          tệp.
+        </p>
+        {error && (
+          <p className="gs-error-text" id={`${fileId}-error`}>
+            {error}
+          </p>
+        )}
       </div>
       <FormMessages form={form} />
       {saved?.url && (
         <figure className="sample-photo">
           <AuthImage className="ops-preview" src={saved.url} alt={`Ảnh đã lưu: ${saved.title}`} />
-          <figcaption>Bản lưu trên máy chủ · {saved.title} · mã {saved.id}</figcaption>
+          <figcaption>
+            Bản lưu trên máy chủ · {saved.title} · mã {saved.id}
+          </figcaption>
         </figure>
       )}
-      <button className="gs-btn gs-btn--primary ops-action" type="submit" disabled={form.submitting}>
+      <button
+        className="gs-btn gs-btn--primary ops-action"
+        type="submit"
+        disabled={form.submitting}
+      >
         {form.submitting ? 'Đang tải lên…' : 'Tải ảnh lên'}
       </button>
     </form>

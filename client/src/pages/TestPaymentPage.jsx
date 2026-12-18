@@ -55,9 +55,12 @@ export default function TestPaymentPage() {
           packageName: data.packageName || '',
           deposit: data.deposit,
           remaining: data.remaining,
-          chargedAmount: typeof prev.chargedAmount === 'number'
-            ? prev.chargedAmount
-            : (kind === 'remaining' ? data.remaining : data.deposit),
+          chargedAmount:
+            typeof prev.chargedAmount === 'number'
+              ? prev.chargedAmount
+              : kind === 'remaining'
+                ? data.remaining
+                : data.deposit,
           status: data.status || '',
           paymentStatus: data.paymentStatus || '',
         }))
@@ -71,15 +74,21 @@ export default function TestPaymentPage() {
     }
   }, [id, isCustomer, kind, request])
 
-  const amountValue = typeof bookingInfo.chargedAmount === 'number'
-    ? bookingInfo.chargedAmount
-    : kind === 'remaining'
-      ? (typeof bookingInfo.remaining === 'number' ? bookingInfo.remaining : 1260000)
-      : (typeof bookingInfo.deposit === 'number' ? bookingInfo.deposit : 540000)
+  const amountValue =
+    typeof bookingInfo.chargedAmount === 'number'
+      ? bookingInfo.chargedAmount
+      : kind === 'remaining'
+        ? typeof bookingInfo.remaining === 'number'
+          ? bookingInfo.remaining
+          : 1260000
+        : typeof bookingInfo.deposit === 'number'
+          ? bookingInfo.deposit
+          : 540000
 
-  const amountLabel = kind === 'remaining'
-    ? `${formatCurrency(amountValue)} (70% còn lại)`
-    : `${formatCurrency(amountValue)} (Cọc 30%)`
+  const amountLabel =
+    kind === 'remaining'
+      ? `${formatCurrency(amountValue)} (70% còn lại)`
+      : `${formatCurrency(amountValue)} (Cọc 30%)`
 
   async function handleConfirmPayment() {
     if (!hasValidParams || isSubmitting || confirmResult || !isCustomer) return
@@ -118,15 +127,15 @@ export default function TestPaymentPage() {
     navigate(returnTo, {
       state: confirmResult
         ? {
-          paymentFeedback: {
-            paymentId: confirmResult.paymentId || paymentId,
-            kind: confirmResult.kind || kind,
-            result: confirmResult.result || scenario,
-            bookingStatus: confirmResult.bookingStatus,
-            paymentStatus: confirmResult.paymentStatus,
-            remaining: confirmResult.remaining,
-          },
-        }
+            paymentFeedback: {
+              paymentId: confirmResult.paymentId || paymentId,
+              kind: confirmResult.kind || kind,
+              result: confirmResult.result || scenario,
+              bookingStatus: confirmResult.bookingStatus,
+              paymentStatus: confirmResult.paymentStatus,
+              remaining: confirmResult.remaining,
+            },
+          }
         : undefined,
     })
   }
@@ -135,7 +144,11 @@ export default function TestPaymentPage() {
     ? confirmResult.result === 'success'
       ? { className: 'badge badge--ok', symbol: '✓', text: 'Giao dịch mô phỏng thành công' }
       : { className: 'badge badge--bad', symbol: '✕', text: 'Giao dịch mô phỏng thất bại' }
-    : { className: 'badge badge--wait', symbol: '◷', text: 'Cổng thanh toán thử nghiệm (Test Gateway)' }
+    : {
+        className: 'badge badge--wait',
+        symbol: '◷',
+        text: 'Cổng thanh toán thử nghiệm (Test Gateway)',
+      }
 
   return (
     <>
@@ -149,13 +162,15 @@ export default function TestPaymentPage() {
           </p>
           <h1 id="gateway-title">Xác nhận giao dịch mô phỏng</h1>
           <p className="muted">
-            Đây là màn hình cổng thanh toán thử nghiệm cho PA#3 — không thu thập thông tin thẻ và không thực hiện giao dịch tiền thật.
+            Đây là màn hình cổng thanh toán thử nghiệm cho PA#3 — không thu thập thông tin thẻ và
+            không thực hiện giao dịch tiền thật.
           </p>
 
           {!isCustomer ? (
             <div className="chat-auth-banner" role="alert">
               <p>
-                Vui lòng đăng nhập bằng tài khoản <strong>Khách hàng</strong> sở hữu booking <code>{id}</code> để xác nhận phiên thanh toán.
+                Vui lòng đăng nhập bằng tài khoản <strong>Khách hàng</strong> sở hữu booking{' '}
+                <code>{id}</code> để xác nhận phiên thanh toán.
               </p>
               <Link className="gs-btn gs-btn--primary" to="/login">
                 Đăng nhập tài khoản Khách hàng
@@ -163,33 +178,61 @@ export default function TestPaymentPage() {
             </div>
           ) : !hasValidParams ? (
             <div className="chat-feedback-error" role="alert">
-              Phiên thanh toán không hợp lệ hoặc thiếu tham số (<code>kind</code>, <code>scenario</code>, <code>paymentId</code>). Vui lòng quay lại trang chi tiết booking để khởi tạo phiên thanh toán mới.
+              Phiên thanh toán không hợp lệ hoặc thiếu tham số (<code>kind</code>,{' '}
+              <code>scenario</code>, <code>paymentId</code>). Vui lòng quay lại trang chi tiết
+              booking để khởi tạo phiên thanh toán mới.
             </div>
           ) : (
             <>
               <dl className="details">
-                <div><dt>Mã booking</dt><dd><strong>{id}</strong></dd></div>
+                <div>
+                  <dt>Mã booking</dt>
+                  <dd>
+                    <strong>{id}</strong>
+                  </dd>
+                </div>
                 {bookingInfo.packageName && (
-                  <div><dt>Gói dịch vụ</dt><dd>{bookingInfo.packageName}</dd></div>
+                  <div>
+                    <dt>Gói dịch vụ</dt>
+                    <dd>{bookingInfo.packageName}</dd>
+                  </div>
                 )}
-                <div><dt>Mã phiên thanh toán</dt><dd><code>{paymentId}</code></dd></div>
+                <div>
+                  <dt>Mã phiên thanh toán</dt>
+                  <dd>
+                    <code>{paymentId}</code>
+                  </dd>
+                </div>
                 <div>
                   <dt>Loại khoản thu</dt>
                   <dd>{kind === 'remaining' ? 'Thanh toán 70% còn lại' : 'Đặt cọc 30%'}</dd>
                 </div>
-                <div><dt>Số tiền</dt><dd><strong>{amountLabel}</strong></dd></div>
+                <div>
+                  <dt>Số tiền</dt>
+                  <dd>
+                    <strong>{amountLabel}</strong>
+                  </dd>
+                </div>
                 <div>
                   <dt>Kịch bản đã chọn</dt>
                   <dd>{scenario === 'success' ? 'Thành công (success)' : 'Thất bại (failure)'}</dd>
                 </div>
                 {bookingInfo.status && (
-                  <div><dt>Trạng thái booking hiện tại</dt><dd>{bookingInfo.status}</dd></div>
+                  <div>
+                    <dt>Trạng thái booking hiện tại</dt>
+                    <dd>{bookingInfo.status}</dd>
+                  </div>
                 )}
               </dl>
 
               {confirmError && (
                 <div className="chat-feedback-error" role="alert">
-                  <p><strong>Xác nhận giao dịch không thành công{confirmError.status ? ` (HTTP ${confirmError.status})` : ''}:</strong></p>
+                  <p>
+                    <strong>
+                      Xác nhận giao dịch không thành công
+                      {confirmError.status ? ` (HTTP ${confirmError.status})` : ''}:
+                    </strong>
+                  </p>
                   <p>{confirmError.message}</p>
                   {confirmError.status === 409 && (
                     <p className="meta">
@@ -203,19 +246,21 @@ export default function TestPaymentPage() {
 
               {confirmResult ? (
                 <div
-                  className={confirmResult.result === 'success' ? 'chat-feedback-ok' : 'chat-feedback-error'}
+                  className={
+                    confirmResult.result === 'success' ? 'chat-feedback-ok' : 'chat-feedback-error'
+                  }
                   role={confirmResult.result === 'success' ? 'status' : 'alert'}
                   aria-live="polite"
                 >
                   <p>
                     <strong>
                       {confirmResult.result === 'success'
-                        ? (kind === 'remaining'
+                        ? kind === 'remaining'
                           ? 'Đã xác nhận thanh toán đủ 100%.'
-                          : 'Đã xác nhận đặt cọc 30% thành công và giữ lịch chụp.')
-                        : (kind === 'remaining'
+                          : 'Đã xác nhận đặt cọc 30% thành công và giữ lịch chụp.'
+                        : kind === 'remaining'
                           ? 'Giao dịch thanh toán 70% còn lại thất bại.'
-                          : 'Giao dịch đặt cọc 30% thất bại. Booking vẫn ở trạng thái Chờ cọc 30% và chưa giữ lịch.')}
+                          : 'Giao dịch đặt cọc 30% thất bại. Booking vẫn ở trạng thái Chờ cọc 30% và chưa giữ lịch.'}
                     </strong>
                   </p>
                   <p className="meta">
@@ -244,9 +289,9 @@ export default function TestPaymentPage() {
 
                   <p className="note" id="gateway-confirm-note">
                     {scenario === 'success'
-                      ? (kind === 'deposit'
+                      ? kind === 'deposit'
                         ? 'Khi xác nhận thành công, hệ thống sẽ kiểm tra lại nhân sự và phòng chụp trước khi chuyển booking sang Đã đặt lịch và tạo lịch nhắc.'
-                        : 'Khi xác nhận thành công, hệ thống sẽ cập nhật trạng thái sang Đã thanh toán đủ và số tiền còn lại bằng 0đ.')
+                        : 'Khi xác nhận thành công, hệ thống sẽ cập nhật trạng thái sang Đã thanh toán đủ và số tiền còn lại bằng 0đ.'
                       : 'Khi xác nhận thất bại, hệ thống giữ nguyên trạng thái trước đó để bạn có thể quay lại trang booking và thử lại.'}
                   </p>
                 </>

@@ -4,7 +4,8 @@ export const DEPOSIT_RATE = 0.3
 // package: { price, pricing: 'fixed' | 'per_person' }
 export function packageTotal(pkg, headcount) {
   if (pkg.pricing === 'per_person') {
-    if (!Number.isInteger(headcount) || headcount < 1) throw new TypeError('headcount is required for per_person packages')
+    if (!Number.isInteger(headcount) || headcount < 1)
+      throw new TypeError('headcount is required for per_person packages')
     return pkg.price * headcount
   }
   return pkg.price

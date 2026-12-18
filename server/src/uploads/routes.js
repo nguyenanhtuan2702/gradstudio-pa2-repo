@@ -75,7 +75,12 @@ router.post(
         const booking = await getById(db, req.booking.id, { forUpdate: true })
         if (!booking || booking.status !== 'Đã đặt lịch') throw conflict(STATE_MESSAGE)
         storageKey = await saveUpload(req.file.buffer, kind)
-        return insertUploadedPhoto(db, { bookingId: booking.id, title, storageKey, uploadedBy: req.user.id })
+        return insertUploadedPhoto(db, {
+          bookingId: booking.id,
+          title,
+          storageKey,
+          uploadedBy: req.user.id,
+        })
       })
       res.status(201).json(photo)
     } catch (error) {

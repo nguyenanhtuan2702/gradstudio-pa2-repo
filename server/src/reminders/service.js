@@ -20,15 +20,14 @@ function bookingSuffix(bookingId) {
 }
 
 async function loadPeopleForReminder(db, booking) {
-  const ids = [booking.customer_id, booking.photographer_id, booking.makeup_artist_id].filter(Boolean)
-  const { rows } = await db.query(
-    'SELECT id, name, email FROM users WHERE id = ANY($1)',
-    [ids],
+  const ids = [booking.customer_id, booking.photographer_id, booking.makeup_artist_id].filter(
+    Boolean,
   )
+  const { rows } = await db.query('SELECT id, name, email FROM users WHERE id = ANY($1)', [ids])
   const byId = new Map(rows.map((row) => [row.id, row]))
   return {
     recipient: byId.get(booking.customer_id)?.email || '',
-    makeupArtist: booking.makeup_artist_id ? (byId.get(booking.makeup_artist_id)?.name || '') : '',
+    makeupArtist: booking.makeup_artist_id ? byId.get(booking.makeup_artist_id)?.name || '' : '',
     photographer: byId.get(booking.photographer_id)?.name || '',
   }
 }
@@ -37,13 +36,17 @@ export async function createFor(db, booking) {
   const settings = await getSettings(db)
   const { recipient, makeupArtist, photographer } = await loadPeopleForReminder(db, booking)
 
-  const hasMakeup = Boolean(booking.makeup_artist_id && booking.makeup_start !== null && booking.makeup_end !== null)
+  const hasMakeup = Boolean(
+    booking.makeup_artist_id && booking.makeup_start !== null && booking.makeup_end !== null,
+  )
   const earliestMin = hasMakeup ? booking.makeup_start : booking.shoot_start
   const eventInstant = studioInstant(booking.day, toHHMM(earliestMin))
   const scheduledAt = new Date(eventInstant.getTime() - settings.reminderHoursBefore * 3600_000)
 
   const [year, month, day] = booking.day.split('-')
-  const makeupText = hasMakeup ? `makeup ${formatRange(booking.makeup_start, booking.makeup_end)} với ${makeupArtist}, ` : ''
+  const makeupText = hasMakeup
+    ? `makeup ${formatRange(booking.makeup_start, booking.makeup_end)} với ${makeupArtist}, `
+    : ''
   const shootText = `chụp ${formatRange(booking.shoot_start, booking.shoot_end)} với ${photographer}`
 
   const title = hasMakeup

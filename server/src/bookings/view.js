@@ -12,11 +12,17 @@ import {
 
 import { restrictions } from './locks.js'
 
-const RECEIVED_DEPOSIT_STATES = new Set(['Đã nhận cọc, chờ đổi giờ', 'Đã cọc 30%', 'Đã thanh toán đủ'])
+const RECEIVED_DEPOSIT_STATES = new Set([
+  'Đã nhận cọc, chờ đổi giờ',
+  'Đã cọc 30%',
+  'Đã thanh toán đủ',
+])
 const formatVnd = new Intl.NumberFormat('vi-VN')
 
 export async function toView(db, row, viewer) {
-  const { rows: [names] } = await db.query(
+  const {
+    rows: [names],
+  } = await db.query(
     `SELECT u.name AS customer_name, p.name AS package_name, p.edited_photos
        FROM users u, packages p
       WHERE u.id = $1 AND p.id = $2`,
@@ -26,9 +32,13 @@ export async function toView(db, row, viewer) {
     'SELECT photo_id FROM booking_selection WHERE booking_id = $1 ORDER BY photo_id',
     [row.id],
   )
-  const { rows: staff } = await db.query('SELECT id,name FROM users WHERE id=ANY($1::text[])', [[row.makeup_artist_id, row.photographer_id, row.editor_id].filter(Boolean)])
-  const byId = new Map(staff.map(item => [item.id, item.name]))
-  const { rows: jobs } = await db.query('SELECT work,status FROM jobs WHERE booking_id=$1', [row.id])
+  const { rows: staff } = await db.query('SELECT id,name FROM users WHERE id=ANY($1::text[])', [
+    [row.makeup_artist_id, row.photographer_id, row.editor_id].filter(Boolean),
+  ])
+  const byId = new Map(staff.map((item) => [item.id, item.name]))
+  const { rows: jobs } = await db.query('SELECT work,status FROM jobs WHERE booking_id=$1', [
+    row.id,
+  ])
   const locks = restrictions(row, jobs, await findPending(db, row.id))
   const cancelled = row.status === 'Đã hủy'
   const isOwner = viewer?.role === 'customer' && viewer.id === row.customer_id
@@ -37,7 +47,11 @@ export async function toView(db, row, viewer) {
     id: row.id,
     headcount: row.headcount,
     unitPrice: row.headcount ? row.total / row.headcount : null,
-    assignments: { makeupArtist: byId.get(row.makeup_artist_id) ?? null, photographer: byId.get(row.photographer_id) ?? '', editor: byId.get(row.editor_id) ?? '' },
+    assignments: {
+      makeupArtist: byId.get(row.makeup_artist_id) ?? null,
+      photographer: byId.get(row.photographer_id) ?? '',
+      editor: byId.get(row.editor_id) ?? '',
+    },
     extras: row.extras,
     ...locks,
     conversationId: row.conversation_id,
@@ -57,9 +71,10 @@ export async function toView(db, row, viewer) {
     payments: await listPayments(db, row.id, { viewer }),
     ...(isOwner ? { pendingPayment: await getPendingForBooking(db, row.id) } : {}),
     depositReceived: RECEIVED_DEPOSIT_STATES.has(row.payment_status),
-    slotNotice: row.payment_status === 'Đã nhận cọc, chờ đổi giờ'
-      ? `Đã nhận cọc ${formatVnd.format(row.deposit)}đ nhưng lịch vừa bị trùng, studio sẽ liên hệ đổi giờ.`
-      : '',
+    slotNotice:
+      row.payment_status === 'Đã nhận cọc, chờ đổi giờ'
+        ? `Đã nhận cọc ${formatVnd.format(row.deposit)}đ nhưng lịch vừa bị trùng, studio sẽ liên hệ đổi giờ.`
+        : '',
     ...(isAdmin ? { lateReceived: await listLateForBooking(db, row.id) } : {}),
     maxEditedPhotos: names?.edited_photos ?? 0,
     previewPhotos: await listPhotos(db, row.id),

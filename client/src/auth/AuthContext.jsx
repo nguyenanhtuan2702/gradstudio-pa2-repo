@@ -4,7 +4,8 @@ import { ROLE_HOME_PATHS } from './roles.js'
 import AuthContext from './authContext.js'
 
 const SESSION_STORAGE_KEY = 'gradstudio.session'
-const SESSION_EXPIRED_NOTICE = 'Phiên đăng nhập đã hết hạn hoặc không còn hợp lệ. Vui lòng đăng nhập lại.'
+const SESSION_EXPIRED_NOTICE =
+  'Phiên đăng nhập đã hết hạn hoặc không còn hợp lệ. Vui lòng đăng nhập lại.'
 
 function forgetStoredSession() {
   try {
@@ -20,7 +21,8 @@ function readStoredSession() {
     if (!stored) return null
 
     const session = JSON.parse(stored)
-    if (session?.token && session?.user?.id && Object.hasOwn(ROLE_HOME_PATHS, session?.user?.role)) return session
+    if (session?.token && session?.user?.id && Object.hasOwn(ROLE_HOME_PATHS, session?.user?.role))
+      return session
   } catch {
     // Ignore unavailable storage or an invalid saved session.
   }
@@ -40,7 +42,9 @@ export function AuthProvider({ children }) {
   // The token of the session that is current now. A request that was sent with an older token
   // (for example a page still polling while the user signs out) must not expire the new state.
   const currentTokenRef = useRef(session?.token ?? null)
-  useEffect(() => { currentTokenRef.current = session?.token ?? null }, [session?.token])
+  useEffect(() => {
+    currentTokenRef.current = session?.token ?? null
+  }, [session?.token])
 
   // A 401 on any request made with the token: the token expired, was revoked, or the
   // server's JWT_SECRET changed. Forget the session; ProtectedRoute then sends the user to
@@ -57,7 +61,11 @@ export function AuthProvider({ children }) {
       body: { email, password },
     })
 
-    if (!result?.token || !result?.user?.id || !Object.hasOwn(ROLE_HOME_PATHS, result?.user?.role)) {
+    if (
+      !result?.token ||
+      !result?.user?.id ||
+      !Object.hasOwn(ROLE_HOME_PATHS, result?.user?.role)
+    ) {
       throw new Error('Phản hồi đăng nhập không đầy đủ từ API.')
     }
 
@@ -87,26 +95,38 @@ export function AuthProvider({ children }) {
     }
   }, [session?.token])
 
-  const request = useCallback(async (path, options = {}) => {
-    const token = options.token ?? session?.token
-    try {
-      return await apiRequest(path, { ...options, token })
-    } catch (error) {
-      if (token && token === currentTokenRef.current && error instanceof ApiError && error.status === 401) expireSession()
-      throw error
-    }
-  }, [session?.token, expireSession])
+  const request = useCallback(
+    async (path, options = {}) => {
+      const token = options.token ?? session?.token
+      try {
+        return await apiRequest(path, { ...options, token })
+      } catch (error) {
+        if (
+          token &&
+          token === currentTokenRef.current &&
+          error instanceof ApiError &&
+          error.status === 401
+        )
+          expireSession()
+        throw error
+      }
+    },
+    [session?.token, expireSession],
+  )
 
-  const value = useMemo(() => ({
-    user: session?.user ?? null,
-    token: session?.token ?? null,
-    isAuthenticated: Boolean(session?.token),
-    sessionNotice,
-    login,
-    logout,
-    request,
-    expireSession,
-  }), [session, sessionNotice, login, logout, request, expireSession])
+  const value = useMemo(
+    () => ({
+      user: session?.user ?? null,
+      token: session?.token ?? null,
+      isAuthenticated: Boolean(session?.token),
+      sessionNotice,
+      login,
+      logout,
+      request,
+      expireSession,
+    }),
+    [session, sessionNotice, login, logout, request, expireSession],
+  )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

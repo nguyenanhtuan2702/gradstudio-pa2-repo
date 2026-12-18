@@ -11,7 +11,7 @@ export async function openingHours(db, date) {
 
 export async function checkOpeningHours(db, date, ranges) {
   const hours = await openingHours(db, date)
-  const outside = ranges.filter(Boolean).some(value => {
+  const outside = ranges.filter(Boolean).some((value) => {
     const range = typeof value === 'string' ? parseRange(value) : value
     return !range || range.start < hours.start || range.end > hours.end
   })

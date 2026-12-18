@@ -15,9 +15,18 @@ function encodeVnpayValue(value) {
 
 export function signVnpay(params, secret) {
   const entries = Object.entries(params)
-    .filter(([key, value]) => key !== 'vnp_SecureHash' && key !== 'vnp_SecureHashType' && value !== undefined && value !== null && value !== '')
+    .filter(
+      ([key, value]) =>
+        key !== 'vnp_SecureHash' &&
+        key !== 'vnp_SecureHashType' &&
+        value !== undefined &&
+        value !== null &&
+        value !== '',
+    )
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-  const signData = entries.map(([key, value]) => `${encodeVnpayValue(key)}=${encodeVnpayValue(value)}`).join('&')
+  const signData = entries
+    .map(([key, value]) => `${encodeVnpayValue(key)}=${encodeVnpayValue(value)}`)
+    .join('&')
   return createHmac('sha512', secret).update(Buffer.from(signData, 'utf8')).digest('hex')
 }
 

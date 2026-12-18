@@ -35,6 +35,7 @@ export function roleCanVisitPath(role, pathname) {
   if (pathname === '/bookings' || pathname.startsWith('/bookings/')) return role === 'customer'
   if (pathname === '/thanh-toan/ket-qua') return role === 'customer'
   if (pathname === '/staff' || pathname.startsWith('/staff/')) return role === 'staff'
-  if (pathname === '/superadmin' || pathname.startsWith('/superadmin/')) return role === 'superadmin'
+  if (pathname === '/superadmin' || pathname.startsWith('/superadmin/'))
+    return role === 'superadmin'
   return false
 }

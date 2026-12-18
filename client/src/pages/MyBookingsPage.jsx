@@ -5,7 +5,13 @@ import useResource from '../hooks/useResource.js'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncStates.jsx'
 import { SiteFooter, SiteHeader } from '../components/SiteChrome.jsx'
 
-const DATE_FORMAT = new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' })
+const DATE_FORMAT = new Intl.DateTimeFormat('vi-VN', {
+  weekday: 'long',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
 const MONEY_FORMAT = new Intl.NumberFormat('vi-VN')
 
 function formatDate(isoDate) {
@@ -27,28 +33,45 @@ export default function MyBookingsPage() {
       <main className="site-main gs-stack" id="main-content">
         <section className="gs-stack" aria-labelledby="my-bookings-title">
           <h1 id="my-bookings-title">Lịch chụp của tôi</h1>
-          <p className="lead">Các booking của bạn. Lịch chỉ được giữ sau khi thanh toán cọc 30% thành công.</p>
+          <p className="lead">
+            Các booking của bạn. Lịch chỉ được giữ sau khi thanh toán cọc 30% thành công.
+          </p>
         </section>
 
         {status === 'loading' && <LoadingState label="Đang tải lịch chụp của bạn…" />}
-        {status === 'error' && <ErrorState error={error} onRetry={retry} label="Chưa tải được lịch chụp." />}
+        {status === 'error' && (
+          <ErrorState error={error} onRetry={retry} label="Chưa tải được lịch chụp." />
+        )}
         {status === 'success' && items.length === 0 && (
           <EmptyState title="Bạn chưa có booking nào" headingLevel={2}>
-            Hãy trò chuyện với studio ở trang chủ; booking được tạo sau khi bạn đồng ý khung giờ studio đề xuất.
+            Hãy trò chuyện với studio ở trang chủ; booking được tạo sau khi bạn đồng ý khung giờ
+            studio đề xuất.
           </EmptyState>
         )}
         {status === 'success' && items.length > 0 && (
           <ul className="gs-stack" aria-label="Danh sách booking">
             {items.map((booking) => (
               <li className="gs-card gs-stack" key={booking.id}>
-                <h2><Link to={`/bookings/${encodeURIComponent(booking.id)}`}>{booking.id} · {booking.packageName}</Link></h2>
-                <p>{formatDate(booking.date)} · Chụp {booking.shoot}{booking.room ? ` · ${booking.room}` : ''}</p>
-                <p><strong>{booking.status}</strong> · {booking.paymentStatus} · Tổng {MONEY_FORMAT.format(booking.total)}đ</p>
+                <h2>
+                  <Link to={`/bookings/${encodeURIComponent(booking.id)}`}>
+                    {booking.id} · {booking.packageName}
+                  </Link>
+                </h2>
+                <p>
+                  {formatDate(booking.date)} · Chụp {booking.shoot}
+                  {booking.room ? ` · ${booking.room}` : ''}
+                </p>
+                <p>
+                  <strong>{booking.status}</strong> · {booking.paymentStatus} · Tổng{' '}
+                  {MONEY_FORMAT.format(booking.total)}đ
+                </p>
               </li>
             ))}
           </ul>
         )}
-        <p><Link to="/">Quay lại trang dịch vụ</Link></p>
+        <p>
+          <Link to="/">Quay lại trang dịch vụ</Link>
+        </p>
       </main>
       <SiteFooter />
     </>

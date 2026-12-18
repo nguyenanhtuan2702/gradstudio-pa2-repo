@@ -20,7 +20,10 @@ export default function AuthImage({ src, alt, className, loading, width, height 
     const controller = new AbortController()
     let objectUrl = null
 
-    fetch(src, { headers: token ? { Authorization: `Bearer ${token}` } : {}, signal: controller.signal })
+    fetch(src, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      signal: controller.signal,
+    })
       .then(async (response) => {
         if (response.status === 401 && token) expireSession()
         const type = response.headers.get('content-type') || ''
@@ -39,20 +42,38 @@ export default function AuthImage({ src, alt, className, loading, width, height 
   }, [src, isProtected, token, expireSession])
 
   if (!isProtected) {
-    return <img src={src} alt={alt} className={className} loading={loading} width={width} height={height} />
+    return (
+      <img
+        src={src}
+        alt={alt}
+        className={className}
+        loading={loading}
+        width={width}
+        height={height}
+      />
+    )
   }
 
   const current = state.src === src ? state : { url: null, failed: false }
   if (current.failed) {
     return (
-      <span className={`auth-image auth-image--failed ${className || ''}`} role="img" aria-label={`${alt} (chưa tải được ảnh)`}>
+      <span
+        className={`auth-image auth-image--failed ${className || ''}`}
+        role="img"
+        aria-label={`${alt} (chưa tải được ảnh)`}
+      >
         Chưa tải được ảnh
       </span>
     )
   }
   if (!current.url) {
     return (
-      <span className={`auth-image auth-image--loading ${className || ''}`} role="img" aria-label={`${alt} (đang tải)`} aria-busy="true">
+      <span
+        className={`auth-image auth-image--loading ${className || ''}`}
+        role="img"
+        aria-label={`${alt} (đang tải)`}
+        aria-busy="true"
+      >
         Đang tải ảnh…
       </span>
     )

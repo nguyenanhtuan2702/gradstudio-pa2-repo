@@ -39,7 +39,7 @@ async function loadSlotStaffNames(db, booking) {
   const { rows } = await db.query('SELECT id, name FROM users WHERE id = ANY($1)', [ids])
   const byId = new Map(rows.map((row) => [row.id, row.name]))
   return {
-    makeupArtist: booking.makeup_artist_id ? (byId.get(booking.makeup_artist_id) || null) : null,
+    makeupArtist: booking.makeup_artist_id ? byId.get(booking.makeup_artist_id) || null : null,
     photographer: byId.get(booking.photographer_id) || '',
   }
 }
@@ -98,7 +98,11 @@ export async function startDepositPayment(bookingId, user, { ipAddr = '127.0.0.1
   })
 }
 
-export async function startRemainingPayment(bookingId, user, { selectedPhotoIds, ipAddr = '127.0.0.1' } = {}) {
+export async function startRemainingPayment(
+  bookingId,
+  user,
+  { selectedPhotoIds, ipAddr = '127.0.0.1' } = {},
+) {
   return withTx(async (db) => {
     const booking = await getBookingById(db, bookingId, { forUpdate: true })
     if (!booking) throw notFound('Không tìm thấy booking.')
@@ -117,18 +121,20 @@ export async function startRemainingPayment(bookingId, user, { selectedPhotoIds,
       throw conflict('Cần hoàn tất đặt cọc 30% trước khi thanh toán 70% còn lại.')
     }
 
-    const { rows: [shootJob] } = await db.query(
-      "SELECT status FROM jobs WHERE booking_id = $1 AND work = 'Chụp ảnh'",
-      [bookingId],
-    )
+    const {
+      rows: [shootJob],
+    } = await db.query("SELECT status FROM jobs WHERE booking_id = $1 AND work = 'Chụp ảnh'", [
+      bookingId,
+    ])
     if (!shootJob || shootJob.status !== 'Hoàn thành') {
       throw conflict('Chỉ được thanh toán 70% sau khi công việc chụp ảnh đã hoàn thành.')
     }
 
-    const { rows: [selectionCount] } = await db.query(
-      'SELECT count(*)::int AS cnt FROM booking_selection WHERE booking_id = $1',
-      [bookingId],
-    )
+    const {
+      rows: [selectionCount],
+    } = await db.query('SELECT count(*)::int AS cnt FROM booking_selection WHERE booking_id = $1', [
+      bookingId,
+    ])
     if ((selectionCount?.cnt ?? 0) < 1) {
       throw conflict('Vui lòng chọn ít nhất 1 ảnh trước khi thanh toán 70% còn lại.')
     }
@@ -188,7 +194,8 @@ export async function confirmPayment(bookingId, user, params) {
       throw invalidSignature('Chữ ký thanh toán không hợp lệ.')
     }
 
-    const txnRef = typeof params.vnp_TxnRef === 'string' ? params.vnp_TxnRef : String(params.vnp_TxnRef ?? '')
+    const txnRef =
+      typeof params.vnp_TxnRef === 'string' ? params.vnp_TxnRef : String(params.vnp_TxnRef ?? '')
     if (!txnRef) throw invalidSignature('Thiếu mã giao dịch vnp_TxnRef.')
 
     const initialPayment = await getPaymentById(db, txnRef)
@@ -223,7 +230,10 @@ export async function confirmPayment(bookingId, user, params) {
     const now = realNow()
     const isSuccess = String(params.vnp_ResponseCode) === '00'
 
-    if (now.getTime() > new Date(payment.expires_at).getTime() || lockedBooking.status === 'Đã hủy') {
+    if (
+      now.getTime() > new Date(payment.expires_at).getTime() ||
+      lockedBooking.status === 'Đã hủy'
+    ) {
       await markFailed(db, payment.id, {
         receivedLate: isSuccess,
         receivedAt: isSuccess ? now : null,
@@ -272,7 +282,9 @@ export async function confirmPayment(bookingId, user, params) {
       if (!slotResult.ok) {
         await setBookingState(db, lockedBooking.id, { paymentStatus: 'Đã nhận cọc, chờ đổi giờ' })
         return {
-          error: conflict(slotResult.reason || 'Đã nhận cọc nhưng lịch vừa bị trùng, studio sẽ liên hệ đổi giờ.'),
+          error: conflict(
+            slotResult.reason || 'Đã nhận cọc nhưng lịch vừa bị trùng, studio sẽ liên hệ đổi giờ.',
+          ),
         }
       }
 
@@ -296,7 +308,9 @@ export async function confirmPayment(bookingId, user, params) {
     }
 
     await markCompleted(db, payment.id, { receivedAt: now, rawResult: params })
-    const updated = await setBookingState(db, lockedBooking.id, { paymentStatus: 'Đã thanh toán đủ' })
+    const updated = await setBookingState(db, lockedBooking.id, {
+      paymentStatus: 'Đã thanh toán đủ',
+    })
     return {
       body: {
         paymentId: payment.id,

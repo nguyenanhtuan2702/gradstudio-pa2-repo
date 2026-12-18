@@ -17,7 +17,8 @@ const LOGIN_FAILED = 'E-mail hoặc mật khẩu không đúng.'
 // Both fields must be strings: an operator object such as {"$ne":null} is a 400 (S1).
 const loginBody = z.strictObject({
   email: z.email({ error: 'Nhập e-mail hợp lệ.' }).max(254, { error: 'E-mail tối đa 254 ký tự.' }),
-  password: z.string({ error: 'Nhập mật khẩu.' })
+  password: z
+    .string({ error: 'Nhập mật khẩu.' })
     .min(1, { error: 'Nhập mật khẩu.' })
     .max(200, { error: 'Mật khẩu tối đa 200 ký tự.' }),
 })

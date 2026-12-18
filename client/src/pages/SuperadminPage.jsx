@@ -29,7 +29,9 @@ function useAdminResource(request, path) {
         }
       })
 
-    return () => { active = false }
+    return () => {
+      active = false
+    }
   }, [request, path, attempt])
 
   const retry = useCallback(() => {
@@ -60,7 +62,8 @@ function validateAdminForm(form) {
   else if (!EMAIL_PATTERN.test(email)) errors.email = 'Email chưa đúng định dạng.'
 
   if (!form.password) errors.password = 'Nhập mật khẩu.'
-  else if (form.password.length < 8 || form.password.length > 72) errors.password = 'Mật khẩu từ 8 đến 72 ký tự.'
+  else if (form.password.length < 8 || form.password.length > 72)
+    errors.password = 'Mật khẩu từ 8 đến 72 ký tự.'
 
   return errors
 }
@@ -69,13 +72,20 @@ function validateSettings(values) {
   const errors = {}
   const pairs = [
     ['openingTime', 'closingTime', 'Giờ đóng cửa phải sau giờ mở cửa.'],
-    ['weekendOpeningTime', 'weekendClosingTime', 'Giờ đóng cửa cuối tuần phải sau giờ mở cửa cuối tuần.'],
+    [
+      'weekendOpeningTime',
+      'weekendClosingTime',
+      'Giờ đóng cửa cuối tuần phải sau giờ mở cửa cuối tuần.',
+    ],
   ]
   for (const [opening, closing, message] of pairs) {
-    if (!TIME_PATTERN.test(values[opening] || '')) errors[opening] = 'Nhập giờ theo định dạng HH:MM.'
-    if (!TIME_PATTERN.test(values[closing] || '')) errors[closing] = 'Nhập giờ theo định dạng HH:MM.'
+    if (!TIME_PATTERN.test(values[opening] || ''))
+      errors[opening] = 'Nhập giờ theo định dạng HH:MM.'
+    if (!TIME_PATTERN.test(values[closing] || ''))
+      errors[closing] = 'Nhập giờ theo định dạng HH:MM.'
     // HH:MM strings compare in time order.
-    if (!errors[opening] && !errors[closing] && values[closing] <= values[opening]) errors[closing] = message
+    if (!errors[opening] && !errors[closing] && values[closing] <= values[opening])
+      errors[closing] = message
   }
 
   const reminder = Number(values.reminderHoursBefore)
@@ -88,7 +98,11 @@ function validateSettings(values) {
 
 function FieldError({ id, children }) {
   if (!children) return null
-  return <p className="gs-error-text" id={id}>{children}</p>
+  return (
+    <p className="gs-error-text" id={id}>
+      {children}
+    </p>
+  )
 }
 
 function ResourceError({ error, onRetry, title }) {
@@ -130,9 +144,7 @@ export default function SuperadminPage() {
   const settingsLock = useRef(false)
 
   const settingsBase = settings.data
-  const settingsValues = settingsBase
-    ? { ...settingsBase, ...settingsDraft }
-    : null
+  const settingsValues = settingsBase ? { ...settingsBase, ...settingsDraft } : null
 
   async function handleCreateAdmin(event) {
     event.preventDefault()
@@ -176,7 +188,9 @@ export default function SuperadminPage() {
           setAdminFormError(error.message || 'E-mail hoặc tên đã được dùng cho một tài khoản khác.')
         }
       } else {
-        setAdminFormError(describeApiError(error, 'Không thể tạo tài khoản Admin. Vui lòng thử lại.'))
+        setAdminFormError(
+          describeApiError(error, 'Không thể tạo tài khoản Admin. Vui lòng thử lại.'),
+        )
       }
     } finally {
       createLock.current = false
@@ -243,7 +257,9 @@ export default function SuperadminPage() {
         setSettingsErrors(error.fields || {})
         if (!Object.keys(error.fields || {}).length) setSettingsFormError(error.message)
       } else {
-        setSettingsFormError(describeApiError(error, 'Không thể cập nhật cài đặt. Dữ liệu bạn nhập vẫn được giữ lại.'))
+        setSettingsFormError(
+          describeApiError(error, 'Không thể cập nhật cài đặt. Dữ liệu bạn nhập vẫn được giữ lại.'),
+        )
       }
     } finally {
       settingsLock.current = false
@@ -259,11 +275,21 @@ export default function SuperadminPage() {
           <p className="meta">GradStudio</p>
           <h1 id="superadmin-title">Quản trị hệ thống</h1>
           <p className="lead">Quản lý tài khoản Admin và cấu hình vận hành của GradStudio.</p>
-          <div className="gs-card superadmin-identity" role="group" aria-label="Tài khoản đang đăng nhập">
-            <span className="user-avatar" aria-hidden="true">{user?.name?.[0] || 'S'}</span>
+          <div
+            className="gs-card superadmin-identity"
+            role="group"
+            aria-label="Tài khoản đang đăng nhập"
+          >
+            <span className="user-avatar" aria-hidden="true">
+              {user?.name?.[0] || 'S'}
+            </span>
             <div>
-              <p><strong>{user?.name || 'Superadmin'}</strong></p>
-              <p className="meta">Quản trị hệ thống · Mã tài khoản: <code>{user?.id || '—'}</code></p>
+              <p>
+                <strong>{user?.name || 'Superadmin'}</strong>
+              </p>
+              <p className="meta">
+                Quản trị hệ thống · Mã tài khoản: <code>{user?.id || '—'}</code>
+              </p>
             </div>
           </div>
         </section>
@@ -278,7 +304,9 @@ export default function SuperadminPage() {
             <form className="gs-stack" onSubmit={handleCreateAdmin} noValidate>
               <h3>Tạo tài khoản Admin</h3>
               <div className="field">
-                <label className="gs-label" htmlFor="admin-name">Họ tên</label>
+                <label className="gs-label" htmlFor="admin-name">
+                  Họ tên
+                </label>
                 <input
                   className="gs-input"
                   id="admin-name"
@@ -293,7 +321,9 @@ export default function SuperadminPage() {
                 <FieldError id="admin-name-error">{adminErrors.name}</FieldError>
               </div>
               <div className="field">
-                <label className="gs-label" htmlFor="admin-email">Email</label>
+                <label className="gs-label" htmlFor="admin-email">
+                  Email
+                </label>
                 <input
                   className="gs-input"
                   id="admin-email"
@@ -309,7 +339,9 @@ export default function SuperadminPage() {
                 <FieldError id="admin-email-error">{adminErrors.email}</FieldError>
               </div>
               <div className="field">
-                <label className="gs-label" htmlFor="admin-password">Mật khẩu</label>
+                <label className="gs-label" htmlFor="admin-password">
+                  Mật khẩu
+                </label>
                 <input
                   className="gs-input"
                   id="admin-password"
@@ -319,14 +351,26 @@ export default function SuperadminPage() {
                   value={adminForm.password}
                   onChange={(event) => handleAdminFieldChange('password', event.target.value)}
                   aria-invalid={Boolean(adminErrors.password)}
-                  aria-describedby={adminErrors.password ? 'admin-password-error' : 'admin-password-help'}
+                  aria-describedby={
+                    adminErrors.password ? 'admin-password-error' : 'admin-password-help'
+                  }
                   required
                 />
                 <FieldError id="admin-password-error">{adminErrors.password}</FieldError>
-                <p className="gs-help" id="admin-password-help">Từ 8 đến 72 ký tự. Mật khẩu không xuất hiện trong danh sách.</p>
+                <p className="gs-help" id="admin-password-help">
+                  Từ 8 đến 72 ký tự. Mật khẩu không xuất hiện trong danh sách.
+                </p>
               </div>
-              {adminFormError && <p className="login-form-error" role="alert">{adminFormError}</p>}
-              {adminSuccess && <p className="superadmin-success" role="status">{adminSuccess}</p>}
+              {adminFormError && (
+                <p className="login-form-error" role="alert">
+                  {adminFormError}
+                </p>
+              )}
+              {adminSuccess && (
+                <p className="superadmin-success" role="status">
+                  {adminSuccess}
+                </p>
+              )}
               <button className="gs-btn gs-btn--primary" type="submit" disabled={creatingAdmin}>
                 {creatingAdmin ? 'Đang tạo tài khoản…' : 'Tạo tài khoản Admin'}
               </button>
@@ -335,23 +379,39 @@ export default function SuperadminPage() {
             <div className="superadmin-list-area" aria-live="polite">
               <div className="superadmin-list-heading">
                 <h3>Danh sách hiện có</h3>
-                {accounts.status === 'loading' && accounts.data && <span className="meta">Đang làm mới…</span>}
+                {accounts.status === 'loading' && accounts.data && (
+                  <span className="meta">Đang làm mới…</span>
+                )}
               </div>
-              {accounts.status === 'loading' && !accounts.data && <LoadingState label="Đang tải tài khoản Admin…" />}
+              {accounts.status === 'loading' && !accounts.data && (
+                <LoadingState label="Đang tải tài khoản Admin…" />
+              )}
               {accounts.status === 'error' && !accounts.data && (
-                <ResourceError error={accounts.error} onRetry={accounts.retry} title="Chưa tải được tài khoản Admin" />
+                <ResourceError
+                  error={accounts.error}
+                  onRetry={accounts.retry}
+                  title="Chưa tải được tài khoản Admin"
+                />
               )}
               {accounts.status === 'error' && accounts.data && (
                 <div className="login-form-error" role="alert">
                   <p>{accounts.error?.message || 'Chưa làm mới được danh sách Admin.'}</p>
-                  <button className="gs-btn gs-btn--secondary" type="button" onClick={accounts.retry}>Thử tải lại</button>
+                  <button
+                    className="gs-btn gs-btn--secondary"
+                    type="button"
+                    onClick={accounts.retry}
+                  >
+                    Thử tải lại
+                  </button>
                 </div>
               )}
-              {accounts.status === 'success' && accounts.data && (accounts.data.items || []).length === 0 && (
-                <EmptyState title="Chưa có tài khoản Admin" headingLevel={3}>
-                  Tài khoản Admin được tạo sẽ xuất hiện tại đây.
-                </EmptyState>
-              )}
+              {accounts.status === 'success' &&
+                accounts.data &&
+                (accounts.data.items || []).length === 0 && (
+                  <EmptyState title="Chưa có tài khoản Admin" headingLevel={3}>
+                    Tài khoản Admin được tạo sẽ xuất hiện tại đây.
+                  </EmptyState>
+                )}
               {accounts.data && (accounts.data.items || []).length > 0 && (
                 <ul className="gs-list-reset superadmin-account-list">
                   {accounts.data.items.map((account) => (
@@ -382,86 +442,137 @@ export default function SuperadminPage() {
               <LoadingState label="Đang tải cài đặt hệ thống…" />
             )}
             {settings.status === 'error' && !settings.data && (
-              <ResourceError error={settings.error} onRetry={settings.retry} title="Chưa tải được cài đặt hệ thống" />
+              <ResourceError
+                error={settings.error}
+                onRetry={settings.retry}
+                title="Chưa tải được cài đặt hệ thống"
+              />
             )}
             {settingsValues && (
               <>
                 {settings.status === 'error' && (
                   <div className="login-form-error" role="alert">
                     <p>{settings.error?.message || 'Chưa làm mới được cài đặt.'}</p>
-                    <button className="gs-btn gs-btn--secondary" type="button" onClick={settings.retry}>Thử tải lại</button>
+                    <button
+                      className="gs-btn gs-btn--secondary"
+                      type="button"
+                      onClick={settings.retry}
+                    >
+                      Thử tải lại
+                    </button>
                   </div>
                 )}
                 <form className="gs-stack" onSubmit={handleSaveSettings} noValidate>
                   <fieldset className="gs-stack">
                     <legend className="gs-label">Ngày thường (Thứ Hai – Thứ Sáu)</legend>
                     <div className="field">
-                      <label className="gs-label" htmlFor="settings-opening-time">Giờ mở cửa</label>
+                      <label className="gs-label" htmlFor="settings-opening-time">
+                        Giờ mở cửa
+                      </label>
                       <input
                         className="gs-input"
                         id="settings-opening-time"
                         name="openingTime"
                         type="time"
                         value={settingsValues.openingTime || ''}
-                        onChange={(event) => handleSettingsFieldChange('openingTime', event.target.value)}
+                        onChange={(event) =>
+                          handleSettingsFieldChange('openingTime', event.target.value)
+                        }
                         aria-invalid={Boolean(settingsErrors.openingTime)}
-                        aria-describedby={settingsErrors.openingTime ? 'settings-opening-error' : undefined}
+                        aria-describedby={
+                          settingsErrors.openingTime ? 'settings-opening-error' : undefined
+                        }
                         required
                       />
-                      <FieldError id="settings-opening-error">{settingsErrors.openingTime}</FieldError>
+                      <FieldError id="settings-opening-error">
+                        {settingsErrors.openingTime}
+                      </FieldError>
                     </div>
                     <div className="field">
-                      <label className="gs-label" htmlFor="settings-closing-time">Giờ đóng cửa</label>
+                      <label className="gs-label" htmlFor="settings-closing-time">
+                        Giờ đóng cửa
+                      </label>
                       <input
                         className="gs-input"
                         id="settings-closing-time"
                         name="closingTime"
                         type="time"
                         value={settingsValues.closingTime || ''}
-                        onChange={(event) => handleSettingsFieldChange('closingTime', event.target.value)}
+                        onChange={(event) =>
+                          handleSettingsFieldChange('closingTime', event.target.value)
+                        }
                         aria-invalid={Boolean(settingsErrors.closingTime)}
-                        aria-describedby={settingsErrors.closingTime ? 'settings-closing-error' : undefined}
+                        aria-describedby={
+                          settingsErrors.closingTime ? 'settings-closing-error' : undefined
+                        }
                         required
                       />
-                      <FieldError id="settings-closing-error">{settingsErrors.closingTime}</FieldError>
+                      <FieldError id="settings-closing-error">
+                        {settingsErrors.closingTime}
+                      </FieldError>
                     </div>
                   </fieldset>
                   <fieldset className="gs-stack">
                     <legend className="gs-label">Cuối tuần (Thứ Bảy, Chủ nhật)</legend>
                     <div className="field">
-                      <label className="gs-label" htmlFor="settings-weekend-opening-time">Giờ mở cửa cuối tuần</label>
+                      <label className="gs-label" htmlFor="settings-weekend-opening-time">
+                        Giờ mở cửa cuối tuần
+                      </label>
                       <input
                         className="gs-input"
                         id="settings-weekend-opening-time"
                         name="weekendOpeningTime"
                         type="time"
                         value={settingsValues.weekendOpeningTime || ''}
-                        onChange={(event) => handleSettingsFieldChange('weekendOpeningTime', event.target.value)}
+                        onChange={(event) =>
+                          handleSettingsFieldChange('weekendOpeningTime', event.target.value)
+                        }
                         aria-invalid={Boolean(settingsErrors.weekendOpeningTime)}
-                        aria-describedby={settingsErrors.weekendOpeningTime ? 'settings-weekend-opening-error' : undefined}
+                        aria-describedby={
+                          settingsErrors.weekendOpeningTime
+                            ? 'settings-weekend-opening-error'
+                            : undefined
+                        }
                         required
                       />
-                      <FieldError id="settings-weekend-opening-error">{settingsErrors.weekendOpeningTime}</FieldError>
+                      <FieldError id="settings-weekend-opening-error">
+                        {settingsErrors.weekendOpeningTime}
+                      </FieldError>
                     </div>
                     <div className="field">
-                      <label className="gs-label" htmlFor="settings-weekend-closing-time">Giờ đóng cửa cuối tuần</label>
+                      <label className="gs-label" htmlFor="settings-weekend-closing-time">
+                        Giờ đóng cửa cuối tuần
+                      </label>
                       <input
                         className="gs-input"
                         id="settings-weekend-closing-time"
                         name="weekendClosingTime"
                         type="time"
                         value={settingsValues.weekendClosingTime || ''}
-                        onChange={(event) => handleSettingsFieldChange('weekendClosingTime', event.target.value)}
+                        onChange={(event) =>
+                          handleSettingsFieldChange('weekendClosingTime', event.target.value)
+                        }
                         aria-invalid={Boolean(settingsErrors.weekendClosingTime)}
-                        aria-describedby={settingsErrors.weekendClosingTime ? 'settings-weekend-closing-error' : undefined}
+                        aria-describedby={
+                          settingsErrors.weekendClosingTime
+                            ? 'settings-weekend-closing-error'
+                            : undefined
+                        }
                         required
                       />
-                      <FieldError id="settings-weekend-closing-error">{settingsErrors.weekendClosingTime}</FieldError>
+                      <FieldError id="settings-weekend-closing-error">
+                        {settingsErrors.weekendClosingTime}
+                      </FieldError>
                     </div>
                   </fieldset>
-                  <p className="meta">Giờ mới áp dụng cho đề xuất, booking mới và lần đổi giờ sau này; booking đã có giữ nguyên giờ.</p>
+                  <p className="meta">
+                    Giờ mới áp dụng cho đề xuất, booking mới và lần đổi giờ sau này; booking đã có
+                    giữ nguyên giờ.
+                  </p>
                   <div className="field">
-                    <label className="gs-label" htmlFor="settings-reminder-hours">Nhắc lịch trước (giờ)</label>
+                    <label className="gs-label" htmlFor="settings-reminder-hours">
+                      Nhắc lịch trước (giờ)
+                    </label>
                     <input
                       className="gs-input"
                       id="settings-reminder-hours"
@@ -470,19 +581,42 @@ export default function SuperadminPage() {
                       min="1"
                       step="1"
                       value={settingsValues.reminderHoursBefore ?? ''}
-                      onChange={(event) => handleSettingsFieldChange('reminderHoursBefore', event.target.value)}
+                      onChange={(event) =>
+                        handleSettingsFieldChange('reminderHoursBefore', event.target.value)
+                      }
                       aria-invalid={Boolean(settingsErrors.reminderHoursBefore)}
-                      aria-describedby={settingsErrors.reminderHoursBefore ? 'settings-reminder-error' : undefined}
+                      aria-describedby={
+                        settingsErrors.reminderHoursBefore ? 'settings-reminder-error' : undefined
+                      }
                       required
                     />
-                    <FieldError id="settings-reminder-error">{settingsErrors.reminderHoursBefore}</FieldError>
+                    <FieldError id="settings-reminder-error">
+                      {settingsErrors.reminderHoursBefore}
+                    </FieldError>
                   </div>
-                  {settingsFormError && <p className="login-form-error" role="alert">{settingsFormError}</p>}
-                  {settingsSuccess && <p className="superadmin-success" role="status">{settingsSuccess}</p>}
-                  <button className="gs-btn gs-btn--primary" type="submit" disabled={savingSettings}>
+                  {settingsFormError && (
+                    <p className="login-form-error" role="alert">
+                      {settingsFormError}
+                    </p>
+                  )}
+                  {settingsSuccess && (
+                    <p className="superadmin-success" role="status">
+                      {settingsSuccess}
+                    </p>
+                  )}
+                  <button
+                    className="gs-btn gs-btn--primary"
+                    type="submit"
+                    disabled={savingSettings}
+                  >
                     {savingSettings ? 'Đang lưu…' : 'Lưu cài đặt'}
                   </button>
-                  <button className="gs-btn gs-btn--secondary" type="button" onClick={handleSettingsRefresh} disabled={savingSettings}>
+                  <button
+                    className="gs-btn gs-btn--secondary"
+                    type="button"
+                    onClick={handleSettingsRefresh}
+                    disabled={savingSettings}
+                  >
                     Tải lại cấu hình
                   </button>
                 </form>

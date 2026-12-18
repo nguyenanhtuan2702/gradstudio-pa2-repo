@@ -24,7 +24,8 @@ export default function LoginPage() {
 
     const nextErrors = {}
     if (!email.trim()) nextErrors.email = 'Nhập email đăng nhập.'
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) nextErrors.email = 'Email chưa đúng định dạng.'
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      nextErrors.email = 'Email chưa đúng định dạng.'
     if (!password) nextErrors.password = 'Nhập mật khẩu.'
     if (Object.keys(nextErrors).length) {
       setFieldErrors(nextErrors)
@@ -54,11 +55,19 @@ export default function LoginPage() {
         <section className="gs-card login-card" aria-labelledby="login-title">
           <p className="meta">GradStudio</p>
           <h1 id="login-title">Đăng nhập</h1>
-          <p className="muted">Đăng nhập bằng tài khoản demo để mở khu vực phù hợp với vai trò của bạn.</p>
-          {notice && <p className="login-notice" role="status">{notice}</p>}
+          <p className="muted">
+            Đăng nhập bằng tài khoản demo để mở khu vực phù hợp với vai trò của bạn.
+          </p>
+          {notice && (
+            <p className="login-notice" role="status">
+              {notice}
+            </p>
+          )}
           <form className="login-form" onSubmit={handleSubmit} noValidate>
             <div className="field">
-              <label className="gs-label" htmlFor="login-email">Email</label>
+              <label className="gs-label" htmlFor="login-email">
+                Email
+              </label>
               <input
                 className="gs-input"
                 id="login-email"
@@ -71,10 +80,16 @@ export default function LoginPage() {
                 aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
                 required
               />
-              {fieldErrors.email && <p className="gs-error-text" id="login-email-error">{fieldErrors.email}</p>}
+              {fieldErrors.email && (
+                <p className="gs-error-text" id="login-email-error">
+                  {fieldErrors.email}
+                </p>
+              )}
             </div>
             <div className="field">
-              <label className="gs-label" htmlFor="login-password">Mật khẩu</label>
+              <label className="gs-label" htmlFor="login-password">
+                Mật khẩu
+              </label>
               <input
                 className="gs-input"
                 id="login-password"
@@ -87,14 +102,30 @@ export default function LoginPage() {
                 aria-describedby={fieldErrors.password ? 'login-password-error' : undefined}
                 required
               />
-              {fieldErrors.password && <p className="gs-error-text" id="login-password-error">{fieldErrors.password}</p>}
+              {fieldErrors.password && (
+                <p className="gs-error-text" id="login-password-error">
+                  {fieldErrors.password}
+                </p>
+              )}
             </div>
-            {formError && <p className="login-form-error" role="alert">{formError}</p>}
-            <button className="gs-btn gs-btn--primary gs-btn--block" type="submit" disabled={submitting}>
+            {formError && (
+              <p className="login-form-error" role="alert">
+                {formError}
+              </p>
+            )}
+            <button
+              className="gs-btn gs-btn--primary gs-btn--block"
+              type="submit"
+              disabled={submitting}
+            >
               {submitting ? 'Đang đăng nhập…' : 'Đăng nhập'}
             </button>
           </form>
-          <p className="gs-help">Dùng email và mật khẩu tài khoản demo trong mục “Demo accounts” của <code>BACKEND.md</code> (ví dụ khách hàng <code>linh</code>, <code>customer2</code>; nhân viên <code>mai</code>, <code>tuan</code>, <code>staff3</code>).</p>
+          <p className="gs-help">
+            Dùng email và mật khẩu tài khoản demo trong mục “Demo accounts” của{' '}
+            <code>BACKEND.md</code> (ví dụ khách hàng <code>linh</code>, <code>customer2</code>;
+            nhân viên <code>mai</code>, <code>tuan</code>, <code>staff3</code>).
+          </p>
         </section>
       </main>
       <SiteFooter />

@@ -19,7 +19,11 @@ export async function readCatalogue(db) {
     db.query('SELECT id, customer_name, rating, comment FROM reviews ORDER BY position, id'),
   ])
   return {
-    services: services.rows.map((row) => ({ id: row.id, name: row.name, fromPrice: row.from_price })),
+    services: services.rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      fromPrice: row.from_price,
+    })),
     packages: packages.rows.map((row) => ({
       id: row.id,
       serviceId: row.service_id,
@@ -34,7 +38,12 @@ export async function readCatalogue(db) {
     })),
     extras: extras.rows.map((row) => ({ id: row.id, name: row.name, price: row.price })),
     photos: photos.rows.map((row) => ({ id: row.id, alt: row.alt, url: row.url })),
-    reviews: reviews.rows.map((row) => ({ id: row.id, customerName: row.customer_name, rating: row.rating, comment: row.comment })),
+    reviews: reviews.rows.map((row) => ({
+      id: row.id,
+      customerName: row.customer_name,
+      rating: row.rating,
+      comment: row.comment,
+    })),
   }
 }
 
