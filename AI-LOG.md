@@ -1177,3 +1177,14 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
     - `server`: `npm ci --ignore-scripts` (107 packages) → `npm run format:check` thoát `0` → `npm run lint` (`oxlint --deny-warnings src test`, 77 files) `Found 0 warnings and 0 errors.` → `npm test` **111/111 PASS, 0 fail, 0 skipped** (`76.6s`).
     - `client`: `npm ci --ignore-scripts` (69 packages) → `npm run format:check` thoát `0` → `npm run lint` (`oxlint`, 47 files) `Found 1 warning and 0 errors.` (chỉ còn cảnh báo `resultFor` có sẵn ở `tests/mock-mode-regression.mjs:827`) → `npm run build` (62 modules) → `npm run test:pa4` **7/7 PASS, 0 fail, 0 skipped** (`20.6s`).
 - **Giới hạn / chờ bước tiếp theo:** Chưa push các commit ngày 18/12 lên `origin/main` (Human gate) nên GitHub Actions chưa có run xanh mới xác nhận cho `6899ce5`; phần `HARNESS.md` §5 (sự cố E + PA#3 của Phúc) và §6 (Human gates) sẽ làm tiếp ở Giai đoạn 2.
+
+### 2026-12-18 — CI xanh lại; sự cố C, G và luật cho công cụ contract-check — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.5; `gh`; Prettier 3.10.3.
+- **Request:** Prompt 6 trong `docs/pa5/brief.md`.
+- **Checked:**
+  - Commit `6899ce5` của Phúc (98 file, có 26 file `server/test`): với từng file, chạy Prettier (`.prettierrc.json`) trên bản trước commit rồi so với bản sau — **98/98 giống hệt**, tức chỉ dàn trang, không đổi logic hay assert.
+  - CI: `49960740928` (`2c756e7`) và `49970708989` (`c915cb6`) đỏ ở format check → `50244141913` (`7059b43`, 18/12) xanh cả hai job, đủ bảy bước.
+- **Changed:** `0ec1912` `AGENTS.md`: không sửa `tools/contract-check.mjs` (sự cố G). `HARNESS.md` §2 (commit làm xanh, run xanh), §5 C (`8810b35`, không thêm luật vì luật cũ đã giữ test) và G (`0ec1912`), §4 dòng `0ec1912`.
+- **Lỗi trợ lý:** lần kiểm đầu báo cả 98 file "không phải chỉ format" — thật ra `server/node_modules` trên máy chưa có Prettier (pull code mới mà chưa `npm ci`), script không dừng khi Prettier thiếu. Đã `npm ci --ignore-scripts` rồi kiểm lại.
+- **Rejected:** không sửa phần §5/§6 của Phúc, Minh. `git diff -- server/test` của trợ lý rỗng.

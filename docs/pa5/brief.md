@@ -210,3 +210,13 @@ Nhiệm vụ: (1) Tạo kế hoạch và checklist tại docs/pa5/ChecklistPA5-P
 (4) Sau khi push và có run CI đỏ 49960740928, pull thay đổi của Tuấn (AGENTS.md, HARNESS.md), chạy npm run format, xác minh toàn bộ gate (format:check, server lint, server test, client lint, client build, client test:pa4), tách riêng từng commit style:, docs(checks):, docs(harness):, docs(pa5): và dừng trước push.
 Không sửa test logic/assert, không tắt luật lint, không sửa các mục AI-LOG PA#2–PA#4.
 ```
+
+---
+
+## Prompt 6 — Tuấn — Làm tiếp sau khi Phúc format code (18/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.5.
+
+Yêu cầu nguyên văn:
+
+> tôi mới pull code mới về á bạn xem thử làm tiếp phần Tuấn được chưa
