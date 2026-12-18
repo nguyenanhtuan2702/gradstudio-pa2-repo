@@ -1,0 +1,44 @@
+﻿
+> client@0.0.0 format:check
+> prettier --check "src/**/*.{js,jsx,css}"
+
+Checking formatting...
+[[33mwarn[39m] src/api/apiClient.js
+[[33mwarn[39m] src/App.css
+[[33mwarn[39m] src/App.jsx
+[[33mwarn[39m] src/auth/AuthContext.jsx
+[[33mwarn[39m] src/auth/ProtectedRoute.jsx
+[[33mwarn[39m] src/auth/roles.js
+[[33mwarn[39m] src/components/AuthImage.jsx
+[[33mwarn[39m] src/components/BookingPhotoGallery.jsx
+[[33mwarn[39m] src/components/CustomerChatSection.jsx
+[[33mwarn[39m] src/components/SiteChrome.jsx
+[[33mwarn[39m] src/components/staff/JobCard.jsx
+[[33mwarn[39m] src/components/staff/PreviewUploadForm.jsx
+[[33mwarn[39m] src/components/studio/BookingForm.jsx
+[[33mwarn[39m] src/components/studio/BookingManager.jsx
+[[33mwarn[39m] src/components/studio/ChatPanel.jsx
+[[33mwarn[39m] src/components/studio/ConversationList.jsx
+[[33mwarn[39m] src/components/studio/SchedulePanel.jsx
+[[33mwarn[39m] src/components/workspace/Feedback.jsx
+[[33mwarn[39m] src/components/workspace/Field.jsx
+[[33mwarn[39m] src/components/workspace/format.js
+[[33mwarn[39m] src/components/workspace/useApiList.js
+[[33mwarn[39m] src/components/workspace/useWorkspaceRequest.js
+[[33mwarn[39m] src/hooks/useResource.js
+[[33mwarn[39m] src/index.css
+[[33mwarn[39m] src/pages/BookingPage.jsx
+[[33mwarn[39m] src/pages/HomePage.jsx
+[[33mwarn[39m] src/pages/LoginPage.jsx
+[[33mwarn[39m] src/pages/MyBookingsPage.jsx
+[[33mwarn[39m] src/pages/PaymentResultPage.jsx
+[[33mwarn[39m] src/pages/StaffPage.jsx
+[[33mwarn[39m] src/pages/StudioPage.jsx
+[[33mwarn[39m] src/pages/SuperadminPage.jsx
+[[33mwarn[39m] src/pages/TestPaymentPage.jsx
+[[33mwarn[39m] src/styles.css
+[[33mwarn[39m] src/styles/customerFlow.css
+[[33mwarn[39m] src/styles/workspace.css
+[[33mwarn[39m] Code style issues found in 36 files. Run Prettier with --write to fix.
+
+EXIT_CODE=1

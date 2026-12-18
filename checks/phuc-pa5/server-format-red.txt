@@ -1,0 +1,70 @@
+﻿
+> gradstudio-server@1.0.0 format:check
+> prettier --check "src/**/*.js" "test/**/*.js"
+
+Checking formatting...
+[[33mwarn[39m] src/admin/repo.js
+[[33mwarn[39m] src/admin/routes.js
+[[33mwarn[39m] src/app.js
+[[33mwarn[39m] src/auth/jwt.js
+[[33mwarn[39m] src/auth/middleware.js
+[[33mwarn[39m] src/auth/routes.js
+[[33mwarn[39m] src/bookings/locks.js
+[[33mwarn[39m] src/bookings/repo.js
+[[33mwarn[39m] src/bookings/routes.js
+[[33mwarn[39m] src/bookings/service.js
+[[33mwarn[39m] src/bookings/view.js
+[[33mwarn[39m] src/catalogue/routes.js
+[[33mwarn[39m] src/config.js
+[[33mwarn[39m] src/conversations/repo.js
+[[33mwarn[39m] src/conversations/routes.js
+[[33mwarn[39m] src/conversations/service.js
+[[33mwarn[39m] src/db/seed.js
+[[33mwarn[39m] src/db/seedData.js
+[[33mwarn[39m] src/fulfilment/service.js
+[[33mwarn[39m] src/http/errorHandler.js
+[[33mwarn[39m] src/http/errors.js
+[[33mwarn[39m] src/http/ids.js
+[[33mwarn[39m] src/http/money.js
+[[33mwarn[39m] src/jobs/service.js
+[[33mwarn[39m] src/payments/repo.js
+[[33mwarn[39m] src/payments/routes.js
+[[33mwarn[39m] src/payments/service.js
+[[33mwarn[39m] src/payments/vnpay.js
+[[33mwarn[39m] src/reminders/service.js
+[[33mwarn[39m] src/scheduling/engine.js
+[[33mwarn[39m] src/scheduling/hours.js
+[[33mwarn[39m] src/scheduling/routes.js
+[[33mwarn[39m] src/scheduling/suggest.js
+[[33mwarn[39m] src/scheduling/validation.js
+[[33mwarn[39m] src/uploads/repo.js
+[[33mwarn[39m] src/uploads/routes.js
+[[33mwarn[39m] test/ADMIN-accounts-settings.test.js
+[[33mwarn[39m] test/APP-errors.test.js
+[[33mwarn[39m] test/AUTH-jwt.test.js
+[[33mwarn[39m] test/AUTH-roles.test.js
+[[33mwarn[39m] test/CAT-catalogue.test.js
+[[33mwarn[39m] test/G8-staff-jobs.test.js
+[[33mwarn[39m] test/helpers.js
+[[33mwarn[39m] test/helpers/vnpay.js
+[[33mwarn[39m] test/R1-scheduling.test.js
+[[33mwarn[39m] test/R2-chat-booking-concurrency.test.js
+[[33mwarn[39m] test/R2-conversations-bookings.test.js
+[[33mwarn[39m] test/R2-current-display.test.js
+[[33mwarn[39m] test/R2-request-revision.test.js
+[[33mwarn[39m] test/R4-deposit-booking.test.js
+[[33mwarn[39m] test/R5-R6-fulfilment.test.js
+[[33mwarn[39m] test/R6-booking-payment-integration.test.js
+[[33mwarn[39m] test/R6-receive.test.js
+[[33mwarn[39m] test/R7-booking-changes.test.js
+[[33mwarn[39m] test/R8-payments.test.js
+[[33mwarn[39m] test/R9-reminders.test.js
+[[33mwarn[39m] test/S1-injection.test.js
+[[33mwarn[39m] test/S2-secrets.test.js
+[[33mwarn[39m] test/S3-cors-default.test.js
+[[33mwarn[39m] test/S3-cors.test.js
+[[33mwarn[39m] test/S5-uploads.test.js
+[[33mwarn[39m] test/SEED-repeatable.test.js
+[[33mwarn[39m] Code style issues found in 62 files. Run Prettier with --write to fix.
+
+EXIT_CODE=1

@@ -1,0 +1,8 @@
+﻿
+> client@0.0.0 format:check
+> prettier --check "src/**/*.{js,jsx,css}"
+
+Checking formatting...
+All matched files use Prettier code style!
+
+EXIT_CODE=0
