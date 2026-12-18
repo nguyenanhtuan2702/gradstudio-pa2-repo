@@ -1188,3 +1188,12 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Changed:** `0ec1912` `AGENTS.md`: không sửa `tools/contract-check.mjs` (sự cố G). `HARNESS.md` §2 (commit làm xanh, run xanh), §5 C (`8810b35`, không thêm luật vì luật cũ đã giữ test) và G (`0ec1912`), §4 dòng `0ec1912`.
 - **Lỗi trợ lý:** lần kiểm đầu báo cả 98 file "không phải chỉ format" — thật ra `server/node_modules` trên máy chưa có Prettier (pull code mới mà chưa `npm ci`), script không dừng khi Prettier thiếu. Đã `npm ci --ignore-scripts` rồi kiểm lại.
 - **Rejected:** không sửa phần §5/§6 của Phúc, Minh. `git diff -- server/test` của trợ lý rỗng.
+
+### 2026-12-18 — Đối chiếu bảng Team trong `HARNESS.md` §1 — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.5.
+- **Request:** Prompt 7 trong `docs/pa5/brief.md`.
+- **Checked:** ba dòng §1 so với `docs/pa2/AGENTS.md`, `docs/pa3/PhanCongPA3.md` §3.1–3.3, `docs/pa4/PhanCongPA4.md`, `docs/pa5/PhanCongPA5.md`. Dòng Tuấn, Minh khớp. Dòng Phúc thiếu G6 (phía khách hàng) của PA#3 và toàn bộ phần PA#5.
+- **Changed:** `a100ed7` bổ sung dòng Phúc: G6 (phía khách hàng); PA#5 formatter check (`96bcd99`, `2c756e7`), commit format `6899ce5`, §6, sự cố E.
+- **Lỗi trợ lý:** khi dựng khung §1 (15/12) trợ lý viết thiếu phần của Phúc; lần kiểm đầu chỉ báo thiếu mà không sửa — Tuấn yêu cầu bổ sung luôn.
+- **Rejected:** dòng `TODO(cả nhóm)` giữ lại cho đến khi cả ba người đọc xong dòng của mình.

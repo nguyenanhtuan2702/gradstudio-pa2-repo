@@ -220,3 +220,15 @@ Không sửa test logic/assert, không tắt luật lint, không sửa các mụ
 Yêu cầu nguyên văn:
 
 > tôi mới pull code mới về á bạn xem thử làm tiếp phần Tuấn được chưa
+
+---
+
+## Prompt 7 — Tuấn — Kiểm và bổ sung `HARNESS.md` §1 (18/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.5.
+
+Yêu cầu nguyên văn (theo thứ tự):
+
+> Phần 1 trong hardness là tui chỉ xem bạn có ghi đúng thôi á pk
+
+> Bô sung lun cho phúc lun đi mắc gì bạn bỏ công việc của người ta vậy
