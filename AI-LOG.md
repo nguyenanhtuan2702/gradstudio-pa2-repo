@@ -1197,3 +1197,11 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Changed:** `a100ed7` bổ sung dòng Phúc: G6 (phía khách hàng); PA#5 formatter check (`96bcd99`, `2c756e7`), commit format `6899ce5`, §6, sự cố E.
 - **Lỗi trợ lý:** khi dựng khung §1 (15/12) trợ lý viết thiếu phần của Phúc; lần kiểm đầu chỉ báo thiếu mà không sửa — Tuấn yêu cầu bổ sung luôn.
 - **Rejected:** dòng `TODO(cả nhóm)` giữ lại cho đến khi cả ba người đọc xong dòng của mình.
+
+### 2026-12-18 — Đoạn của Tuấn trong `HARNESS.md` §7 — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.5.
+- **Request:** Prompt 8 trong `docs/pa5/brief.md`.
+- **Changed:** `1a6753f` thêm "Tuấn's contribution" sau đoạn của Minh: gate dựng đầu tiên lần sau là CI ngay commit đầu (`npm ci --ignore-scripts`, format check, test trên bản checkout sạch); thêm contract check vào CI.
+- **Checked:** mọi số liệu trong đoạn đều lấy từ lịch sử: sự cố B (`8810b35` thiếu `server/src/uploads/`, 13/15 test đỏ trên worktree sạch theo AI-LOG 2026-12-10, sửa `2935e20`); server bắt đầu 10/12, CI chạy lần đầu 15/12 (run `49537218822`); Prettier 17/12, hai run đỏ `49960740928`, `49970708989`; `6899ce5` đổi 98 file, 26 file trong `server/test`.
+- **Rejected:** không viết thay đoạn của Phúc; dòng `TODO(cả nhóm)` của §7 giữ lại đến khi nhóm chốt.

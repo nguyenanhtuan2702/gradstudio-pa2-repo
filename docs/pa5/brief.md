@@ -232,3 +232,13 @@ Yêu cầu nguyên văn (theo thứ tự):
 > Phần 1 trong hardness là tui chỉ xem bạn có ghi đúng thôi á pk
 
 > Bô sung lun cho phúc lun đi mắc gì bạn bỏ công việc của người ta vậy
+
+---
+
+## Prompt 8 — Tuấn — Phần của Tuấn trong `HARNESS.md` §7 (18/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.5.
+
+Yêu cầu nguyên văn:
+
+> thêm phần 7. What we would change của Tuấn nữa đi
