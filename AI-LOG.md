@@ -1156,3 +1156,24 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
   - `git diff 16e9371..HEAD -- server/test client/tests` rỗng: không ai sửa test.
 - **Changed:** `f41729f` `AGENTS.md` thêm `npm run format:check`; `HARNESS.md` §2 (dòng formatter, lần CI đỏ), §3 (hai lệnh format), §4 (dòng `f41729f`); thay tham chiếu `:/…` của Minh bằng hash thật.
 - **Rejected / để người khác:** không tự chạy `npm run format` trên toàn repo — chạm thư mục của cả nhóm và 26 file test; để Phúc (chủ gate formatter) làm commit `style:` riêng, message ghi "chỉ dàn trang, không đổi logic test". Phúc chưa ghi AI-LOG/brief cho hai commit 17/12.
+
+### 2026-12-18 — Gate formatter Prettier (server & client), CI đỏ thật (`49960740928`) → format code & xác minh gate local — Phúc
+
+- **Tool:** Antigravity IDE; Prettier `3.10.3`; Oxlint (`1.94.0` server / `^1.90.0` client); Node.js `v22.17.1`; PostgreSQL 17 (`gradstudio-pg17`).
+- **Request:** Prompt 10 trong `docs/pa5/brief.md` (gồm cả phần dựng gate 17/12 và phần format chuyển xanh 18/12).
+- **Changed (tách commit riêng đúng quy tắc PA#5):**
+  - `96bcd99` (17/12) **chore(format)**: thêm `.prettierrc.json`, cài `prettier@3.10.3` (`--save-exact --ignore-scripts`; đã kiểm `npm view prettier scripts` không có install script) và thêm script `format:check` / `format` trong `server/package.json` (`src/**/*.js` `test/**/*.js`) và `client/package.json` (`src/**/*.{js,jsx,css}`).
+  - `2c756e7` (17/12) **ci**: thêm bước `Format check` (`npm run format:check`, không `continue-on-error`) vào đầu job `server` và `client` trong `.github/workflows/ci.yml`.
+  - `6899ce5` (18/12) **style**: chạy `npm run format` trên 98 file (`server/src`, `server/test`, `client/src`) — chỉ dàn trang theo `.prettierrc.json`, không đổi logic hay assert của test.
+  - `86477dd` (18/12) **docs(checks)**: lưu log kiểm chứng đỏ/xanh local tại `checks/phuc-pa5/{README.md,server-format-red.txt,server-format-green.txt,client-format-red.txt,client-format-green.txt}`.
+  - `3863de2` (18/12) **docs(harness)**: điền commit chuyển xanh `6899ce5` và liên kết log kiểm chứng vào hai dòng `TODO` trong `HARNESS.md` §2 (`CI` và `Formatter check`).
+- **Rejected:**
+  - Không làm yếu gate để xanh (giữ nguyên `oxlint --deny-warnings`, không `eslint-disable`, không `.skip`/nới test, không `continue-on-error`).
+  - Không dùng gói có install script; không sửa chữ các mục `AI-LOG.md` PA#2–PA#4; không gộp thay đổi gate/CI/`HARNESS.md`/`AI-LOG.md` vào commit `style:`.
+  - Dừng trước bước `git push` để thành viên tự thực hiện Human gate đẩy lên `main`.
+- **Checked:**
+  - Trước format (đỏ thật): local `server npm run format:check` thoát `1` (62 file), `client npm run format:check` thoát `1` (36 file); sau khi push `2c756e7`, GitHub Actions run `49960740928` đỏ thật ở bước `Format check` của cả hai job.
+  - Sau format (`6899ce5`, trên `gradstudio_test`):
+    - `server`: `npm ci --ignore-scripts` (107 packages) → `npm run format:check` thoát `0` → `npm run lint` (`oxlint --deny-warnings src test`, 77 files) `Found 0 warnings and 0 errors.` → `npm test` **111/111 PASS, 0 fail, 0 skipped** (`76.6s`).
+    - `client`: `npm ci --ignore-scripts` (69 packages) → `npm run format:check` thoát `0` → `npm run lint` (`oxlint`, 47 files) `Found 1 warning and 0 errors.` (chỉ còn cảnh báo `resultFor` có sẵn ở `tests/mock-mode-regression.mjs:827`) → `npm run build` (62 modules) → `npm run test:pa4` **7/7 PASS, 0 fail, 0 skipped** (`20.6s`).
+- **Giới hạn / chờ bước tiếp theo:** Chưa push các commit ngày 18/12 lên `origin/main` (Human gate) nên GitHub Actions chưa có run xanh mới xác nhận cho `6899ce5`; phần `HARNESS.md` §5 (sự cố E + PA#3 của Phúc) và §6 (Human gates) sẽ làm tiếp ở Giai đoạn 2.

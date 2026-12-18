@@ -179,3 +179,34 @@ Kiểm tra: áp dụng toàn bộ chuỗi bằng git am trên nền sạch; so s
 Yêu cầu nguyên văn:
 
 > Đọc pj và xem Minh và Phúc đã làm tới đâu rồi Tuấn làm việc của ngày 20-21/12 dc chưa
+
+---
+
+## Prompt 10 — Phúc — Kế hoạch PA#5, cài đặt gate formatter Prettier (17/12) và chuẩn hóa format (18/12/2026)
+
+**Công cụ:** Antigravity IDE.
+
+Yêu cầu nguyên văn (theo thứ tự từ 16/12 đến 18/12):
+
+> `@[docs/pa5/PhanCongPA5.md]` đọc và lên kế hoạch, tạo checklist
+
+> chuyển checklist sang file markdown
+
+> ở các điểm cần chốt:
+> 1. đồng bộ src và test
+> 2.  giữ gọn theo rubic
+> 3. đồng ý
+
+> giờ việc tiếp theo là gì
+
+> tiếp tục
+
+Phạm vi áp dụng theo `PhanCongPA5.md` §3–§4:
+
+```text
+Nhiệm vụ: (1) Tạo kế hoạch và checklist tại docs/pa5/ChecklistPA5-Phuc.md;
+(2) Dựng gate formatter Prettier (không dùng gói có install script) kiểm tra server (src/**/*.js, test/**/*.js) và client (src/**/*.{js,jsx,css});
+(3) Nối npm run format:check vào cả 2 job server và client của .github/workflows/ci.yml rồi dừng trước push để ghi nhận CI đỏ thật;
+(4) Sau khi push và có run CI đỏ 49960740928, pull thay đổi của Tuấn (AGENTS.md, HARNESS.md), chạy npm run format, xác minh toàn bộ gate (format:check, server lint, server test, client lint, client build, client test:pa4), tách riêng từng commit style:, docs(checks):, docs(harness):, docs(pa5): và dừng trước push.
+Không sửa test logic/assert, không tắt luật lint, không sửa các mục AI-LOG PA#2–PA#4.
+```
