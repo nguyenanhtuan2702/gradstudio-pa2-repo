@@ -7,7 +7,7 @@
 | Name | Student ID | Parts of GradStudio |
 |---|---|---|
 | Nguyễn Anh Tuấn | 23120184 | PA#2 `index.html`; PA#3 React/Vite set-up, mock server, contract checker, G1/G2/G11; PA#4 server skeleton, config, database and seed, sign-in/JWT/roles, catalogue, Admin accounts and settings, uploads, S1–S5 tests; harness (rules file, CI) |
-| Lê Công Phúc | 23120330 | PA#2 Admin screen (`studio.html`); PA#3 customer flow G3, G7, G9; PA#4 VNPay sandbox payments, staff jobs, photo choice and receipt, reminder e-mails |
+| Lê Công Phúc | 23120330 | PA#2 Admin screen (`studio.html`); PA#3 customer flow G3, G6 (customer side), G7, G9; PA#4 VNPay sandbox payments, staff jobs, photo choice and receipt, reminder e-mails; PA#5 formatter check (Prettier, `96bcd99`, `2c756e7`) and the format commit `6899ce5`, human gates (§6), incident E |
 | Đặng Hồng Minh | 24120090 | PA#2 `booking.html`; PA#3 Admin/Staff flow G4–G6, G8, G10; PA#4 chat, clash check and suggestions, proposals, bookings; PA#5 server linter and self-review evidence |
 
 TODO(cả nhóm): mỗi người đọc lại dòng của mình.
