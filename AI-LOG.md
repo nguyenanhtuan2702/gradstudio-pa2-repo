@@ -1205,3 +1205,21 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Changed:** `1a6753f` thêm "Tuấn's contribution" sau đoạn của Minh: gate dựng đầu tiên lần sau là CI ngay commit đầu (`npm ci --ignore-scripts`, format check, test trên bản checkout sạch); thêm contract check vào CI.
 - **Checked:** mọi số liệu trong đoạn đều lấy từ lịch sử: sự cố B (`8810b35` thiếu `server/src/uploads/`, 13/15 test đỏ trên worktree sạch theo AI-LOG 2026-12-10, sửa `2935e20`); server bắt đầu 10/12, CI chạy lần đầu 15/12 (run `49537218822`); Prettier 17/12, hai run đỏ `49960740928`, `49970708989`; `6899ce5` đổi 98 file, 26 file trong `server/test`.
 - **Rejected:** không viết thay đoạn của Phúc; dòng `TODO(cả nhóm)` của §7 giữ lại đến khi nhóm chốt.
+
+### 2026-12-18 — Hoàn thiện `HARNESS.md` phần Phúc (sự cố E & I, Human gates §6, §7) — Phúc
+
+- **Tool:** Antigravity IDE; Git; `gh` CLI.
+- **Request:** Prompt 11 trong `docs/pa5/brief.md`.
+- **Changed:**
+  - **Push Giai đoạn 1B lên `origin/main`:** đẩy 4 commit (`6899ce5`, `86477dd`, `3863de2`, `7059b43`) lên `origin/main`, xác nhận CI trên GitHub Actions xanh ở run `50244141913` (`51s`, `2026-12-18T06:57:34Z`) sau hai run đỏ `49960740928` và `49970708989`.
+  - `f228fea` **docs(harness)** `HARNESS.md`:
+    - **§1:** bổ sung `incidents E and I` vào dòng của Phúc (giữ nguyên `TODO(cả nhóm)`).
+    - **§5:** điền đầy đủ cột lý do không thêm luật mới cho sự cố **E** (`1323b7c` sửa StrictMode `PaymentResultPage` + bỏ `scenario`/`navigate()` ở `BookingPage`, nối tiếp bằng `eeceda6` sửa cảnh báo `oxlint` `react(set-state-in-effect)`); thêm sự cố **I** của PA#3 (`9e507b0` sửa `initialSelectedIds`, `remindersSample` và `selectedPackageName` override trong UI khách hàng Ngày 3); thêm mục `Evidence notes for Phúc's incidents`.
+    - **§6 Human gates:** thay toàn bộ ô `TODO` bằng bảng hoàn chỉnh cho 7 thao tác không hoàn tác bằng 1 lệnh / không giao trợ lý (push lên `main`, `seed`/`test` xóa DB `gradstudio_test`, đăng ký sandbox VNPay & tự bấm thẻ NCB, giữ bí mật `marking.env`/`.env`, `npm run reminders` chỉ gửi Mailpit/SMTP giả, cấm viết lại lịch sử, và dẫn chứng `Tool: none` / `Rejected`).
+    - **§7:** thêm `Phúc's contribution` dưới đoạn của Minh và Tuấn (giữ nguyên phần của thành viên khác và dòng `TODO(cả nhóm)`).
+- **Rejected:** Không sửa phần §2 đã có run xanh `50244141913` của Tuấn, không sửa phần §5/§7 của Minh và Tuấn, không chạm code/test (`git diff -- server client` rỗng), không sửa chữ các mục `AI-LOG.md` PA#2–PA#4, dừng trước `git push`.
+- **Checked:**
+  - `git show` / `git diff` trực tiếp xác nhận sự cố E (`1323b7c^..1323b7c`, `eeceda6^..eeceda6`) và sự cố I (`9e507b0^..9e507b0`) đều tồn tại và khớp mô tả trong `HARNESS.md` §5.
+  - `gh run list --limit 5`: xác nhận `50244141913` `completed success` ngay sau `49970708989` và `49960740928` (`failure`).
+  - `git diff -- server client`: rỗng; `git diff --cached --check`: sạch.
+- **Giới hạn / chờ bước tiếp theo:** Chưa push 2 commit `HARNESS.md` và `brief.md`/`AI-LOG.md` lên `origin/main` (chờ Human gate của Phúc); phần §1/§7 `TODO(cả nhóm)` và đóng gói `checks/gates-final.txt`, `checks/ci-runs.png`, `tag final` ở Giai đoạn 3 sẽ phối hợp cùng Tuấn chốt cuối (`28–29/12`).

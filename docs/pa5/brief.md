@@ -242,3 +242,27 @@ Yêu cầu nguyên văn (theo thứ tự):
 Yêu cầu nguyên văn:
 
 > thêm phần 7. What we would change của Tuấn nữa đi
+
+---
+
+## Prompt 11 — Phúc — Hoàn thiện `HARNESS.md` phần Phúc (§5 Self-review, §6 Human gates, §7) (18/12/2026)
+
+**Công cụ:** Antigravity IDE.
+
+Yêu cầu nguyên văn:
+
+> push lên cho tôi
+
+> tiếp tục lên plan giai đoạn 2
+
+> thực hiện công việc
+
+Phạm vi áp dụng theo `PhanCongPA5.md` §3–§4:
+
+```text
+Nhiệm vụ: (1) Đẩy chuỗi commit format/gate Giai đoạn 1B lên origin/main và kiểm tra run CI xanh 50244141913;
+(2) Đối chiếu git show/git diff cho các sự cố của Phúc (E: 1323b7c, eeceda6; I PA#3: 9e507b0) và hoàn thiện HARNESS.md §5 (kèm Evidence notes for Phúc's incidents);
+(3) Điền đầy đủ bảng HARNESS.md §6 (Human gates, bỏ toàn bộ TODO, kèm bằng chứng Tool: none / Rejected và kiểm S2);
+(4) Bổ sung dòng sự cố I ở §1 và đoạn đóng góp cá nhân của Phúc ở §7 (giữ nguyên phần của Tuấn, Minh và TODO nhóm);
+(5) Ghi Prompt 11 vào docs/pa5/brief.md và mục mới dưới ## PA#5 của AI-LOG.md, dừng trước git push.
+```
