@@ -266,3 +266,15 @@ Nhiệm vụ: (1) Đẩy chuỗi commit format/gate Giai đoạn 1B lên origin/
 (4) Bổ sung dòng sự cố I ở §1 và đoạn đóng góp cá nhân của Phúc ở §7 (giữ nguyên phần của Tuấn, Minh và TODO nhóm);
 (5) Ghi Prompt 11 vào docs/pa5/brief.md và mục mới dưới ## PA#5 của AI-LOG.md, dừng trước git push.
 ```
+
+---
+
+## Prompt 9 — Tuấn — Đoạn chung §7 và xóa TODO của cả nhóm (19/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.5.
+
+Yêu cầu nguyên văn (theo thứ tự):
+
+> Phúc đã làm xong phần harness á Minh cũng đã đọc harness rồi
+
+> Làm luôn

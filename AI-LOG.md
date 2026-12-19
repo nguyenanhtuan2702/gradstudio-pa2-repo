@@ -1223,3 +1223,13 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
   - `gh run list --limit 5`: xác nhận `50244141913` `completed success` ngay sau `49970708989` và `49960740928` (`failure`).
   - `git diff -- server client`: rỗng; `git diff --cached --check`: sạch.
 - **Giới hạn / chờ bước tiếp theo:** Chưa push 2 commit `HARNESS.md` và `brief.md`/`AI-LOG.md` lên `origin/main` (chờ Human gate của Phúc); phần §1/§7 `TODO(cả nhóm)` và đóng gói `checks/gates-final.txt`, `checks/ci-runs.png`, `tag final` ở Giai đoạn 3 sẽ phối hợp cùng Tuấn chốt cuối (`28–29/12`).
+
+### 2026-12-19 — Kiểm phần harness của Phúc; đoạn chung §7 — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.5; `gh`.
+- **Request:** Prompt 9 trong `docs/pa5/brief.md`.
+- **Checked:** phần Phúc push 18/12 (`f228fea`, `9795a3d`): commit `1323b7c`, `eeceda6`, `9e507b0` mở được, đúng tác giả; `docs/pa4/HUONG-DAN-CHAY.md`, mục `Tool: none` (T11) và dòng Rejected "không nhập thẻ VNPay thay người dùng" có thật; `git log --all --name-only` không có `.env` hay `marking.env` ở bất kỳ commit nào; không đổi code hay test. CI `50332989038` xanh.
+- **Changed:** `279f53b` `HARNESS.md` §7 thêm một đoạn chung của nhóm (gate dựng đầu tiên lần sau: CI ngay commit đầu với `npm ci --ignore-scripts`, format check, lint, test), giữ ba đoạn riêng bên dưới; xóa hai dòng `TODO(cả nhóm)` ở §1 và §7 (Phúc, Minh đã đọc dòng của mình).
+- **Lỗi trợ lý:** bản nháp ghi "mọi máy đều xanh" ở sự cố B — AI-LOG 2026-12-10 chỉ nói máy người làm xanh vì file có trên đĩa; đã sửa trước khi commit.
+- **Ghi chú (18/12):** 4 commit chưa push hôm 18/12 được tạo lại một-một để bỏ dòng `Co-Authored-By: Claude` theo yêu cầu của Tuấn (`f777d52`→`a100ed7`, `19bf4a7`→`221d761`, `a0d0e28`→`1a6753f`, `8c995d5`→`d14fd72`); nội dung y hệt, chỉ hash dẫn trong AI-LOG đổi theo; không đụng commit đã push.
+- **Rejected:** đoạn chung chỉ tóm ý ba người đã viết, không thêm quyết định mới; Phúc và Minh cần đọc lại trước khi chốt. Khối ghi chú "Khung — đang soạn" giữ đến đợt chốt 28–29/12.
