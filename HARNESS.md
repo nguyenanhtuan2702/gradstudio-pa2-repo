@@ -10,8 +10,6 @@
 | Lê Công Phúc | 23120330 | PA#2 Admin screen (`studio.html`); PA#3 customer flow G3, G6 (customer side), G7, G9; PA#4 VNPay sandbox payments, staff jobs, photo choice and receipt, reminder e-mails; PA#5 formatter check (Prettier, `96bcd99`, `2c756e7`) and the format commit `6899ce5`, human gates (§6), incidents E and I |
 | Đặng Hồng Minh | 24120090 | PA#2 `booking.html`; PA#3 Admin/Staff flow G4–G6, G8, G10; PA#4 chat, clash check and suggestions, proposals, bookings; PA#5 server linter and self-review evidence |
 
-TODO(cả nhóm): mỗi người đọc lại dòng của mình.
-
 ## 2. The gates
 
 | Gate | What it checks | Tool | Command | Where it runs | Added in | Went red in |
@@ -140,7 +138,7 @@ Also required: no secret ever committed (S2 check, `AI-LOG.md` 2026-12-13 T9; ve
 
 ## 7. What we would change
 
-TODO(cả nhóm): one paragraph — the gate we would set up first on the next project, and why.
+On our next project the first gate would be a CI workflow on the very first commit that installs from the lockfile on a clean checkout (`npm ci --ignore-scripts`) and runs the format check, the linter and the tests on every push. We built the gates in the wrong order: the server started on 10/12, but CI first ran on 15/12, the server linter arrived on 15/12 and the formatter on 17/12. Each late gate cost us something a day-one gate would have caught for free: the scaffold `8810b35` was committed without `server/src/uploads/` while the author's machine stayed green because the files were on disk (incident B), the strict linter found unused parameters only after the code was written (`a04c1e6`), and the formatter turned CI red until one 98-file commit (`6899ce5`) reformatted all three members' folders and had to be checked file by file. With the four commands in place before the first feature, every later rule in `AGENTS.md` would have had an automated check behind it from the start. The three paragraphs below are each member's own view; all three name the same first gate.
 
 
 **Minh's contribution:** On the next project I would put server lint and the existing tests in CI before the first server feature. The strict lint command found unused callback parameters immediately, and the concurrency regression demonstrated a failure that a successful build would miss. I would keep the same commands in the rules file and run guide and record each real failure when it happens. This is my contribution to §7, not a decision recorded on behalf of the whole team.
