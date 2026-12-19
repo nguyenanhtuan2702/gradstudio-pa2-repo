@@ -1,7 +1,5 @@
 # HARNESS — GradStudio (PA#5)
 
-> **Khung — đang soạn (15/12/2026).** Bảy mục theo rubric `docs/pa5/PA5-rubric-harness-and-ai-dossier.pdf`. Ô `TODO(...)` ghi người phụ trách theo `docs/pa5/PhanCongPA5.md`. Mọi commit nêu ở đây phải mở được và đúng nội dung (người chấm mở từng commit; history thắng lời kể). Xóa khối ghi chú này khi chốt.
-
 ## 1. Team
 
 | Name | Student ID | Parts of GradStudio |
