@@ -1233,3 +1233,11 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Lỗi trợ lý:** bản nháp ghi "mọi máy đều xanh" ở sự cố B — AI-LOG 2026-12-10 chỉ nói máy người làm xanh vì file có trên đĩa; đã sửa trước khi commit.
 - **Ghi chú (18/12):** 4 commit chưa push hôm 18/12 được tạo lại một-một để bỏ dòng `Co-Authored-By: Claude` theo yêu cầu của Tuấn (`f777d52`→`a100ed7`, `19bf4a7`→`221d761`, `a0d0e28`→`1a6753f`, `8c995d5`→`d14fd72`); nội dung y hệt, chỉ hash dẫn trong AI-LOG đổi theo; không đụng commit đã push.
 - **Rejected:** đoạn chung chỉ tóm ý ba người đã viết, không thêm quyết định mới; Phúc và Minh cần đọc lại trước khi chốt. Khối ghi chú "Khung — đang soạn" giữ đến đợt chốt 28–29/12.
+
+### 2026-12-19 — Chốt nội dung `HARNESS.md` — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.5.
+- **Request:** Prompt 10 trong `docs/pa5/brief.md` (Phúc, Minh đã đọc đoạn chung §7).
+- **Changed:** `d6535e2` xóa khối ghi chú "Khung — đang soạn" ở đầu `HARNESS.md`.
+- **Checked:** không còn `TODO` nào; 46 hash commit nêu trong `HARNESS.md` đều mở được (`git cat-file -e`). Hai liên kết chưa có file: `checks/gates-final.txt`, `checks/ci-runs.png` — tạo ở đợt chốt (tag `final`).
+- **Rejected:** chưa gắn tag `final`, chưa tạo `gates-final.txt`, ảnh CI, tự đánh giá hay zip — các bước đó làm trên commit cuối cùng.

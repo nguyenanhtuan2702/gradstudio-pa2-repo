@@ -278,3 +278,13 @@ Yêu cầu nguyên văn (theo thứ tự):
 > Phúc đã làm xong phần harness á Minh cũng đã đọc harness rồi
 
 > Làm luôn
+
+---
+
+## Prompt 10 — Tuấn — Chốt `HARNESS.md`, xóa khối khung (19/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.5.
+
+Yêu cầu nguyên văn:
+
+> họ đọc rồi á chốt bản final xoá phần khung đi
