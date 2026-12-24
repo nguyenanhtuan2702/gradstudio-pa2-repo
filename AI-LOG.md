@@ -1241,3 +1241,17 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Changed:** `d6535e2` xóa khối ghi chú "Khung — đang soạn" ở đầu `HARNESS.md`.
 - **Checked:** không còn `TODO` nào; 46 hash commit nêu trong `HARNESS.md` đều mở được (`git cat-file -e`). Hai liên kết chưa có file: `checks/gates-final.txt`, `checks/ci-runs.png` — tạo ở đợt chốt (tag `final`).
 - **Rejected:** chưa gắn tag `final`, chưa tạo `gates-final.txt`, ảnh CI, tự đánh giá hay zip — các bước đó làm trên commit cuối cùng.
+
+### 2026-12-24 — Rà PA#5 theo rubric: gate build, ảnh CI, tự đánh giá — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.6; Docker `node:22-slim`; Chrome headless; `gh`.
+- **Request:** Prompt 11 trong `docs/pa5/brief.md`.
+- **Changed:**
+  - `c80a429` `checks/tuan-pa5/`: gate build của client chưa có lần đỏ nào được ghi lại, nên **thử có chủ đích** trên bản nháp trong container: hỏng một import → exit 1, trả lại → exit 0. Ghi rõ là phép thử, không phải sự cố.
+  - `04a0a5f` `AGENTS.md`: tiêu đề PA#4 → PA#6. `32576e6`, `3b33395` `HARNESS.md` §2 dòng build, §4 dòng `04a0a5f`.
+  - `d3ac19c` `checks/ci-runs.png`: trang Actions công khai, đủ 11 run; đỏ #4, #5; xanh lại #6; #11 chạy sau hạn PA#4.
+  - `9e0dc05` `SELF_ASSESSMENT_REPORT.md`: nháp 86/100.
+- **Đính chính (mục PA#2, PA#3 đã nộp):** khi dời thư mục, `337de34` (10/12) đã sửa đường dẫn trong năm dòng cũ của file này. Bản đã nộp ghi `href="styles.css"`, `checks/manualcheckstudio.md` (hai chỗ) và `FRONTEND.md` (hai chỗ). Riêng `href` là câu trích lời trợ lý lúc đó: nguyên văn là `href="styles.css"`, không phải `docs/pa2/prototype/styles.css`. Các dòng cũ để nguyên như hiện nay, chỉ đính chính ở đây.
+- **Lỗi trợ lý:** dòng build ban đầu viết "không có lỗi nào xảy ra trong cả dự án", điều không kiểm được; sửa thành "không có lần đỏ nào được ghi lại" (`3b33395`).
+- **Checked:** mọi hash trong `HARNESS.md` và bản tự đánh giá mở được; tổng điểm khớp; 27 commit PA#2–PA#4 trộn file harness với code, PA#5 không có. `git diff cd1073e HEAD -- server client` rỗng.
+- **Rejected:** không gọi phép thử build là sự cố; chưa tạo `gates-final.txt`, tag `final` hay zip vì Phúc và Minh chưa đọc bản tự đánh giá.

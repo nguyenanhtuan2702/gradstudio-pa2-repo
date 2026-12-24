@@ -288,3 +288,15 @@ Yêu cầu nguyên văn (theo thứ tự):
 Yêu cầu nguyên văn:
 
 > họ đọc rồi á chốt bản final xoá phần khung đi
+
+---
+
+## Prompt 11 — Tuấn — Rà phần còn thiếu của PA#5 và vá (24/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.6.
+
+Yêu cầu nguyên văn (theo thứ tự):
+
+> Hiện tại PA5 còn thiếu những gì
+
+> Làm luôn
