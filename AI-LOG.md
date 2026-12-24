@@ -1264,3 +1264,12 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Lỗi trợ lý:** bản nháp trừ quá tay ở tiêu chí 3 (trừ vì ba sự cố thiếu bản lỗi, trong khi bảy sự cố khác đã vượt mức ba của đề).
 - **Checked:** tổng các dòng = 92; mọi hash trong file mở được; lý do chưa đạt điểm tối đa vẫn ghi ở từng dòng.
 - **Rejected:** không bỏ các giới hạn đã biết để lấy điểm tối đa.
+
+### 2026-12-24 — Chốt PA#5: chạy mọi gate trên bản clone mới — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.6; Docker `node:22-slim` và `postgres:17`.
+- **Request:** Prompt 13 trong `docs/pa5/brief.md`.
+- **Changed:** `checks/gates-final.txt` (commit ngay sau mục này, cũng là commit gắn tag `final`). Không đổi code, test, contract hay seed.
+- **Checked:** `git clone` mới ở `956b6db`, mỗi nhóm lệnh một container và một database trống: 7/7 gate exit 0 (server 111/111 test, `test:pa4` 7/7); contract check từng file, seed lại trước mỗi file: 23, 1, 8, 7, 18, 21, 19 PASS, 0 FAIL. Linter của client vẫn còn một cảnh báo cũ (`resultFor`), đã ghi trong bản tự đánh giá.
+- **Giới hạn:** `gates-final.txt` không thể chứa kết quả của chính commit chứa nó. Từ `956b6db` đến `final` chỉ có `AI-LOG.md`, `docs/pa5/brief.md` và file đó thay đổi. Zip nộp được tạo và chạy thử sau tag nên kết quả không nằm trong mục này.
+- **Rejected:** không có.

@@ -312,3 +312,13 @@ Yêu cầu nguyên văn (theo thứ tự):
 > Cả đám đọc rồi thấy bạn trừ điểm hơi nặng
 
 > viết tiếng việt đi
+
+---
+
+## Prompt 13 — Tuấn — Chốt PA#5: gate trên bản clone mới, tag `final`, zip (24/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.6.
+
+Yêu cầu nguyên văn:
+
+> Chốt 92, làm luôn
