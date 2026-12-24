@@ -1,0 +1,21 @@
+Client build gate: the same copy after the import was restored.
+Commit cd1073e, node:22-slim (node v22.24.0), scratch copy from git archive, 2026-12-24. Colour codes removed.
+
+$ (import restored)
+6:import HomePage from './pages/HomePage.jsx'
+$ npm run build
+
+> client@0.0.0 build
+> vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 62 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.55 kB │ gzip:   0.36 kB
+dist/assets/index-CXimVuVC.css   32.75 kB │ gzip:   5.97 kB
+dist/assets/index-m-0eCf64.js   375.30 kB │ gzip: 110.95 kB
+
+✓ built in 345ms
+exit code: 0
