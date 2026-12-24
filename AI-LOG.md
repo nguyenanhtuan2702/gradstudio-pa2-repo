@@ -1255,3 +1255,12 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Lỗi trợ lý:** dòng build ban đầu viết "không có lỗi nào xảy ra trong cả dự án", điều không kiểm được; sửa thành "không có lần đỏ nào được ghi lại" (`3b33395`).
 - **Checked:** mọi hash trong `HARNESS.md` và bản tự đánh giá mở được; tổng điểm khớp; 27 commit PA#2–PA#4 trộn file harness với code, PA#5 không có. `git diff cd1073e HEAD -- server client` rỗng.
 - **Rejected:** không gọi phép thử build là sự cố; chưa tạo `gates-final.txt`, tag `final` hay zip vì Phúc và Minh chưa đọc bản tự đánh giá.
+
+### 2026-12-24 — Chấm lại tự đánh giá PA#5 (86 → 92) — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.6.
+- **Request:** Prompt 12 trong `docs/pa5/brief.md` (cả nhóm đã đọc bản nháp 86 điểm).
+- **Changed:** `1bba266` `SELF_ASSESSMENT_REPORT.md` viết lại bằng tiếng Việt; điểm từng tiêu chí 13/22/22/17/9/3 → 14/23/24/18/9/4.
+- **Lỗi trợ lý:** bản nháp trừ quá tay ở tiêu chí 3 (trừ vì ba sự cố thiếu bản lỗi, trong khi bảy sự cố khác đã vượt mức ba của đề).
+- **Checked:** tổng các dòng = 92; mọi hash trong file mở được; lý do chưa đạt điểm tối đa vẫn ghi ở từng dòng.
+- **Rejected:** không bỏ các giới hạn đã biết để lấy điểm tối đa.

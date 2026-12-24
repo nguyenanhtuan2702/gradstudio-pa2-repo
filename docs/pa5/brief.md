@@ -300,3 +300,15 @@ Yêu cầu nguyên văn (theo thứ tự):
 > Hiện tại PA5 còn thiếu những gì
 
 > Làm luôn
+
+---
+
+## Prompt 12 — Tuấn — Chấm lại bản tự đánh giá PA#5 (24/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.6.
+
+Yêu cầu nguyên văn (theo thứ tự):
+
+> Cả đám đọc rồi thấy bạn trừ điểm hơi nặng
+
+> viết tiếng việt đi
