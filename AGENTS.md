@@ -1,4 +1,4 @@
-# GradStudio PA#4 — Quy tắc cho trợ lý AI và thành viên
+# GradStudio — Quy tắc cho trợ lý AI và thành viên (PA#4 → PA#6)
 
 Áp dụng cho repository từ PA#4 (Back end in Express). Nguồn sự thật theo thứ tự: rubric `docs/pa4/PA4-rubric-express-back-end.pdf` → `docs/pa4/ThongNhatKyThuatPA4.md` (viết tắt **TN**) → `docs/api/` (contract) → `docs/pa4/PhanCongPA4.md`. Khi `docs/api/` mâu thuẫn với TN thì sửa contract trước rồi mới code. Tài liệu `docs/pa2/`, `docs/pa3/` là hồ sơ lưu trữ.
 
