@@ -39,13 +39,14 @@
 - **Never** gộp thay đổi `AGENTS.md`, cấu hình gate, `.github/workflows/` hay `AI-LOG.md` vào commit tính năng: mỗi thay đổi một commit, message nói đổi gì và vì sao.
 - **Never** viết mẫu bỏ qua hay loại trừ chỉ theo tên khi tên đó cũng là thư mục code (`uploads/` trong `.gitignore`, `robocopy /XD uploads` đều bỏ luôn `server/src/uploads/`): neo theo gốc (`/uploads/`, đường dẫn đầy đủ) rồi kiểm `git status` hoặc `npm ci` + `npm test` trên một bản clone mới.
 - **Never** sửa `tools/contract-check.mjs`: đó là bản chính thức của môn (`25883bc`). Công cụ báo sai hay thiếu thì dừng lại, báo nhóm và hỏi thầy; không vá công cụ cho khớp code.
+- **Never** viết sẵn trong component dữ liệu mà API phải trả (dịch vụ, gói, giá, hội thoại, booking, nhân sự, ảnh); thiếu trường thì thêm vào contract trước.
 - **Never** thêm role switcher, nút demo gây hiểu nhầm hay giao dịch thật ngoài sandbox.
 
 ## Kiểm tra "xong"
 
-Trong `server/`: `npm ci --ignore-scripts` → `npm run format:check` (Prettier, `.prettierrc.json` ở gốc) → `npm run lint` (Oxlint, `--deny-warnings`, kiểm `src/` và `test/`) → `npm test` (offline, tuần tự, trên DB rỗng của `DATABASE_URL`) → `npm run seed` → `npm start` → `node ../tools/contract-check.mjs --only <file>` (seed lại trước mỗi file) → các check trong `BACKEND.md`. Báo chính xác kết quả và mọi giới hạn chưa kiểm chứng.
+Trong `server/`: `npm ci --ignore-scripts` → `npm run format:check` (Prettier, `.prettierrc.json` ở gốc) → `npm run lint` (Oxlint, `--deny-warnings`, kiểm `src/` và `test/`) → `npm test` (offline, tuần tự, trên DB rỗng của `DATABASE_URL`) → ở gốc repo `node tools/contract-check-all.mjs` (tự seed và bật server trước mỗi file; **xóa sạch** DB của `DATABASE_URL`) → các check trong `BACKEND.md`. Báo chính xác kết quả và mọi giới hạn chưa kiểm chứng.
 
-Trong `client/`: `npm ci --ignore-scripts` → `npm run format:check` → `npm run lint` → `npm run build` → `npm run test:pa4` (cần `server/` đã `npm ci` và `DATABASE_URL` trỏ DB test rỗng). CI `.github/workflows/ci.yml` chạy đúng các lệnh server/client này mỗi lần push; thêm gate mới thì sửa cả ba chỗ: file này, `HARNESS.md` §3, `ci.yml`.
+Trong `client/`: `npm ci --ignore-scripts` → `npm run format:check` → `npm run lint` (cảnh báo cũng làm đỏ) → `npm run build` → `npm run test:pa4` (cần `server/` đã `npm ci` và `DATABASE_URL` trỏ DB test rỗng). CI `.github/workflows/ci.yml` chạy đúng các lệnh này mỗi lần push; thêm gate mới thì sửa cả ba chỗ: file này, `HARNESS.md` §3, `ci.yml`.
 
 ## Front end (kế thừa PA#3)
 
