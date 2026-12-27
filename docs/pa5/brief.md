@@ -358,3 +358,13 @@ Sau khi trợ lý báo những chỗ còn sót, yêu cầu nguyên văn:
 Bối cảnh: người dùng nhờ chấm thử bản PA#4 đã nộp; khi gửi request sai vào từng endpoint, trợ lý thấy ký tự `\u0000` làm vài endpoint trả 500 và đề nghị sửa sau khi nộp PA#5. Trả lời nguyên văn:
 
 > Lỗi \u0000 sau không sửa giờ luôn á
+
+---
+
+## Prompt 17 — Tuấn — Chụp lại trang Actions (27/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.6.
+
+Bối cảnh: người dùng gửi ảnh một góp ý rằng `checks/ci-runs.png` dừng ở `cd1073e`, chưa có các run ngày 27/12 với job `contract`. Yêu cầu nguyên văn:
+
+> bo sung anh vo zip dumf toi

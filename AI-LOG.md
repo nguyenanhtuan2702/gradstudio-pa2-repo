@@ -1316,3 +1316,12 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Lỗi trợ lý:** bản đầu quét cả body chưa kiểm khuôn, nên JSON lồng quá sâu có thể làm tràn ngăn xếp. Trợ lý tự thấy khi đọc lại trước khi commit; giờ chỉ quét dữ liệu đã qua schema. Gửi thử JSON lồng 45.000 lớp: 400.
 - **Checked:** hai test mới đỏ với 500 trên code cũ, xanh sau khi sửa. Gửi lại các request trên vào code mới: không còn 500. 55 request SQL, vượt quyền và mã không tồn tại: đều bị chặn đúng.
 - **Rejected:** không có.
+
+### 2026-12-27 — Chụp lại trang Actions cho hồ sơ PA#5 — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.6; Chrome không đăng nhập.
+- **Request:** Prompt 17 trong `docs/pa5/brief.md`.
+- **Changed:** `4da5254` `checks/ci-runs.png` (run #1–#20, thay ảnh 24/12 chỉ có 11 run) và thêm `checks/ci-run-jobs.png` (run #19 với ba job); `0004150` dẫn hai ảnh trong `HARNESS.md` và bản tự đánh giá. Không đổi code, test, contract hay điểm.
+- **Checked:** đối chiếu ảnh với `gh run list`: 20 run, đỏ #4 và #5, còn lại xanh.
+- **Giới hạn:** ảnh chụp trước lần push cuối, nên run của chính commit nộp không có trong ảnh.
+- **Rejected:** không có.
