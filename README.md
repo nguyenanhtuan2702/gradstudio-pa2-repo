@@ -50,6 +50,7 @@ node tools/contract-check.mjs --only 01-auth.md
 | [`docs/pa5/`](docs/pa5/) | Rubric, phân công và brief PA#5. |
 | [`mock/`](mock/) | Mock API PA#3, giữ để đối chiếu hành vi; **không** phải back end chấm điểm. |
 | [`tools/contract-check.mjs`](tools/contract-check.mjs) | Chạy các ví dụ trong `docs/api/` với server đang chạy. |
+| [`tools/contract-check-all.mjs`](tools/contract-check-all.mjs) | Gate: tự seed, bật server và kiểm mọi file contract (xóa sạch DB của `DATABASE_URL`). |
 | [`docs/pa3/`](docs/pa3/), [`docs/pa2/`](docs/pa2/), [`docs/pa1/`](docs/pa1/) | **Lưu trữ** các mốc trước, xem bên dưới. |
 
 ## Hồ sơ các mốc trước (lưu trữ)
