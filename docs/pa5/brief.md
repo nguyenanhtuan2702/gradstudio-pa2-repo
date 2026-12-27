@@ -348,3 +348,13 @@ Bối cảnh: người dùng dán năm ý rút từ nhận xét PA#3 của thầ
 Sau khi trợ lý báo những chỗ còn sót, yêu cầu nguyên văn:
 
 > pa5 sửa hết đi do chưa tới hạn nộp á
+
+---
+
+## Prompt 16 — Tuấn — Sửa lỗi ký tự rỗng làm server trả 500 (27/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.6.
+
+Bối cảnh: người dùng nhờ chấm thử bản PA#4 đã nộp; khi gửi request sai vào từng endpoint, trợ lý thấy ký tự `\u0000` làm vài endpoint trả 500 và đề nghị sửa sau khi nộp PA#5. Trả lời nguyên văn:
+
+> Lỗi \u0000 sau không sửa giờ luôn á

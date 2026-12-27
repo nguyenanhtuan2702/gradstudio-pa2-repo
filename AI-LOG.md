@@ -1306,3 +1306,13 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Lỗi trợ lý:** bản đầu của test Make-up giả định `makeup` là `null` (API trả chuỗi rỗng) và chọn sai thẻ; phát hiện khi chạy thử, sửa trước khi commit test.
 - **Giới hạn:** `15d9028` xóa hàm không dùng `resultFor` trong script hồi quy cũ `client/tests/mock-mode-regression.mjs`; không đổi bước kiểm nào. Chưa chạy lại các script hồi quy PA#3 đó.
 - **Rejected:** không sửa prompt cũ hay mục nhật ký cũ cho đẹp; không rút gọn `AGENTS.md` sát hạn; không tắt luật lint.
+
+### 2026-12-27 — Ký tự rỗng `\u0000` trong chữ gửi lên làm server trả 500 — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.6; PostgreSQL 17 trong Docker.
+- **Request:** Prompt 16 trong `docs/pa5/brief.md`.
+- **Phát hiện:** gửi 448 request có trường thiếu, sai kiểu hoặc quá giới hạn vào mọi POST/PUT/PATCH của bản PA#4 (`39c7a80`). Tin nhắn, kiểm lịch và đề xuất lịch trả 500 khi chữ có `\u0000`, vì PostgreSQL không lưu được ký tự này. 111 test cũ không có trường hợp đó.
+- **Changed:** contract `4443624` → test đỏ `bcdd7cf` → code `9955cf6` (`server/src/http/validate.js`, `errors.js`, `uploads/routes.js`): trả 400 kèm lý do cho đúng trường, kể cả tiêu đề ảnh.
+- **Lỗi trợ lý:** bản đầu quét cả body chưa kiểm khuôn, nên JSON lồng quá sâu có thể làm tràn ngăn xếp. Trợ lý tự thấy khi đọc lại trước khi commit; giờ chỉ quét dữ liệu đã qua schema. Gửi thử JSON lồng 45.000 lớp: 400.
+- **Checked:** hai test mới đỏ với 500 trên code cũ, xanh sau khi sửa. Gửi lại các request trên vào code mới: không còn 500. 55 request SQL, vượt quyền và mã không tồn tại: đều bị chặn đúng.
+- **Rejected:** không có.
