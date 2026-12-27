@@ -39,9 +39,30 @@ test('CAT GET /api/catalogue is public and lists the six seeded packages in cont
   ])
 
   assert.deepEqual(body.services, [
-    { id: 'svc-yearbook', name: 'Kỷ yếu lớp', fromPrice: 350000 },
-    { id: 'svc-graduation', name: 'Tốt nghiệp', fromPrice: 1800000 },
-    { id: 'svc-portrait', name: 'Chân dung/CV', fromPrice: 690000 },
+    {
+      id: 'svc-yearbook',
+      name: 'Kỷ yếu lớp',
+      fromPrice: 350000,
+      description: 'Một người đại diện đặt lịch cho cả lớp.',
+      imageUrl: '/assets/images/KyYeu.jpg',
+      imageAlt: 'Ba con mèo ngồi cạnh nhau trên nền lá khô',
+    },
+    {
+      id: 'svc-graduation',
+      name: 'Tốt nghiệp',
+      fromPrice: 1800000,
+      description: 'Chụp cá nhân hoặc nhóm nhỏ, tùy chọn makeup.',
+      imageUrl: '/assets/images/TotNghiep.jpg',
+      imageAlt: 'Mèo con nhìn nghiêng giữa những tán cây xanh',
+    },
+    {
+      id: 'svc-portrait',
+      name: 'Chân dung/CV',
+      fromPrice: 690000,
+      description: 'Buổi chụp ngắn, chọn ảnh cần chỉnh và nhận file.',
+      imageUrl: '/assets/images/ChanDung.jpg',
+      imageAlt: 'Chân dung cận cảnh mèo lông sáng trên nền tối',
+    },
   ])
 
   assert.deepEqual(
