@@ -33,7 +33,10 @@ const mode = process.env.MOCK_MODE || 'normal'
 const port = Number(process.env.PORT || 3001)
 const delay = mode === 'slow' ? 2000 : mode === 'normal' ? 150 : 0
 
-const tokens = new Map()
+// Fixed demo tokens: a token still works after the mock restarts (PA#3 rubric, "The mock").
+// Signing out removes it; signing in puts it back.
+const tokenOf = (account) => `token-${account.id}`
+const tokens = new Map(Object.entries(accounts).map(([email, account]) => [tokenOf(account), { email, ...account }]))
 
 const sendJson = (res, status, body) => {
   res.writeHead(status, { 'Content-Type': 'application/json' })
@@ -304,7 +307,7 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, status, error('UNAUTHORIZED', 'E-mail hoặc mật khẩu không đúng.', { email: 'Thông tin đăng nhập không hợp lệ', password: 'Thông tin đăng nhập không hợp lệ' }))
       } else {
         status = 200
-        const token = randomUUID()
+        const token = tokenOf(account)
         tokens.set(token, { email: body.email, ...account })
         sendJson(res, status, { token, user: { id: account.id, name: account.name, role: account.role } })
       }
