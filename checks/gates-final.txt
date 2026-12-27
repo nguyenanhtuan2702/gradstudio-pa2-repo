@@ -1,9 +1,8 @@
 Output of every gate command in HARNESS.md section 3.
 
-Date      2026-12-24
-Commit    956b6db, fresh git clone, npm ci --ignore-scripts in server/ and client/
-Final     the tag "final" adds only AI-LOG.md, docs/pa5/brief.md and this file:
-          git diff --stat 956b6db final
+Date      2026-12-27
+Commit    cb49e2d, fresh git clone, npm ci --ignore-scripts in server/ and client/
+Final     the tag "final" adds only this file: git diff --stat cb49e2d final
 Machine   node:22-slim containers, postgres:17, one empty database per group
 Note      the output is pasted as printed; only trailing spaces are removed, and the
           bytes of a JPEG that contract-check prints in two notes are shown as dots
@@ -28,7 +27,7 @@ $ (cd server && npm run lint)
 > oxlint --deny-warnings src test
 
 Found 0 warnings and 0 errors.
-Finished in 91ms on 77 files with 96 rules using 12 threads.
+Finished in 95ms on 77 files with 96 rules using 12 threads.
 [exit code: 0]
 
 $ (cd server && npm test)
@@ -42,426 +41,426 @@ TAP version 13
 # Subtest: ADMIN superadmin lists only Admin accounts, without any password data
 ok 1 - ADMIN superadmin lists only Admin accounts, without any password data
   ---
-  duration_ms: 962.596414
+  duration_ms: 1598.438101
   type: 'test'
   ...
 # Subtest: ADMIN superadmin creates an Admin who can sign in at once; ids are u-admin-2, u-admin-3
 ok 2 - ADMIN superadmin creates an Admin who can sign in at once; ids are u-admin-2, u-admin-3
   ---
-  duration_ms: 97.408125
+  duration_ms: 127.619906
   type: 'test'
   ...
 # Subtest: ADMIN creating an Admin refuses a role field and bad fields, and stores nothing
 ok 3 - ADMIN creating an Admin refuses a role field and bad fields, and stores nothing
   ---
-  duration_ms: 71.640633
+  duration_ms: 123.457957
   type: 'test'
   ...
 # Subtest: ADMIN an e-mail or a name already in use gives 409 and creates nothing
 ok 4 - ADMIN an e-mail or a name already in use gives 409 and creates nothing
   ---
-  duration_ms: 51.452662
+  duration_ms: 91.756021
   type: 'test'
   ...
 # Subtest: ADMIN settings show weekday and weekend hours; PUT without weekend fields keeps them
 ok 5 - ADMIN settings show weekday and weekend hours; PUT without weekend fields keeps them
   ---
-  duration_ms: 47.771931
+  duration_ms: 75.311477
   type: 'test'
   ...
 # Subtest: ADMIN bad settings give 400 with one message per field and change nothing
 ok 6 - ADMIN bad settings give 400 with one message per field and change nothing
   ---
-  duration_ms: 150.983001
+  duration_ms: 194.916916
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: APP unknown route answers 404 in the error shape without X-Powered-By
 ok 7 - APP unknown route answers 404 in the error shape without X-Powered-By
   ---
-  duration_ms: 577.645856
+  duration_ms: 637.833761
   type: 'test'
   ...
 # Subtest: APP broken JSON answers 400 and a body over 100 KB answers 413
 ok 8 - APP broken JSON answers 400 and a body over 100 KB answers 413
   ---
-  duration_ms: 42.814579
+  duration_ms: 44.002507
   type: 'test'
   ...
 # Subtest: APP every protected prefix answers 401 without a token
 ok 9 - APP every protected prefix answers 401 without a token
   ---
-  duration_ms: 52.804863
+  duration_ms: 55.526291
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: AUTH login answers a HS256 JWT with sub, role, jti and exp at most 24 hours ahead
 ok 10 - AUTH login answers a HS256 JWT with sub, role, jti and exp at most 24 hours ahead
   ---
-  duration_ms: 1322.267549
+  duration_ms: 1026.377282
   type: 'test'
   ...
 # Subtest: AUTH a wrong password and an unknown e-mail get the same 401 answer
 ok 11 - AUTH a wrong password and an unknown e-mail get the same 401 answer
   ---
-  duration_ms: 50.118152
+  duration_ms: 75.698574
   type: 'test'
   ...
 # Subtest: AUTH login fields must be strings and unknown fields such as role are refused
 ok 12 - AUTH login fields must be strings and unknown fields such as role are refused
   ---
-  duration_ms: 57.853059
+  duration_ms: 68.787671
   type: 'test'
   ...
 # Subtest: AUTH every protected prefix answers 401 to a missing, foreign, alg:none, expired or edited token
 ok 13 - AUTH every protected prefix answers 401 to a missing, foreign, alg:none, expired or edited token
   ---
-  duration_ms: 209.450643
+  duration_ms: 197.759216
   type: 'test'
   ...
 # Subtest: AUTH logout revokes that token on every protected endpoint, a new sign-in works
 ok 14 - AUTH logout revokes that token on every protected endpoint, a new sign-in works
   ---
-  duration_ms: 73.376474
+  duration_ms: 107.297215
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: AUTH every Superadmin endpoint answers 403 to customers, Admins and staff, and works for superadmin
 ok 15 - AUTH every Superadmin endpoint answers 403 to customers, Admins and staff, and works for superadmin
   ---
-  duration_ms: 1107.286742
+  duration_ms: 1441.279076
   type: 'test'
   ...
 # Subtest: AUTH the role is never taken from the query, a header or the body
 ok 16 - AUTH the role is never taken from the query, a header or the body
   ---
-  duration_ms: 25.018694
+  duration_ms: 28.324008
   type: 'test'
   ...
 # Subtest: AUTH a 403 comes before validation: a forbidden caller learns nothing about the body
 ok 17 - AUTH a 403 comes before validation: a forbidden caller learns nothing about the body
   ---
-  duration_ms: 17.817445
+  duration_ms: 18.775511
   type: 'test'
   ...
 # Subtest: AUTH a token stops working when its account changes role or is locked
 ok 18 - AUTH a token stops working when its account changes role or is locked
   ---
-  duration_ms: 83.598395
+  duration_ms: 121.60002
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: CAT GET /api/catalogue is public and lists the six seeded packages in contract order
 ok 19 - CAT GET /api/catalogue is public and lists the six seeded packages in contract order
   ---
-  duration_ms: 845.715399
+  duration_ms: 954.566297
   type: 'test'
   ...
 # Subtest: CAT the catalogue is read from the database, not from a list in the code
 ok 20 - CAT the catalogue is read from the database, not from a list in the code
   ---
-  duration_ms: 32.803479
+  duration_ms: 39.371154
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: G8 GET /api/staff/jobs returns only caller jobs with bookingStatus, locked and lockReason
 ok 21 - G8 GET /api/staff/jobs returns only caller jobs with bookingStatus, locked and lockReason
   ---
-  duration_ms: 1053.899723
+  duration_ms: 1392.305521
   type: 'test'
   ...
 # Subtest: G8 PATCH /api/staff/jobs/:id transitions in any order among 3 closed statuses and rejects bad status
 ok 22 - G8 PATCH /api/staff/jobs/:id transitions in any order among 3 closed statuses and rejects bad status
   ---
-  duration_ms: 395.587974
+  duration_ms: 383.100424
   type: 'test'
   ...
 # Subtest: G8 job locks enforce cancelled, completed, paid 70%, pending 70%, edit before 70% and finalFileLink
 ok 23 - G8 job locks enforce cancelled, completed, paid 70%, pending 70%, edit before 70% and finalFileLink
   ---
-  duration_ms: 408.535806
+  duration_ms: 544.281463
   type: 'test'
   ...
 # Subtest: S4 staff cannot update another staff member's job and non-staff roles get 403
 ok 24 - S4 staff cannot update another staff member's job and non-staff roles get 403
   ---
-  duration_ms: 287.418792
+  duration_ms: 314.791673
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R1 Mai at 09:00 names the busy range and suggests 13:00 makeup then 14:00 shoot
 ok 25 - R1 Mai at 09:00 names the busy range and suggests 13:00 makeup then 14:00 shoot
   ---
-  duration_ms: 996.088474
+  duration_ms: 1507.581428
   type: 'test'
   ...
 # Subtest: R1 only booked and completed bookings block people and room; touching ranges are free
 ok 26 - R1 only booked and completed bookings block people and room; touching ranges are free
   ---
-  duration_ms: 501.332911
+  duration_ms: 663.476304
   type: 'test'
   ...
 # Subtest: R1 staff conflicts include their other timed role; room is free during makeup only
 ok 27 - R1 staff conflicts include their other timed role; room is free during makeup only
   ---
-  duration_ms: 254.566403
+  duration_ms: 374.584261
   type: 'test'
   ...
 # Subtest: R1 weekend opening differs from weekday and a booking without makeup ignores Mai
 ok 28 - R1 weekend opening differs from weekday and a booking without makeup ignores Mai
   ---
-  duration_ms: 371.929093
+  duration_ms: 410.865737
   type: 'test'
   ...
 # Subtest: R1 suggestions honor the package duration and never invent staff or rooms
 ok 29 - R1 suggestions honor the package duration and never invent staff or rooms
   ---
-  duration_ms: 365.596341
+  duration_ms: 653.310873
   type: 'test'
   ...
 # Subtest: R1 deposit recheck does not apply opening hours changed after the booking was agreed
 ok 30 - R1 deposit recheck does not apply opening hours changed after the booking was agreed
   ---
-  duration_ms: 396.640751
+  duration_ms: 344.922843
   type: 'test'
   ...
 # Subtest: S1 S4 clash check validates resources and input and only allows Admin
 ok 31 - S1 S4 clash check validates resources and input and only allows Admin
   ---
-  duration_ms: 421.14502
+  duration_ms: 361.850447
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R2 chat and booking creation on one agreed conversation both commit without deadlock
 ok 32 - R2 chat and booking creation on one agreed conversation both commit without deadlock
   ---
-  duration_ms: 1329.586671
+  duration_ms: 1240.923108
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R2 create requires agreement and creates GS-1024 once with server money and no jobs/reminders/photos
 ok 33 - R2 create requires agreement and creates GS-1024 once with server money and no jobs/reminders/photos
   ---
-  duration_ms: 1338.341635
+  duration_ms: 1461.618541
   type: 'test'
   ...
 # Subtest: R2 concurrent creates from one agreed proposal produce one booking and a 409
 ok 34 - R2 concurrent creates from one agreed proposal produce one booking and a 409
   ---
-  duration_ms: 366.884766
+  duration_ms: 362.961135
   type: 'test'
   ...
 # Subtest: R2 replacing pending or agreed proposals preserves superseded history and rejects old replies
 ok 35 - R2 replacing pending or agreed proposals preserves superseded history and rejects old replies
   ---
-  duration_ms: 470.137774
+  duration_ms: 584.625659
   type: 'test'
   ...
 # Subtest: R2 routing current prioritizes an open conversation; pinned chat and new requests respect booking links
 ok 36 - R2 routing current prioritizes an open conversation; pinned chat and new requests respect booking links
   ---
-  duration_ms: 427.854409
+  duration_ms: 749.665339
   type: 'test'
   ...
 # Subtest: R2 current chat falls back to the latest booked conversation and parallel first chats create one open thread
 ok 37 - R2 current chat falls back to the latest booked conversation and parallel first chats create one open thread
   ---
-  duration_ms: 366.480871
+  duration_ms: 586.002393
   type: 'test'
   ...
 # Subtest: R2 booking request refuses busy staff without writing and ignores opening hours for wishes
 ok 38 - R2 booking request refuses busy staff without writing and ignores opening hours for wishes
   ---
-  duration_ms: 406.413195
+  duration_ms: 457.295434
   type: 'test'
   ...
 # Subtest: R2 changed request supersedes agreement but costume-only additions preserve it
 ok 39 - R2 changed request supersedes agreement but costume-only additions preserve it
   ---
-  duration_ms: 496.494472
+  duration_ms: 844.940246
   type: 'test'
   ...
 # Subtest: R3 per-person booking computes totals from headcount, has no makeup and snapshots its unit price
 ok 40 - R3 per-person booking computes totals from headcount, has no makeup and snapshots its unit price
   ---
-  duration_ms: 501.029592
+  duration_ms: 698.009168
   type: 'test'
   ...
 # Subtest: R3 booking refuses client money, mismatched schedule/customer/duration/staff and preserves fixed pricing
 ok 41 - R3 booking refuses client money, mismatched schedule/customer/duration/staff and preserves fixed pricing
   ---
-  duration_ms: 424.603885
+  duration_ms: 495.263976
   type: 'test'
   ...
 # Subtest: S1 S4 lists whitelist filters/sort and enforce ownership before body validation
 ok 42 - S1 S4 lists whitelist filters/sort and enforce ownership before body validation
   ---
-  duration_ms: 666.478377
+  duration_ms: 533.306487
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R2 current display order follows latest messages even after a proposal updates an older thread
 ok 43 - R2 current display order follows latest messages even after a proposal updates an older thread
   ---
-  duration_ms: 1792.213163
+  duration_ms: 1243.654822
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R2 repeating an old wish after agreeing a different proposal invalidates that agreement
 ok 44 - R2 repeating an old wish after agreeing a different proposal invalidates that agreement
   ---
-  duration_ms: 1286.538327
+  duration_ms: 1294.012679
   type: 'test'
   ...
 # Subtest: R2 selecting a package for a legacy agreement requires a fresh proposal
 ok 45 - R2 selecting a package for a legacy agreement requires a fresh proposal
   ---
-  duration_ms: 334.772591
+  duration_ms: 419.65881
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R4 successful deposit on makeup booking (GS-1024) holds slot, creates 3 jobs and 13:00 reminder
 ok 46 - R4 successful deposit on makeup booking (GS-1024) holds slot, creates 3 jobs and 13:00 reminder
   ---
-  duration_ms: 1113.337203
+  duration_ms: 1559.730453
   type: 'test'
   ...
 # Subtest: R4 successful deposit on non-makeup booking creates photo and edit jobs only
 ok 47 - R4 successful deposit on non-makeup booking creates photo and edit jobs only
   ---
-  duration_ms: 419.661143
+  duration_ms: 462.660965
   type: 'test'
   ...
 # Subtest: R4 deposit confirmed after slot was taken keeps booking awaiting deposit and records deposit received
 ok 48 - R4 deposit confirmed after slot was taken keeps booking awaiting deposit and records deposit received
   ---
-  duration_ms: 354.923087
+  duration_ms: 485.584126
   type: 'test'
   ...
 # Subtest: R4 failed deposit creates no jobs and no reminders
 ok 49 - R4 failed deposit creates no jobs and no reminders
   ---
-  duration_ms: 441.002776
+  duration_ms: 325.253685
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R5 PUT /api/bookings/:id/selection validates non-empty, unique, in-booking photos and maxEditedPhotos limit
 ok 50 - R5 PUT /api/bookings/:id/selection validates non-empty, unique, in-booking photos and maxEditedPhotos limit
   ---
-  duration_ms: 1327.653812
+  duration_ms: 1479.052005
   type: 'test'
   ...
 # Subtest: R5 selection is locked after full payment, cancelled, completed or before deposit
 ok 51 - R5 selection is locked after full payment, cancelled, completed or before deposit
   ---
-  duration_ms: 302.110546
+  duration_ms: 253.865974
   type: 'test'
   ...
 # Subtest: R6 remaining payment requires completed shoot job, saved photo selection, refuses money/scenario fields and prevents parallel sessions
 ok 52 - R6 remaining payment requires completed shoot job, saved photo selection, refuses money/scenario fields and prevents parallel sessions
   ---
-  duration_ms: 445.174191
+  duration_ms: 331.649932
   type: 'test'
   ...
 # Subtest: R6 remaining payment accepts optional selectedPhotoIds and confirmed 70% locks selection, zeroes remaining and unlocks edit job
 ok 53 - R6 remaining payment accepts optional selectedPhotoIds and confirmed 70% locks selection, zeroes remaining and unlocks edit job
   ---
-  duration_ms: 415.708139
+  duration_ms: 556.349648
   type: 'test'
   ...
 # Subtest: S4 another customer cannot save selection or start remaining payment on someone else's booking
 ok 54 - S4 another customer cannot save selection or start remaining payment on someone else's booking
   ---
-  duration_ms: 251.9613
+  duration_ms: 342.893186
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R6 verified remaining payment persists zero due and replay keeps it zero
 ok 55 - R6 verified remaining payment persists zero due and replay keeps it zero
   ---
-  duration_ms: 897.264371
+  duration_ms: 1230.566555
   type: 'test'
   ...
 # Subtest: R6 partial state updates preserve amounts and cancellation leaves conversation open
 ok 56 - R6 partial state updates preserve amounts and cancellation leaves conversation open
   ---
-  duration_ms: 202.499318
+  duration_ms: 184.851662
   type: 'test'
   ...
 # Subtest: R6 completing booking completes only its linked conversation and can be repeated
 ok 57 - R6 completing booking completes only its linked conversation and can be repeated
   ---
-  duration_ms: 251.032967
+  duration_ms: 155.248961
   type: 'test'
   ...
 # Subtest: R6 completion rolls back booking and conversation together when the transaction fails
 ok 58 - R6 completion rolls back booking and conversation together when the transaction fails
   ---
-  duration_ms: 185.222214
+  duration_ms: 294.823207
   type: 'test'
   ...
 # Subtest: R8 payment list stays an array and owner view resumes the active signed session
 ok 59 - R8 payment list stays an array and owner view resumes the active signed session
   ---
-  duration_ms: 238.886272
+  duration_ms: 355.044417
   type: 'test'
   ...
 # Subtest: R4 received deposit awaiting reschedule has a notice until the slot is resolved
 ok 60 - R4 received deposit awaiting reschedule has a notice until the slot is resolved
   ---
-  duration_ms: 232.002928
+  duration_ms: 416.000428
   type: 'test'
   ...
 # Subtest: S4 only the booking owner gets a pending gateway URL and only Admin gets late receipts
 ok 61 - S4 only the booking owner gets a pending gateway URL and only Admin gets late receipts
   ---
-  duration_ms: 215.951583
+  duration_ms: 434.512937
   type: 'test'
   ...
 # Subtest: R8 late successful receipt is visible to Admin and does not count as a deposit
 ok 62 - R8 late successful receipt is visible to Admin and does not count as a deposit
   ---
-  duration_ms: 256.569139
+  duration_ms: 404.155789
   type: 'test'
   ...
 # Subtest: R8 reading a booking expires an abandoned pending session without changing money
 ok 63 - R8 reading a booking expires an abandoned pending session without changing money
   ---
-  duration_ms: 260.893679
+  duration_ms: 279.587367
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R6 HTTP receive completes the paid booking and only its linked conversation; replay is refused
 ok 64 - R6 HTTP receive completes the paid booking and only its linked conversation; replay is refused
   ---
-  duration_ms: 358.410605
+  duration_ms: 1278.518951
   type: 'test'
   ...
 # Subtest: R6 HTTP receive refuses missing payment, link or booked state without changing either state
 ok 65 - R6 HTTP receive refuses missing payment, link or booked state without changing either state
   ---
-  duration_ms: 294.37592
+  duration_ms: 475.177439
   type: 'test'
   ...
 # Subtest: S4 HTTP receive requires the booking customer and refuses missing bookings
 ok 66 - S4 HTTP receive requires the booking customer and refuses missing bookings
   ---
-  duration_ms: 145.937678
+  duration_ms: 420.653725
   type: 'test'
   ...
 # Subtest: R6 HTTP receive validates body, path and query before completing the booking
 ok 67 - R6 HTTP receive validates body, path and query before completing the booking
   ---
-  duration_ms: 171.484139
+  duration_ms: 432.583721
   type: 'test'
   ...
 # Subtest: R6 concurrent HTTP receipts allow one success and persist matching completed states
 ok 68 - R6 concurrent HTTP receipts allow one success and persist matching completed states
   ---
-  duration_ms: 150.306152
+  duration_ms: 293.091598
   type: 'test'
   ...
-# [2026-12-24T06:38:20.748Z] POST /api/bookings/GS-1002/receive error: Simulated conversation write failure
+# [2026-12-27T08:06:08.222Z] POST /api/bookings/GS-1002/receive error: Simulated conversation write failure
 #     at /work/server/node_modules/pg/lib/client.js:694:17
 #     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
 #     at async setState (file:///work/server/src/bookings/repo.js:27:5)
@@ -489,268 +488,268 @@ ok 68 - R6 concurrent HTTP receipts allow one success and persist matching compl
 # Subtest: R6 HTTP receive rolls back the booking when the linked conversation update fails
 ok 69 - R6 HTTP receive rolls back the booking when the linked conversation update fails
   ---
-  duration_ms: 100.528075
+  duration_ms: 393.976557
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R7 reschedule rechecks clashes and moves jobs/reminders without changing money
 ok 70 - R7 reschedule rechecks clashes and moves jobs/reminders without changing money
   ---
-  duration_ms: 353.294883
+  duration_ms: 980.254818
   type: 'test'
   ...
 # Subtest: R7 cancellation releases people and room but preserves jobs, received money and conversation state
 ok 71 - R7 cancellation releases people and room but preserves jobs, received money and conversation state
   ---
-  duration_ms: 113.565097
+  duration_ms: 296.21727
   type: 'test'
   ...
 # Subtest: R7 an active pending payment blocks actual changes/cancel until expiry
 ok 72 - R7 an active pending payment blocks actual changes/cancel until expiry
   ---
-  duration_ms: 134.353416
+  duration_ms: 490.248153
   type: 'test'
   ...
 # Subtest: R7 no-op fields bypass job/pending/opening locks and do not create reminders
 ok 73 - R7 no-op fields bypass job/pending/opening locks and do not create reminders
   ---
-  duration_ms: 110.783572
+  duration_ms: 260.212883
   type: 'test'
   ...
 # Subtest: R7 received deposit awaiting reschedule becomes booked without another payment
 ok 74 - R7 received deposit awaiting reschedule becomes booked without another payment
   ---
-  duration_ms: 142.319352
+  duration_ms: 212.060755
   type: 'test'
   ...
 # Subtest: R7 sent reminders are preserved and a new reminder follows an actual reschedule
 ok 75 - R7 sent reminders are preserved and a new reminder follows an actual reschedule
   ---
-  duration_ms: 111.916172
+  duration_ms: 200.163639
   type: 'test'
   ...
 # Subtest: R6 R7 final link requires full payment and completed editing; customer receipt completes the linked conversation
 ok 76 - R6 R7 final link requires full payment and completed editing; customer receipt completes the linked conversation
   ---
-  duration_ms: 191.348389
+  duration_ms: 235.290168
   type: 'test'
   ...
 # Subtest: S1 S4 PATCH refuses status jumps, invalid fields and unauthorized callers before writing
 ok 77 - S1 S4 PATCH refuses status jumps, invalid fields and unauthorized callers before writing
   ---
-  duration_ms: 248.457171
+  duration_ms: 442.114168
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R3 deposit payment computes vnp_Amount on the server and refuses money or scenario fields
 ok 78 - R3 deposit payment computes vnp_Amount on the server and refuses money or scenario fields
   ---
-  duration_ms: 429.941563
+  duration_ms: 822.223215
   type: 'test'
   ...
 # Subtest: R8 confirm rejects missing, forged, wrong TmnCode and wrong amount signatures without changing state
 ok 79 - R8 confirm rejects missing, forged, wrong TmnCode and wrong amount signatures without changing state
   ---
-  duration_ms: 220.376775
+  duration_ms: 460.073759
   type: 'test'
   ...
 # Subtest: R8 confirm is idempotent when the same signed callback arrives twice
 ok 80 - R8 confirm is idempotent when the same signed callback arrives twice
   ---
-  duration_ms: 325.515113
+  duration_ms: 301.836846
   type: 'test'
   ...
 # Subtest: R8 failed or cancelled gateway result marks payment failed, leaves booking unchanged and allows retry
 ok 81 - R8 failed or cancelled gateway result marks payment failed, leaves booking unchanged and allows retry
   ---
-  duration_ms: 172.647249
+  duration_ms: 207.064885
   type: 'test'
   ...
 # Subtest: R8 expired payment confirmed after deadline records received_late and leaves booking unchanged
 ok 82 - R8 expired payment confirmed after deadline records received_late and leaves booking unchanged
   ---
-  duration_ms: 169.602936
+  duration_ms: 197.39618
   type: 'test'
   ...
 # Subtest: R8 parallel deposit starts on the same booking allow only one pending payment
 ok 83 - R8 parallel deposit starts on the same booking allow only one pending payment
   ---
-  duration_ms: 202.678136
+  duration_ms: 201.021581
   type: 'test'
   ...
 # Subtest: S4 another customer cannot start or confirm payment on someone else's booking
 ok 84 - S4 another customer cannot start or confirm payment on someone else's booking
   ---
-  duration_ms: 210.966125
+  duration_ms: 431.509388
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R9 runDueReminders sends due email with booking code, date, time and room and does not resend on repeat
 ok 85 - R9 runDueReminders sends due email with booking code, date, time and room and does not resend on repeat
   ---
-  duration_ms: 548.709131
+  duration_ms: 555.389512
   type: 'test'
   ...
 # Subtest: R9 future reminder scheduled after APP_NOW is not sent yet
 ok 86 - R9 future reminder scheduled after APP_NOW is not sent yet
   ---
-  duration_ms: 74.05283
+  duration_ms: 142.051991
   type: 'test'
   ...
 # Subtest: R9 cancelled booking reminder is never sent
 ok 87 - R9 cancelled booking reminder is never sent
   ---
-  duration_ms: 69.654246
+  duration_ms: 128.662175
   type: 'test'
   ...
 # Subtest: R9 rebuildFor supersedes unsent reminder and sends an additional email when an earlier reminder was already sent
 ok 88 - R9 rebuildFor supersedes unsent reminder and sends an additional email when an earlier reminder was already sent
   ---
-  duration_ms: 91.951186
+  duration_ms: 265.244214
   type: 'test'
   ...
 # Subtest: R9 SMTP failure marks reminder as Gửi lỗi without retrying and keeps it visible in account
 ok 89 - R9 SMTP failure marks reminder as Gửi lỗi without retrying and keeps it visible in account
   ---
-  duration_ms: 83.722306
+  duration_ms: 274.93761
   type: 'test'
   ...
 # Subtest: R9 CLI npm run reminders executes one pass against SMTP and exits 0
 ok 90 - R9 CLI npm run reminders executes one pass against SMTP and exits 0
   ---
-  duration_ms: 255.177501
+  duration_ms: 403.16216
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: S1 login treats SQL text as a plain value: no sign-in, no 500, users table intact
 ok 91 - S1 login treats SQL text as a plain value: no sign-in, no 500, users table intact
   ---
-  duration_ms: 758.979148
+  duration_ms: 772.725772
   type: 'test'
   ...
 # Subtest: S1 every path id refuses quotes, spaces and SQL text with 400 before any query
 ok 92 - S1 every path id refuses quotes, spaces and SQL text with 400 before any query
   ---
-  duration_ms: 540.5449
+  duration_ms: 340.232543
   type: 'test'
   ...
 # Subtest: S1 ?status= and ?sort= accept only listed values: SQL text gives 400, never 500 or extra rows
 ok 93 - S1 ?status= and ?sort= accept only listed values: SQL text gives 400, never 500 or extra rows
   ---
-  duration_ms: 502.074646
+  duration_ms: 330.527747
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: S2 the server starts with JWT_SECRET and stops with a message without it
 ok 94 - S2 the server starts with JWT_SECRET and stops with a message without it
   ---
-  duration_ms: 424.64167
+  duration_ms: 860.384911
   type: 'test'
   ...
 # Subtest: S2 only src/config.js reads process.env and no secret has a fallback in code
 ok 95 - S2 only src/config.js reads process.env and no secret has a fallback in code
   ---
-  duration_ms: 2.996578
+  duration_ms: 8.510451
   type: 'test'
   ...
 # Subtest: S2 .env.example lists every variable the server reads, secrets left empty
 ok 96 - S2 .env.example lists every variable the server reads, secrets left empty
   ---
-  duration_ms: 0.485267
+  duration_ms: 1.830533
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: S3 with CORS_ORIGIN empty no origin ever gets a CORS header
 ok 97 - S3 with CORS_ORIGIN empty no origin ever gets a CORS header
   ---
-  duration_ms: 236.628771
+  duration_ms: 382.388861
   type: 'test'
   ...
 # Subtest: S3 the server refuses to start with CORS_ORIGIN="*"
 ok 98 - S3 the server refuses to start with CORS_ORIGIN="*"
   ---
-  duration_ms: 35.941257
+  duration_ms: 61.674929
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: S3 a request from http://attacker.example gets no CORS header, even with a valid token
 ok 99 - S3 a request from http://attacker.example gets no CORS header, even with a valid token
   ---
-  duration_ms: 472.07876
+  duration_ms: 687.111842
   type: 'test'
   ...
 # Subtest: S3 the configured origin is echoed exactly, never "*", with Vary: Origin
 ok 100 - S3 the configured origin is echoed exactly, never "*", with Vary: Origin
   ---
-  duration_ms: 8.165851
+  duration_ms: 14.109674
   type: 'test'
   ...
 # Subtest: S3 a preflight is answered only for the configured origin
 ok 101 - S3 a preflight is answered only for the configured origin
   ---
-  duration_ms: 6.363803
+  duration_ms: 8.977606
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: S5 assigned staff uploads a JPEG and a PNG: server-made names, served back as images
 ok 102 - S5 assigned staff uploads a JPEG and a PNG: server-made names, served back as images
   ---
-  duration_ms: 614.459684
+  duration_ms: 926.058227
   type: 'test'
   ...
 # Subtest: S5 the type comes from the first bytes: HTML named photo.jpg is refused and nothing is stored
 ok 103 - S5 the type comes from the first bytes: HTML named photo.jpg is refused and nothing is stored
   ---
-  duration_ms: 90.091699
+  duration_ms: 126.904569
   type: 'test'
   ...
 # Subtest: S5 one byte over MAX_UPLOAD_BYTES answers 413 and stores nothing; exactly the limit is accepted
 ok 104 - S5 one byte over MAX_UPLOAD_BYTES answers 413 and stores nothing; exactly the limit is accepted
   ---
-  duration_ms: 295.019293
+  duration_ms: 270.37531
   type: 'test'
   ...
 # Subtest: S5 a file name like ../../index.js never becomes a path
 ok 105 - S5 a file name like ../../index.js never becomes a path
   ---
-  duration_ms: 58.727343
+  duration_ms: 53.825821
   type: 'test'
   ...
 # Subtest: S5 only Staff with a job on an open booking may upload
 ok 106 - S5 only Staff with a job on an open booking may upload
   ---
-  duration_ms: 190.025591
+  duration_ms: 170.193604
   type: 'test'
   ...
 # Subtest: S5 an uploaded file opens only for the owner, Admins and assigned Staff, always with a token
 ok 107 - S5 an uploaded file opens only for the owner, Admins and assigned Staff, always with a token
   ---
-  duration_ms: 243.186144
+  duration_ms: 145.575813
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: SEED gives the same state on an empty and on a seeded database
 ok 108 - SEED gives the same state on an empty and on a seeded database
   ---
-  duration_ms: 944.500421
+  duration_ms: 755.99543
   type: 'test'
   ...
 # Subtest: SEED creates the 7 demo accounts with hashed passwords only
 ok 109 - SEED creates the 7 demo accounts with hashed passwords only
   ---
-  duration_ms: 209.811448
+  duration_ms: 141.561739
   type: 'test'
   ...
 # Subtest: SEED tells the brief story: conv-linh pending, Mai busy, GS-1024 not created yet
 ok 110 - SEED tells the brief story: conv-linh pending, Mai busy, GS-1024 not created yet
   ---
-  duration_ms: 160.44948
+  duration_ms: 123.895037
   type: 'test'
   ...
 # Subtest: SEED customer2 bookings GS-1001, GS-1002, GS-1003 carry the late-flow states
 ok 111 - SEED customer2 bookings GS-1001, GS-1002, GS-1003 carry the late-flow states
   ---
-  duration_ms: 189.20786
+  duration_ms: 161.353189
   type: 'test'
   ...
 1..111
@@ -761,7 +760,7 @@ ok 111 - SEED customer2 bookings GS-1001, GS-1002, GS-1003 carry the late-flow s
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 45561.988069
+# duration_ms 57251.402002
 [exit code: 0]
 
 ==============================================================================
@@ -794,7 +793,7 @@ $ (cd client && npm run lint)
   help: Consider removing this declaration.
 
 Found 1 warning and 0 errors.
-Finished in 236ms on 47 files with 104 rules using 12 threads.
+Finished in 246ms on 47 files with 104 rules using 12 threads.
 [exit code: 0]
 
 $ (cd client && npm run build)
@@ -811,7 +810,7 @@ dist/index.html                   0.54 kB │ gzip:   0.35 kB
 dist/assets/index-CXimVuVC.css   32.75 kB │ gzip:   5.97 kB
 dist/assets/index-m-0eCf64.js   375.30 kB │ gzip: 110.95 kB
 
-✓ built in 495ms
+✓ built in 507ms
 [exit code: 0]
 
 $ (cd client && npm run test:pa4)
@@ -823,43 +822,43 @@ TAP version 13
 # Subtest: R2 R3 changing a proposal package synchronizes the booking form through agreement and creation
 ok 1 - R2 R3 changing a proposal package synchronizes the booking form through agreement and creation
   ---
-  duration_ms: 2693.187593
+  duration_ms: 2873.145365
   type: 'test'
   ...
 # Subtest: R2 R3 refreshing a changed headcount synchronizes without a new proposal and keeps edits on unchanged refresh
 ok 2 - R2 R3 refreshing a changed headcount synchronizes without a new proposal and keeps edits on unchanged refresh
   ---
-  duration_ms: 969.100176
+  duration_ms: 1051.456228
   type: 'test'
   ...
 # Subtest: R2 current chat stays on the displayed thread when another thread receives a newer message
 ok 3 - R2 current chat stays on the displayed thread when another thread receives a newer message
   ---
-  duration_ms: 3021.582392
+  duration_ms: 3373.718233
   type: 'test'
   ...
 # Subtest: R2 current request stays on the displayed unbooked thread after another thread becomes newer
 ok 4 - R2 current request stays on the displayed unbooked thread after another thread becomes newer
   ---
-  duration_ms: 786.159799
+  duration_ms: 755.728429
   type: 'test'
   ...
 # Subtest: R2 superseded notices show each old shoot date and time instead of internal proposal IDs
 ok 5 - R2 superseded notices show each old shoot date and time instead of internal proposal IDs
   ---
-  duration_ms: 2318.698177
+  duration_ms: 2385.043065
   type: 'test'
   ...
 # Subtest: R2 old proposals still refuse replies while the latest pending proposal can be agreed from the UI
 ok 6 - R2 old proposals still refuse replies while the latest pending proposal can be agreed from the UI
   ---
-  duration_ms: 729.148729
+  duration_ms: 1015.983728
   type: 'test'
   ...
 # Subtest: R2 superseded notices handle missing date or shoot in an isolated read-only response fixture
 ok 7 - R2 superseded notices handle missing date or shoot in an isolated read-only response fixture
   ---
-  duration_ms: 435.014557
+  duration_ms: 622.414918
   type: 'test'
   ...
 1..7
@@ -870,7 +869,7 @@ ok 7 - R2 superseded notices handle missing date or shoot in an isolated read-on
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 17211.411577
+# duration_ms 18048.357155
 [exit code: 0]
 
 ==============================================================================
@@ -881,29 +880,29 @@ $ node tools/contract-check.mjs --only 01-auth.md   (fresh seed, fresh server)
 contract-check — 97 example(s) in 8 file(s) of docs/api, sent to http://localhost:3001
 sign-in example: POST /api/auth/login (01-auth.md:16)
 
-PASS  01-auth.md:16  POST /api/auth/login → 200 (691 ms)
-PASS  01-auth.md:36  POST /api/auth/login → 401 (337 ms)
-PASS  01-auth.md:50  POST /api/auth/login → 401 (551 ms)
-PASS  01-auth.md:68  POST /api/auth/login → 401 (252 ms)
-PASS  01-auth.md:84  POST /api/auth/login → 400 (14 ms)
-PASS  01-auth.md:98  POST /api/auth/login → 400 (8 ms)
-PASS  01-auth.md:112  POST /api/auth/login → 400 (9 ms)
-PASS  01-auth.md:135  POST /api/auth/logout → 200 (25 ms)
-PASS  01-auth.md:155  GET /api/bookings → 401 (11 ms)
+PASS  01-auth.md:16  POST /api/auth/login → 200 (548 ms)
+PASS  01-auth.md:36  POST /api/auth/login → 401 (277 ms)
+PASS  01-auth.md:50  POST /api/auth/login → 401 (505 ms)
+PASS  01-auth.md:68  POST /api/auth/login → 401 (258 ms)
+PASS  01-auth.md:84  POST /api/auth/login → 400 (21 ms)
+PASS  01-auth.md:98  POST /api/auth/login → 400 (15 ms)
+PASS  01-auth.md:112  POST /api/auth/login → 400 (19 ms)
+PASS  01-auth.md:135  POST /api/auth/logout → 200 (37 ms)
+PASS  01-auth.md:155  GET /api/bookings → 401 (13 ms)
 PASS  01-auth.md:169  GET /api/bookings → 401 (6 ms)
-PASS  01-auth.md:180  GET /api/bookings → 401 (5 ms)
-PASS  01-auth.md:196  POST /api/auth/logout → 200 (12 ms)
-PASS  01-auth.md:208  GET /api/conversations → 401 (7 ms)
-PASS  01-auth.md:220  POST /api/auth/logout → 200 (12 ms)
-PASS  01-auth.md:232  GET /api/staff/jobs → 401 (6 ms)
-PASS  01-auth.md:244  POST /api/auth/logout → 200 (15 ms)
-PASS  01-auth.md:256  GET /api/staff/jobs → 401 (5 ms)
-PASS  01-auth.md:268  POST /api/auth/logout → 200 (10 ms)
-PASS  01-auth.md:280  GET /api/admin/settings → 401 (10 ms)
-PASS  01-auth.md:292  POST /api/auth/logout → 200 (11 ms)
+PASS  01-auth.md:180  GET /api/bookings → 401 (6 ms)
+PASS  01-auth.md:196  POST /api/auth/logout → 200 (21 ms)
+PASS  01-auth.md:208  GET /api/conversations → 401 (9 ms)
+PASS  01-auth.md:220  POST /api/auth/logout → 200 (15 ms)
+PASS  01-auth.md:232  GET /api/staff/jobs → 401 (8 ms)
+PASS  01-auth.md:244  POST /api/auth/logout → 200 (20 ms)
+PASS  01-auth.md:256  GET /api/staff/jobs → 401 (9 ms)
+PASS  01-auth.md:268  POST /api/auth/logout → 200 (18 ms)
+PASS  01-auth.md:280  GET /api/admin/settings → 401 (6 ms)
+PASS  01-auth.md:292  POST /api/auth/logout → 200 (19 ms)
 PASS  01-auth.md:304  GET /api/bookings → 401 (6 ms)
-PASS  01-auth.md:316  POST /api/auth/logout → 200 (11 ms)
-PASS  01-auth.md:328  GET /api/staff/jobs → 401 (5 ms)
+PASS  01-auth.md:316  POST /api/auth/logout → 200 (21 ms)
+PASS  01-auth.md:328  GET /api/staff/jobs → 401 (6 ms)
 
 
 23/23 examples answered as written; 0 FAIL line(s)
@@ -913,7 +912,7 @@ $ node tools/contract-check.mjs --only 02-catalogue.md   (fresh seed, fresh serv
 contract-check — 97 example(s) in 8 file(s) of docs/api, sent to http://localhost:3001
 sign-in example: POST /api/auth/login (01-auth.md:16)
 
-PASS  02-catalogue.md:22  GET /api/catalogue → 200 (103 ms)
+PASS  02-catalogue.md:22  GET /api/catalogue → 200 (121 ms)
 
 
 1/1 examples answered as written; 0 FAIL line(s)
@@ -923,15 +922,15 @@ $ node tools/contract-check.mjs --only 03-chat.md   (fresh seed, fresh server)
 contract-check — 97 example(s) in 8 file(s) of docs/api, sent to http://localhost:3001
 sign-in example: POST /api/auth/login (01-auth.md:16)
 
-PASS  03-chat.md:21  POST /api/auth/login → 200 (323 ms)
-PASS  03-chat.md:34  GET /api/conversations → 200 (41 ms)
+PASS  03-chat.md:21  POST /api/auth/login → 200 (365 ms)
+PASS  03-chat.md:34  GET /api/conversations → 200 (51 ms)
         note : $.items: 1 item(s) in the example, 4 in the answer
-PASS  03-chat.md:45  POST /api/clash-check → 200 (54 ms)
-PASS  03-chat.md:59  POST /api/conversations/conv-linh/messages → 200 (33 ms)
-PASS  03-chat.md:73  POST /api/conversations/conv-linh/proposal → 200 (48 ms)
-PASS  03-chat.md:87  POST /api/conversations/conv-linh/agree → 409 (29 ms)
+PASS  03-chat.md:45  POST /api/clash-check → 200 (90 ms)
+PASS  03-chat.md:59  POST /api/conversations/conv-linh/messages → 200 (36 ms)
+PASS  03-chat.md:73  POST /api/conversations/conv-linh/proposal → 200 (45 ms)
+PASS  03-chat.md:87  POST /api/conversations/conv-linh/agree → 409 (26 ms)
 PASS  03-chat.md:101  POST /api/conversations/conv-linh/agree → 200 (31 ms)
-PASS  03-chat.md:115  POST /api/conversations/current/request → 201 (40 ms)
+PASS  03-chat.md:115  POST /api/conversations/current/request → 201 (53 ms)
 
 
 8/8 examples answered as written; 0 FAIL line(s)
@@ -941,13 +940,13 @@ $ node tools/contract-check.mjs --only 04-bookings.md   (fresh seed, fresh serve
 contract-check — 97 example(s) in 8 file(s) of docs/api, sent to http://localhost:3001
 sign-in example: POST /api/auth/login (01-auth.md:16)
 
-PASS  04-bookings.md:37  POST /api/auth/login → 200 (346 ms)
-PASS  04-bookings.md:50  POST /api/bookings → 409 (41 ms)
-PASS  04-bookings.md:64  POST /api/conversations/conv-linh/agree → 200 (41 ms)
-PASS  04-bookings.md:78  POST /api/bookings → 201 (161 ms)
-PASS  04-bookings.md:92  GET /api/bookings?status=Chờ%20cọc%2030%25&sort=-date → 200 (39 ms)
-PASS  04-bookings.md:103  GET /api/bookings/GS-1024 → 403 (18 ms)
-PASS  04-bookings.md:114  GET /api/bookings/GS-1024 → 200 (39 ms)
+PASS  04-bookings.md:37  POST /api/auth/login → 200 (413 ms)
+PASS  04-bookings.md:50  POST /api/bookings → 409 (45 ms)
+PASS  04-bookings.md:64  POST /api/conversations/conv-linh/agree → 200 (46 ms)
+PASS  04-bookings.md:78  POST /api/bookings → 201 (84 ms)
+PASS  04-bookings.md:92  GET /api/bookings?status=Chờ%20cọc%2030%25&sort=-date → 200 (38 ms)
+PASS  04-bookings.md:103  GET /api/bookings/GS-1024 → 403 (15 ms)
+PASS  04-bookings.md:114  GET /api/bookings/GS-1024 → 200 (33 ms)
 
 
 7/7 examples answered as written; 0 FAIL line(s)
@@ -957,26 +956,26 @@ $ node tools/contract-check.mjs --only 05-staff.md   (fresh seed, fresh server)
 contract-check — 97 example(s) in 8 file(s) of docs/api, sent to http://localhost:3001
 sign-in example: POST /api/auth/login (01-auth.md:16)
 
-PASS  05-staff.md:9  GET /api/staff/jobs → 200 (27 ms)
-PASS  05-staff.md:24  GET /api/staff/jobs → 200 (19 ms)
-PASS  05-staff.md:47  PATCH /api/staff/jobs/job-1001-makeup → 200 (28 ms)
-PASS  05-staff.md:62  PATCH /api/staff/jobs/job-1001-makeup → 200 (25 ms)
-PASS  05-staff.md:77  PATCH /api/staff/jobs/job-1001-makeup → 400 (18 ms)
+PASS  05-staff.md:9  GET /api/staff/jobs → 200 (23 ms)
+PASS  05-staff.md:24  GET /api/staff/jobs → 200 (26 ms)
+PASS  05-staff.md:47  PATCH /api/staff/jobs/job-1001-makeup → 200 (27 ms)
+PASS  05-staff.md:62  PATCH /api/staff/jobs/job-1001-makeup → 200 (35 ms)
+PASS  05-staff.md:77  PATCH /api/staff/jobs/job-1001-makeup → 400 (16 ms)
 PASS  05-staff.md:92  PATCH /api/staff/jobs/job-1001-photo → 403 (19 ms)
-PASS  05-staff.md:107  PATCH /api/staff/jobs/job-1001-edit → 409 (17 ms)
-PASS  05-staff.md:122  PATCH /api/staff/jobs/job-1002-photo → 409 (20 ms)
-PASS  05-staff.md:164  POST /api/bookings/GS-1001/photos/preview → 201 (43 ms)
-PASS  05-staff.md:187  POST /api/bookings/GS-1001/photos/preview → 201 (26 ms)
-PASS  05-staff.md:202  POST /api/bookings/GS-1001/photos/preview → 400 (13 ms)
-PASS  05-staff.md:217  POST /api/bookings/GS-1001/photos/preview → 413 (141 ms)
-PASS  05-staff.md:232  POST /api/bookings/GS-1001/photos/preview → 403 (13 ms)
-PASS  05-staff.md:251  GET /api/bookings/GS-1001/photos/photo-2/file → 200 (14 ms)
+PASS  05-staff.md:107  PATCH /api/staff/jobs/job-1001-edit → 409 (16 ms)
+PASS  05-staff.md:122  PATCH /api/staff/jobs/job-1002-photo → 409 (21 ms)
+PASS  05-staff.md:164  POST /api/bookings/GS-1001/photos/preview → 201 (54 ms)
+PASS  05-staff.md:187  POST /api/bookings/GS-1001/photos/preview → 201 (32 ms)
+PASS  05-staff.md:202  POST /api/bookings/GS-1001/photos/preview → 400 (20 ms)
+PASS  05-staff.md:217  POST /api/bookings/GS-1001/photos/preview → 413 (161 ms)
+PASS  05-staff.md:232  POST /api/bookings/GS-1001/photos/preview → 403 (10 ms)
+PASS  05-staff.md:251  GET /api/bookings/GS-1001/photos/photo-2/file → 200 (16 ms)
         note : the example shows no body, the answer has ......JFIF............... ..................................
 PASS  05-staff.md:266  GET /api/bookings/GS-1001/photos/photo-2/file → 401 (5 ms)
-PASS  05-staff.md:277  GET /api/bookings/GS-1001/photos/photo-2/file → 403 (9 ms)
-PASS  05-staff.md:289  GET /api/bookings/GS-1001/photos/photo-2/file → 200 (11 ms)
+PASS  05-staff.md:277  GET /api/bookings/GS-1001/photos/photo-2/file → 403 (11 ms)
+PASS  05-staff.md:289  GET /api/bookings/GS-1001/photos/photo-2/file → 200 (10 ms)
         note : the example shows no body, the answer has ......JFIF............... ..................................
-PASS  05-staff.md:299  GET /api/bookings/GS-1002/photos/photo-2/file → 404 (11 ms)
+PASS  05-staff.md:299  GET /api/bookings/GS-1002/photos/photo-2/file → 404 (13 ms)
 
 
 18/18 examples answered as written; 0 FAIL line(s)
@@ -986,27 +985,27 @@ $ node tools/contract-check.mjs --only 06-admin.md   (fresh seed, fresh server)
 contract-check — 97 example(s) in 8 file(s) of docs/api, sent to http://localhost:3001
 sign-in example: POST /api/auth/login (01-auth.md:16)
 
-PASS  06-admin.md:13  POST /api/auth/login → 200 (534 ms)
-PASS  06-admin.md:26  PATCH /api/bookings/GS-1003 → 200 (98 ms)
-PASS  06-admin.md:40  PATCH /api/bookings/GS-1003 → 409 (20 ms)
-PASS  06-admin.md:54  PATCH /api/bookings/GS-1002 → 200 (62 ms)
-PASS  06-admin.md:68  POST /api/bookings/GS-1002/receive → 200 (48 ms)
-PASS  06-admin.md:79  PATCH /api/bookings/GS-1002 → 409 (24 ms)
-PASS  06-admin.md:93  PATCH /api/bookings/GS-1003 → 200 (51 ms)
-PASS  06-admin.md:113  GET /api/admin/accounts → 200 (10 ms)
-PASS  06-admin.md:128  GET /api/admin/accounts → 403 (8 ms)
-PASS  06-admin.md:152  POST /api/admin/accounts → 201 (199 ms)
-PASS  06-admin.md:172  POST /api/admin/accounts → 400 (9 ms)
-PASS  06-admin.md:187  POST /api/admin/accounts → 400 (10 ms)
-PASS  06-admin.md:202  POST /api/admin/accounts → 409 (173 ms)
-PASS  06-admin.md:217  POST /api/admin/accounts → 403 (7 ms)
-PASS  06-admin.md:238  GET /api/admin/settings → 200 (8 ms)
+PASS  06-admin.md:13  POST /api/auth/login → 200 (599 ms)
+PASS  06-admin.md:26  PATCH /api/bookings/GS-1003 → 200 (132 ms)
+PASS  06-admin.md:40  PATCH /api/bookings/GS-1003 → 409 (19 ms)
+PASS  06-admin.md:54  PATCH /api/bookings/GS-1002 → 200 (64 ms)
+PASS  06-admin.md:68  POST /api/bookings/GS-1002/receive → 200 (51 ms)
+PASS  06-admin.md:79  PATCH /api/bookings/GS-1002 → 409 (20 ms)
+PASS  06-admin.md:93  PATCH /api/bookings/GS-1003 → 200 (56 ms)
+PASS  06-admin.md:113  GET /api/admin/accounts → 200 (9 ms)
+PASS  06-admin.md:128  GET /api/admin/accounts → 403 (9 ms)
+PASS  06-admin.md:152  POST /api/admin/accounts → 201 (208 ms)
+PASS  06-admin.md:172  POST /api/admin/accounts → 400 (10 ms)
+PASS  06-admin.md:187  POST /api/admin/accounts → 400 (8 ms)
+PASS  06-admin.md:202  POST /api/admin/accounts → 409 (178 ms)
+PASS  06-admin.md:217  POST /api/admin/accounts → 403 (8 ms)
+PASS  06-admin.md:238  GET /api/admin/settings → 200 (9 ms)
 PASS  06-admin.md:253  GET /api/admin/settings → 403 (5 ms)
 PASS  06-admin.md:265  GET /api/admin/settings → 403 (7 ms)
-PASS  06-admin.md:277  GET /api/admin/settings → 403 (7 ms)
-PASS  06-admin.md:305  PUT /api/admin/settings → 200 (17 ms)
-PASS  06-admin.md:320  PUT /api/admin/settings → 200 (16 ms)
-PASS  06-admin.md:339  PUT /api/admin/settings → 400 (11 ms)
+PASS  06-admin.md:277  GET /api/admin/settings → 403 (6 ms)
+PASS  06-admin.md:305  PUT /api/admin/settings → 200 (29 ms)
+PASS  06-admin.md:320  PUT /api/admin/settings → 200 (28 ms)
+PASS  06-admin.md:339  PUT /api/admin/settings → 400 (12 ms)
 
 
 21/21 examples answered as written; 0 FAIL line(s)
@@ -1016,25 +1015,25 @@ $ node tools/contract-check.mjs --only 07-payments.md   (fresh seed, fresh serve
 contract-check — 97 example(s) in 8 file(s) of docs/api, sent to http://localhost:3001
 sign-in example: POST /api/auth/login (01-auth.md:16)
 
-PASS  07-payments.md:17  POST /api/bookings/GS-1003/deposit/payment → 400 (30 ms)
-PASS  07-payments.md:32  POST /api/bookings/GS-1003/deposit/payment → 400 (15 ms)
-PASS  07-payments.md:47  POST /api/bookings/GS-1003/deposit/payment → 403 (19 ms)
-PASS  07-payments.md:62  POST /api/bookings/GS-9999/deposit/payment → 404 (18 ms)
-PASS  07-payments.md:77  POST /api/bookings/GS-1003/deposit/payment → 200 (47 ms)
-PASS  07-payments.md:94  POST /api/bookings/GS-1003/deposit/payment → 409 (23 ms)
-PASS  07-payments.md:127  POST /api/bookings/GS-1003/payments/confirm → 400 (25 ms)
-PASS  07-payments.md:142  POST /api/bookings/GS-1003/payments/confirm → 403 (13 ms)
-PASS  07-payments.md:163  PUT /api/bookings/GS-1001/selection → 400 (17 ms)
-PASS  07-payments.md:178  PUT /api/bookings/GS-1001/selection → 400 (17 ms)
-PASS  07-payments.md:193  PUT /api/bookings/GS-1001/selection → 403 (17 ms)
-PASS  07-payments.md:208  PUT /api/bookings/GS-1001/selection → 200 (59 ms)
-PASS  07-payments.md:225  PUT /api/bookings/GS-1002/selection → 409 (12 ms)
-PASS  07-payments.md:246  POST /api/bookings/GS-1001/payments/remaining → 400 (10 ms)
-PASS  07-payments.md:261  POST /api/bookings/GS-1003/payments/remaining → 409 (13 ms)
-PASS  07-payments.md:276  POST /api/bookings/GS-1001/payments/remaining → 200 (25 ms)
-PASS  07-payments.md:293  POST /api/bookings/GS-1001/payments/remaining → 409 (14 ms)
-PASS  07-payments.md:320  POST /api/bookings/GS-1002/receive → 403 (9 ms)
-PASS  07-payments.md:332  POST /api/bookings/GS-1002/receive → 409 (9 ms)
+PASS  07-payments.md:17  POST /api/bookings/GS-1003/deposit/payment → 400 (21 ms)
+PASS  07-payments.md:32  POST /api/bookings/GS-1003/deposit/payment → 400 (13 ms)
+PASS  07-payments.md:47  POST /api/bookings/GS-1003/deposit/payment → 403 (26 ms)
+PASS  07-payments.md:62  POST /api/bookings/GS-9999/deposit/payment → 404 (15 ms)
+PASS  07-payments.md:77  POST /api/bookings/GS-1003/deposit/payment → 200 (76 ms)
+PASS  07-payments.md:94  POST /api/bookings/GS-1003/deposit/payment → 409 (28 ms)
+PASS  07-payments.md:127  POST /api/bookings/GS-1003/payments/confirm → 400 (36 ms)
+PASS  07-payments.md:142  POST /api/bookings/GS-1003/payments/confirm → 403 (22 ms)
+PASS  07-payments.md:163  PUT /api/bookings/GS-1001/selection → 400 (24 ms)
+PASS  07-payments.md:178  PUT /api/bookings/GS-1001/selection → 400 (24 ms)
+PASS  07-payments.md:193  PUT /api/bookings/GS-1001/selection → 403 (21 ms)
+PASS  07-payments.md:208  PUT /api/bookings/GS-1001/selection → 200 (73 ms)
+PASS  07-payments.md:225  PUT /api/bookings/GS-1002/selection → 409 (18 ms)
+PASS  07-payments.md:246  POST /api/bookings/GS-1001/payments/remaining → 400 (19 ms)
+PASS  07-payments.md:261  POST /api/bookings/GS-1003/payments/remaining → 409 (19 ms)
+PASS  07-payments.md:276  POST /api/bookings/GS-1001/payments/remaining → 200 (37 ms)
+PASS  07-payments.md:293  POST /api/bookings/GS-1001/payments/remaining → 409 (23 ms)
+PASS  07-payments.md:320  POST /api/bookings/GS-1002/receive → 403 (15 ms)
+PASS  07-payments.md:332  POST /api/bookings/GS-1002/receive → 409 (11 ms)
 
 
 19/19 examples answered as written; 0 FAIL line(s)
