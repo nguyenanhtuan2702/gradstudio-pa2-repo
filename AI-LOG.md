@@ -1290,3 +1290,19 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Lỗi trợ lý:** lần chấm 92 bỏ sót các mục PA#3 không có dòng Rejected và các mã commit sai trong nhật ký; bảng §4 bị đứt từ 15/12 mà các lần kiểm trước không thấy.
 - **Checked:** mọi mã commit trong `HARNESS.md` và bản tự đánh giá mở được; mọi commit của `AGENTS.md` có dòng ở §4; bốn run CI được dẫn đúng kết quả (`gh run view`); linter của client trên 40 commit cũ đều exit 0, nên không nhận là từng có commit đỏ. `git diff final HEAD -- server client` rỗng.
 - **Rejected:** không sửa các mục nhật ký cũ, không viết lại lịch sử, không thêm lần đỏ giả vào CI.
+
+### 2026-12-27 — Sửa nốt điểm yếu sau nhận xét PA#3: dữ liệu viết sẵn, contract check vào CI — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.6; PostgreSQL 17 trong Docker.
+- **Request:** Prompt 15 trong `docs/pa5/brief.md`.
+- **Changed:**
+  - Dịch vụ ở trang chủ: contract `d7994d5` → test đỏ `9b32950` → code `e6acb7e`. Mô tả, ảnh và chữ thay ảnh nằm trong database, `HomePage.jsx` không còn bảng `servicePresentation`.
+  - Thẻ booking của Admin để trống dòng "Make-up" khi không có make-up: test đỏ `3f07206` → sửa `ab45e15`.
+  - `7cf391e` token demo của mock còn dùng được sau khi mock khởi động lại; đăng xuất vẫn thu hồi.
+  - `61a183d` xóa `TestPaymentPage.jsx` (không route nào dùng), ghi ở `docs/pa3/REPOSITORY_CLEANUP_REPORT.md` mục 8.
+  - Gate: `115992e` thêm `tools/contract-check-all.mjs` (không sửa `tools/contract-check.mjs`), `15d9028` cảnh báo lint của client cũng làm đỏ, `ef01996` thêm job `contract` vào CI.
+  - Hồ sơ: `20e892a` `AGENTS.md`, `2546e8b` `HARNESS.md` (sự cố J), `cd3b524` bằng chứng, `c2567ce` tự đánh giá 85 → 86.
+- **Checked:** test mới đỏ trên code cũ, xanh sau khi sửa: server 111/111, giao diện 9/9 (thêm hai file test). Contract gate đỏ ở `d7994d5`, xanh ở code mới: 97 ví dụ PASS. Lint chặt đỏ rồi xanh. Mock: 200 trước và sau khi khởi động lại, 401 sau đăng xuất và với token lạ. Xem ảnh chụp trang chủ chạy với API thật.
+- **Lỗi trợ lý:** bản đầu của test Make-up giả định `makeup` là `null` (API trả chuỗi rỗng) và chọn sai thẻ; phát hiện khi chạy thử, sửa trước khi commit test.
+- **Giới hạn:** `15d9028` xóa hàm không dùng `resultFor` trong script hồi quy cũ `client/tests/mock-mode-regression.mjs`; không đổi bước kiểm nào. Chưa chạy lại các script hồi quy PA#3 đó.
+- **Rejected:** không sửa prompt cũ hay mục nhật ký cũ cho đẹp; không rút gọn `AGENTS.md` sát hạn; không tắt luật lint.

@@ -334,3 +334,17 @@ Yêu cầu nguyên văn (theo thứ tự):
 > pa5 được không có sai gì không ta
 
 > sửa lại hết lỗi đi push lại lên main rồi chấm điểm lại sát tiêu chí nhất có thể kiểm tra thật kỹ nhen tui buồn quá huhu
+
+---
+
+## Prompt 15 — Tuấn — Sửa nốt các điểm yếu còn lại trước hạn PA#5 (27/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.6.
+
+Bối cảnh: người dùng dán năm ý rút từ nhận xét PA#3 của thầy (dữ liệu viết sẵn trong component, contract và mock qua restart, luồng phụ thuộc GS-1024, brief thiếu ràng buộc, tự chấm lệch) và hỏi:
+
+> này thì pa4 và pa5 đã xử lý chưa
+
+Sau khi trợ lý báo những chỗ còn sót, yêu cầu nguyên văn:
+
+> pa5 sửa hết đi do chưa tới hạn nộp á
