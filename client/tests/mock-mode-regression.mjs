@@ -824,10 +824,6 @@ async function testRetryAfterServerRestart(adminView) {
   await adminView.context.close()
 }
 
-function resultFor(id, mode) {
-  return rows.find((row) => row.id === id && row.mode === mode)?.status || 'BLOCKED'
-}
-
 function gMatrix() {
   const stateMap = {
     G1: ['CUSTOMER-LOGIN-PAGE', 'CUSTOMER-LOGIN-PAGE', 'CUSTOMER-LOGIN-PAGE', 'CUSTOMER-LOGIN-PAGE'],
