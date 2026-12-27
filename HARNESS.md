@@ -13,7 +13,7 @@
 | Gate | What it checks | Tool | Command | Where it runs | Added in | Went red in |
 |---|---|---|---|---|---|---|
 | Server tests | R1–R9, S1–S5, sign-in, roles, seed — real HTTP against the app on PostgreSQL | `node:test` | `cd server && npm test` | local; CI job `server` | `8810b35` (scaffold, 10/12) | committed red before their code, e.g. `3b01828 test(R4)` (red) → feature commits; `1684d7f test(R2)` concurrency test red → Minh's fix (AI-LOG 2026-12-13 Minh) |
-| Client linter | React and JS rules (`rules-of-hooks`, unused vars, React Compiler rules) | `oxlint` with `client/.oxlintrc.json` | `cd client && npm run lint` | local; CI job `client` | `22a47a9` (23/11) | `rules-of-hooks` error on a helper named `useSlot`, renamed `fillProposal` (AI-LOG 2026-11-27 Minh, "Luồng Admin, Staff và tài liệu") |
+| Client linter | React and JS rules (`rules-of-hooks`, unused vars, React Compiler rules) | `oxlint` with `client/.oxlintrc.json` | `cd client && npm run lint` | local; CI job `client` | `22a47a9` (23/11) | `rules-of-hooks` error on a helper named `useSlot`, renamed `fillProposal` (AI-LOG 2026-11-27 Minh, "Luồng Admin, Staff và tài liệu"); that state was never committed, rebuilt on `a2c37ba` on 27/12: [red](checks/tuan-pa5/client-lint-red.txt), [green](checks/tuan-pa5/client-lint-green.txt). In the history: `1323b7c` brought a `set-state-in-effect` warning, cleared by `eeceda6` ([output](checks/tuan-pa5/client-lint-incident-e.txt)) |
 | Client build | the React app compiles for `client/dist/` | Vite | `cd client && npm run build` | local; CI job `client` | `22a47a9` (23/11) | no real failure was recorded; a deliberate probe on 24/12 (one import broken in a scratch copy) exits 1, and 0 once restored: [red](checks/tuan-pa5/client-build-red.txt), [green](checks/tuan-pa5/client-build-green.txt) |
 | Client UI tests | PA#4 screens on the real API (proposal notices, `current` thread, package/headcount) in jsdom | `node:test` + jsdom | `cd client && npm run test:pa4` | local; CI job `client` | `fcc80af` (13/12, Minh) | `fef83f6 test(R2)` committed red → `28f94ef fix(R2)` (AI-LOG 2026-12-14 Minh) |
 | Contract check | every example in `docs/api/` against the running API | `tools/contract-check.mjs` (official since `25883bc`) | `cd server && npm run seed && npm start`, then `node tools/contract-check.mjs --only <file>` | local only (needs a seeded, running server) | `86227f8` (ours, 24/11) → `25883bc` (official, 14/12) | `--only 06-admin.md` failed every `{{token:…}}` example with "no sign-in request example"; tool fixed in `ae2f29c` (AI-LOG 2026-12-10 Tuấn) |
@@ -76,13 +76,12 @@ The rules file is `AGENTS.md` at the root. From PA#2 to PA#3 it was moved to `do
 | 2026-12-15 | `9565be8` | Tuấn | Changed: prompts go to `docs/pa5/brief.md`, log under `## PA#5`, each in its own commit; root files list the PA#5 hand-in; `BACKEND.md` kept at the root | PA#4 files moved to `docs/pa4/` (`4c5a99b`); team decision |
 | 2026-12-15 | `4c9ff6c` | Tuấn | Added the client gate commands (`lint`, `build`, `test:pa4`) and "a new gate changes this file, HARNESS.md §3 and `ci.yml` together" | CI added in `ba2cc1e` |
 | 2026-12-15 | `180e31b` | Tuấn | Added: never exclude a path by a bare name that is also a code folder; anchor it and check a fresh clone | Incident B (§5): `.gitignore` `uploads/` (fixed `2935e20`) and `robocopy /XD uploads` (AI-LOG 2026-12-15 "Tạo thư mục nộp bài") |
-
 | 2026-12-15 | `f47fb63` | Minh | Added server `npm run lint` between install and tests; same command as the workflow and §3 | The new strict lint gate caught three unused parameters on the existing code; see local evidence and the PA#5 Minh log |
 | 2026-12-17 | `f41729f` | Tuấn | Added `npm run format:check` to the server and client gate lines | Formatter gate added by Phúc in `96bcd99`, `2c756e7`; the three places must list the same commands |
 | 2026-12-18 | `0ec1912` | Tuấn | Added: never edit `tools/contract-check.mjs`, the course's official tool; stop and ask instead | Incident G (§5): our patched copy (`b60a21b`, `ae2f29c`) drifted from the official tool, replaced in `25883bc` |
 | 2026-12-24 | `04a0a5f` | Tuấn | Changed: the title says PA#4 → PA#6 instead of PA#4 only | Team decision: the file was out of date, it has held the PA#5 rules since `8d5ae66` |
 
-The last row refers to the rules-only delivery commit created after the user requested git am. Earlier timeline rows are unchanged. The gate, cleanup, CI, rules, evidence, dossier and log are separate delivery commits, but were packaged after implementation; this does not retroactively prove that each was committed when the original work happened.
+The `f47fb63` row is the rules-only delivery commit created after the user requested git am. The gate, cleanup, CI, rules, evidence, dossier and log are separate delivery commits, but were packaged after implementation; this does not retroactively prove that each was committed when the original work happened.
 
 Minh first gave the commits as `:/<message>` lookups because they were delivered with `git am` and the final hashes were not known yet; they are now on `main` and replaced by their hashes (`304a67a`, `29f217d`, `f47fb63`).
 
@@ -90,7 +89,7 @@ Every new change to `AGENTS.md`: its own commit, the reason in the message, and 
 
 ## 5. Self-review
 
-At least three incidents from at least two milestones, at least one caught by an automated gate. Minh checked rows A, A2, D, F and H against the history and the dated log; evidence limits are explicit below. Other owners' rows are preserved.
+Ten incidents from PA#2, PA#3 and PA#4. An automated gate caught B, C and F, and the follow-up in E. Minh checked rows A, A2, D, F and H against the history and the dated log; evidence limits are explicit below.
 
 | # | Milestone | What the assistant produced | What caught it | Fix commit | Rule added (row in §4) or why none | Owner |
 |---|---|---|---|---|---|---|
@@ -110,7 +109,7 @@ At least three incidents from at least two milestones, at least one caught by an
 - **A versus A2:** `git show 54872a2^:page3.html` is a 31-line placeholder; `git show 54872a2:page3.html` shows the final groups/buttons, not a diff removing the three reported errors. Do not invent a committed red HTML state. The separate `git show e3bad4c -- booking.html` directly removes aria-label from a paragraph; the image/manual check were added in that commit. Nu Checker was not rerun today.
 - **D:** `git log --follow -- server/test/R2-request-revision.test.js` introduces the file in `e611471`; `git show e611471 -- server/src/conversations/service.js server/test/R2-request-revision.test.js` contains both. The old log's pre-commit failure is reported, not established as a separately runnable old commit. The PA#4 audit note remains untouched.
 - **F:** `1684d7f` is an ancestor of `08f9f23`. The diff between them changes the row-lock mode, not the concurrency test. The exact old test was rerun on PostgreSQL 17 in isolated historical worktrees and a dedicated test DB on 15/12: [red](checks/minh-pa5/f-history-red.txt), [green](checks/minh-pa5/f-history-green.txt). This is today's reproduction, not a newly invented run from December 13.
-- **H:** the initial committed SchedulePanel already says fillProposal; no useSlot version was found in that reachable file history to check out. `f12bfb0` records the lint failure and rename in AI-LOG. This proves a recorded local lint incident, not a CI failure or a visible rename commit. The root-rules rationale stays 'not recorded' where the earlier timeline says so.
+- **H:** the initial committed SchedulePanel already says fillProposal; no useSlot version was found in that reachable file history to check out. `f12bfb0` records the lint failure and rename in AI-LOG. This proves a recorded local lint incident, not a CI failure or a visible rename commit. On 27/12 the name was put back in a scratch copy of `a2c37ba`: the linter stops with the same `rules-of-hooks` error ([red](checks/tuan-pa5/client-lint-red.txt)); this is a rebuilt run, not the original one. The root-rules rationale stays 'not recorded' where the earlier timeline says so.
 - These entries cross PA#2, PA#3 and PA#4. F supplies directly reproducible automated failure evidence; A and H retain their limits instead of inflating the claim. No earlier AI-LOG entry, submitted file, test or commit was changed to improve the story.
 
 ### Evidence notes for Phúc's incidents
@@ -133,7 +132,7 @@ Steps not handed to the assistant (cannot be undone with one command, plus work 
 | Rewriting shared git history (`force-push`, `squash`, history rebase breaking `docs(api) → test → feat` order) — forbidden | Tuấn, Phúc, Minh | `AGENTS.md` NEVER list, `docs/pa5/PhanCongPA5.md` §4 |
 | Work deliberately kept from the assistant (and rejected assistant suggestions) | Tuấn, Phúc, Minh | `AI-LOG.md` 2026-12-15 T11 (`Tool: none`: Tuấn ran G1–G11 manually on `client/dist` with NCB test card); `AI-LOG.md` 2026-12-10 & 2026-12-14 (Phúc: VNPay sandbox registration & browser card entry); `Rejected` lines in `AI-LOG.md` (2026-12-14 & 2026-12-15 Tuấn refusing assistant card entry / out-of-scope UI edits; Phúc & Minh checking `git diff -- server/test` to reject unsolicited test changes) |
 
-Also required: no secret ever committed (S2 check, `AI-LOG.md` 2026-12-13 T9; verified empty `git log --all --name-only` for `.env` / `marking.env`); `.env.example` without values.
+No secret was ever committed (S2 check, `AI-LOG.md` 2026-12-13 T9; `git log --all --name-only` lists no `.env` or `marking.env`). `server/.env.example` leaves every secret empty; harmless settings such as `PORT` and the local placeholder `DATABASE_URL` keep an example value.
 
 ## 7. What we would change
 
