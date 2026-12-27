@@ -10,7 +10,7 @@ Fields:
 
 | Field | Meaning |
 |---|---|
-| `services[]` | `id`, `name`, `fromPrice` — the lowest package price of the service (per person for a class yearbook) |
+| `services[]` | `id`, `name`, `fromPrice` — the lowest package price of the service (per person for a class yearbook); `description` — one sentence shown on the service card; `imageUrl`, `imageAlt` — the card's picture (a static image of the front end) and its text alternative |
 | `packages[]` | `id`, `serviceId`, `name`, `shootHours`, `editedPhotos`, `price`, `pricing`, `minHeadcount`, `maxHeadcount`, `includesMakeup` |
 | `packages[].pricing` | `fixed`: the booking total is `price`. `per_person`: `price` is the price per person and the booking total is `price × headcount` |
 | `packages[].minHeadcount`, `maxHeadcount` | Allowed headcount for `per_person` packages (1–60); `null` for `fixed` packages |
@@ -29,9 +29,9 @@ Content-Type: application/json
 
 {
   "services":[
-    {"id":"svc-yearbook","name":"Kỷ yếu lớp","fromPrice":350000},
-    {"id":"svc-graduation","name":"Tốt nghiệp","fromPrice":1800000},
-    {"id":"svc-portrait","name":"Chân dung/CV","fromPrice":690000}
+    {"id":"svc-yearbook","name":"Kỷ yếu lớp","fromPrice":350000,"description":"Một người đại diện đặt lịch cho cả lớp.","imageUrl":"/assets/images/KyYeu.jpg","imageAlt":"Ba con mèo ngồi cạnh nhau trên nền lá khô"},
+    {"id":"svc-graduation","name":"Tốt nghiệp","fromPrice":1800000,"description":"Chụp cá nhân hoặc nhóm nhỏ, tùy chọn makeup.","imageUrl":"/assets/images/TotNghiep.jpg","imageAlt":"Mèo con nhìn nghiêng giữa những tán cây xanh"},
+    {"id":"svc-portrait","name":"Chân dung/CV","fromPrice":690000,"description":"Buổi chụp ngắn, chọn ảnh cần chỉnh và nhận file.","imageUrl":"/assets/images/ChanDung.jpg","imageAlt":"Chân dung cận cảnh mèo lông sáng trên nền tối"}
   ],
   "packages":[
     {"id":"pkg-premium","serviceId":"svc-graduation","name":"Gói Tốt nghiệp Premium","shootHours":2,"editedPhotos":30,"price":1800000,"pricing":"fixed","minHeadcount":null,"maxHeadcount":null,"includesMakeup":true},
@@ -67,3 +67,4 @@ Content-Type: application/json
 - 2026-12-10 (PA#4): Packages gain `serviceId`, `pricing` (`fixed` | `per_person`), `minHeadcount`, `maxHeadcount` (1–60 for `per_person`, otherwise `null`) and `includesMakeup`; `price` keeps its name (per person for `per_person`).
 - 2026-12-10 (PA#4): Extras have no price of their own (PO B1.6, B6.2): Makeup and Thuê trang phục, `price: 0`; the booking price is the package price.
 - 2026-12-10 (PA#4): Sample photos gain `url` and use their own ids (`sample-…`) so they never collide with booking preview ids (`photo-…`).
+- 2026-12-27 (PA#5): Services gain `description`, `imageUrl` and `imageAlt`. The home page had these texts and pictures written into the component; the PA#3 feedback asks for every catalogue text to come from the API.
