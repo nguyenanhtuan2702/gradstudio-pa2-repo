@@ -1273,3 +1273,20 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Checked:** `git clone` mới ở `956b6db`, mỗi nhóm lệnh một container và một database trống: 7/7 gate exit 0 (server 111/111 test, `test:pa4` 7/7); contract check từng file, seed lại trước mỗi file: 23, 1, 8, 7, 18, 21, 19 PASS, 0 FAIL. Linter của client vẫn còn một cảnh báo cũ (`resultFor`), đã ghi trong bản tự đánh giá.
 - **Giới hạn:** `gates-final.txt` không thể chứa kết quả của chính commit chứa nó. Từ `956b6db` đến `final` chỉ có `AI-LOG.md`, `docs/pa5/brief.md` và file đó thay đổi. Zip nộp được tạo và chạy thử sau tag nên kết quả không nằm trong mục này.
 - **Rejected:** không có.
+
+### 2026-12-27 — Soi lại hồ sơ PA#5, đính chính mã commit, chấm lại 92 → 85 — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.6; Docker `node:22-slim`.
+- **Request:** Prompt 14 trong `docs/pa5/brief.md`.
+- **Đính chính mã commit (các mục cũ để nguyên):** vài mục ghi mã commit ở máy người làm, không có trong repo này. Commit thật trên `main`:
+  - Mục 2026-12-10 "Tích hợp Minh/Phúc: booking state và payment view": `c12ebad`, `ddd5df1` → `50e41d6`.
+  - Mục 2026-12-10 "Bổ sung HTTP receipt sau review": `5fe56f3`, `4a70d95` → `9c69efb`.
+  - Ở hai mục này, contract, test và code vào `main` chung một commit. Kết quả test đỏ trước code là theo lời ghi của mục cũ; lịch sử Git không chứng minh được.
+  - Mục 2026-12-13 "Xác minh cuối cho ba bản sửa" (đối chiếu theo thứ tự và nội dung): deadlock `9323002`, `cbf8ce7`, `7ceb168` → `70df6b5`, `1684d7f`, `08f9f23`; current `cadc674`, `12cbc79`, `71dda77` → `97a899f`, `fcc80af`, `ebacbb1`; gói/số người `05ef67f`, `44bc704` và commit code → `4947182`, `75c1a40`, `dc9d63a`.
+- **Changed:**
+  - `1fa7767` `checks/tuan-pa5/`: chạy lại linter của client. Sự cố H dựng lại trên `a2c37ba` (đổi tên hàm về `useSlot`) → exit 1, giữ nguyên commit → exit 0. Sự cố E: `1323b7c` có cảnh báo `set-state-in-effect`, `eeceda6` hết. Ghi rõ là lần chạy dựng lại.
+  - `81b62f7` `HARNESS.md`: bỏ dòng trống làm đứt bảng §4 (bốn dòng cuối không hiện thành bảng); dẫn bằng chứng linter ở §2, §5; sửa các câu đã cũ ở §4, §5, §6.
+  - `2d0cb4b` `SELF_ASSESSMENT_REPORT.md`: điểm từng tiêu chí 14/23/24/18/9/4 → 13/22/23/16/8/3, tổng 85.
+- **Lỗi trợ lý:** lần chấm 92 bỏ sót các mục PA#3 không có dòng Rejected và các mã commit sai trong nhật ký; bảng §4 bị đứt từ 15/12 mà các lần kiểm trước không thấy.
+- **Checked:** mọi mã commit trong `HARNESS.md` và bản tự đánh giá mở được; mọi commit của `AGENTS.md` có dòng ở §4; bốn run CI được dẫn đúng kết quả (`gh run view`); linter của client trên 40 commit cũ đều exit 0, nên không nhận là từng có commit đỏ. `git diff final HEAD -- server client` rỗng.
+- **Rejected:** không sửa các mục nhật ký cũ, không viết lại lịch sử, không thêm lần đỏ giả vào CI.

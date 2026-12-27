@@ -322,3 +322,15 @@ Yêu cầu nguyên văn (theo thứ tự):
 Yêu cầu nguyên văn:
 
 > Chốt 92, làm luôn
+
+---
+
+## Prompt 14 — Tuấn — Soi lại PA#5, sửa lỗi và chấm lại sát rubric (27/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.6.
+
+Yêu cầu nguyên văn (theo thứ tự):
+
+> pa5 được không có sai gì không ta
+
+> sửa lại hết lỗi đi push lại lên main rồi chấm điểm lại sát tiêu chí nhất có thể kiểm tra thật kỹ nhen tui buồn quá huhu
