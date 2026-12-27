@@ -1,0 +1,14 @@
+Client linter gate: commit a2c37ba as it is in the history (helper named fillProposal).
+node v22.24.0, oxlint 1.94.0, node:22-slim container, npm ci --ignore-scripts, scratch copies from git archive, 2026-12-27.
+
+$ (name restored to fillProposal, as committed in a2c37ba)
+79:  function fillProposal(slot) {
+117:                        <button className="gs-btn gs-btn--secondary ops-action" type="button" onClick={() => fillProposal(slot)}>
+$ npm run lint
+
+> client@0.0.0 lint
+> oxlint
+
+Found 0 warnings and 0 errors.
+Finished in 39ms on 29 files with 104 rules using 12 threads.
+exit code: 0

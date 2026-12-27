@@ -1,0 +1,25 @@
+Client linter gate: REBUILT, not the original run. Commit a2c37ba with its helper renamed back to useSlot,
+the name incident H in HARNESS.md reports (the state with useSlot was never committed).
+node v22.24.0, oxlint 1.94.0, node:22-slim container, npm ci --ignore-scripts, scratch copies from git archive, 2026-12-27.
+
+$ sed -i 's/fillProposal/useSlot/g' src/components/studio/SchedulePanel.jsx   (scratch copy only)
+79:  function useSlot(slot) {
+117:                        <button className="gs-btn gs-btn--secondary ops-action" type="button" onClick={() => useSlot(slot)}>
+$ npm run lint
+
+> client@0.0.0 lint
+> oxlint
+
+
+  x react-hooks(rules-of-hooks): React Hook "useSlot" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function.
+     ,-[src/components/studio/SchedulePanel.jsx:117:110]
+ 116 |                         <p>{describeSlot(slot)}</p>
+ 117 |                         <button className="gs-btn gs-btn--secondary ops-action" type="button" onClick={() => useSlot(slot)}>
+     :                                                                                                              ^^^^^^|^^^^^^
+     :                                                                                                                    `-- This Hook call is inside a nested callback.
+ 118 |                           Dùng khung giờ này
+     `----
+
+Found 0 warnings and 1 error.
+Finished in 133ms on 29 files with 104 rules using 12 threads.
+exit code: 1

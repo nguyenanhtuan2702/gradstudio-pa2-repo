@@ -1,0 +1,75 @@
+Client linter on the two commits of incident E, unchanged: 1323b7c brings the warning set-state-in-effect
+at PaymentResultPage.jsx:68, eeceda6 clears it. A warning does not fail this gate (exit code 0).
+node v22.24.0, oxlint 1.94.0, node:22-slim container, npm ci --ignore-scripts, scratch copies from git archive, 2026-12-27.
+
+$ git checkout 1323b7c && npm run lint
+
+> client@0.0.0 lint
+> oxlint
+
+
+  ! eslint(no-unused-vars): Function 'resultFor' is declared but never used.
+     ,-[tests/mock-mode-regression.mjs:827:10]
+ 826 |
+ 827 | function resultFor(id, mode) {
+     :          ^^^^|^^^^
+     :              `-- 'resultFor' is declared here
+ 828 |   return rows.find((row) => row.id === id && row.mode === mode)?.status || 'BLOCKED'
+     `----
+  help: Consider removing this declaration.
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+    ,-[src/pages/PaymentResultPage.jsx:68:5]
+ 48 |
+ 49 |   useEffect(() => {
+    :   ^^^^|^^^^
+    :       `-- This is the containing effect
+ 50 |     if (!isCustomer || !hasVnpParams || !bookingId) return undefined
+ 51 |     const requestKey = `${bookingId}|${vnpParams.vnp_TxnRef || ''}|${vnpParams.vnp_SecureHash || ''}`
+ 52 |
+ 53 |     // In React StrictMode (npm run dev), the first effect mount is cleaned up before the
+ 54 |     // request settles. Reuse the in-flight promise on the second mount so confirm runs once
+ 55 |     // and the visible mount still receives the result and clears isConfirming.
+ 56 |     let promise
+ 57 |     if (pendingConfirmRef.current.key === requestKey && pendingConfirmRef.current.promise) {
+ 58 |       promise = pendingConfirmRef.current.promise
+ 59 |     } else {
+ 60 |       promise = request(CUSTOMER_API_ENDPOINTS.confirmGatewayPayment(bookingId), {
+ 61 |         method: 'POST',
+ 62 |         body: { params: vnpParams },
+ 63 |       })
+ 64 |       pendingConfirmRef.current = { key: requestKey, promise }
+ 65 |     }
+ 66 |
+ 67 |     let active = true
+ 68 |     setIsConfirming(true)
+    :     ^^^^^^^|^^^^^^^
+    :            `-- Avoid calling setState() directly within an effect
+ 69 |     setConfirmError(null)
+    `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+Found 2 warnings and 0 errors.
+Finished in 157ms on 42 files with 104 rules using 12 threads.
+exit code: 0
+
+$ git checkout eeceda6 && npm run lint
+
+> client@0.0.0 lint
+> oxlint
+
+
+  ! eslint(no-unused-vars): Function 'resultFor' is declared but never used.
+     ,-[tests/mock-mode-regression.mjs:827:10]
+ 826 |
+ 827 | function resultFor(id, mode) {
+     :          ^^^^|^^^^
+     :              `-- 'resultFor' is declared here
+ 828 |   return rows.find((row) => row.id === id && row.mode === mode)?.status || 'BLOCKED'
+     `----
+  help: Consider removing this declaration.
+
+Found 1 warning and 0 errors.
+Finished in 110ms on 42 files with 104 rules using 12 threads.
+exit code: 0
