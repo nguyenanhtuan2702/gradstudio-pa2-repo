@@ -169,7 +169,7 @@ function BookingCard({ booking, onSaved }) {
         </div>
         <div>
           <dt>Make-up</dt>
-          <dd>{booking.makeup}</dd>
+          <dd>{booking.makeup || 'Không có'}</dd>
         </div>
         <div>
           <dt>Buổi chụp</dt>
