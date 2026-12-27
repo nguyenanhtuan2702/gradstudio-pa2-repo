@@ -72,6 +72,7 @@ No endpoint sets a booking `status` or `paymentStatus` directly; they change onl
 ## Values and identifiers
 
 - Money is an integer number of VND computed by the server: `deposit = round(total × 0.3)`, `remaining = total − deposit` (GS-1024: 1.800.000 / 540.000 / 1.260.000). A body that contains `price`, `total`, `deposit`, `remaining` or `amount` is refused with `400`.
+- Text sent by a client, at any depth of a body and in an upload's `title`, must not contain the null character (U+0000): the answer is `400` with a message for that field.
 - A date is `YYYY-MM-DD`; a time range is `HH:MM–HH:MM` with an en dash (`–`), half-open `[start, end)`, studio time zone `+07:00`.
 - Ids are predictable on a fresh seed: the first booking created is `GS-1024`, then `GS-1025`…; new conversations `conv-100`…; messages `msg-2`…; uploaded photos `photo-2`…; Admin accounts `u-admin-2`…; the first proposal of a conversation `proposal-<suffix>` (e.g. `proposal-linh`), then `-2`, `-3`…; jobs `job-<booking number>-makeup|photo|edit`; payments `pay` + 12 hex digits.
 
@@ -115,3 +116,4 @@ No endpoint sets a booking `status` or `paymentStatus` directly; they change onl
 - 2026-12-10 (PA#4): Added `PUT /api/bookings/:id/selection` (save the chosen photos) and `GET /api/bookings/:id/photos/:photoId/file` (serve an uploaded preview with a token).
 - 2026-12-10 (PA#4): Payment start/confirm, photo selection and photo receipt move from `04-bookings.md` to the new `07-payments.md`.
 - 2026-12-10 (PA#4): Added the error codes `INVALID_SIGNATURE` (400) and `PAYLOAD_TOO_LARGE` (413), the fixed order of checks, the closed value sets (booking `Đã hủy`, proposal `superseded`, job `Chưa bắt đầu`/`Đang làm`/`Hoàn thành`, payment and reminder states) and the predictable ids.
+- 2026-12-27 (PA#5): Text with the null character (U+0000) is refused with `400` and a message for the field; PostgreSQL cannot store it, and the server answered `500` until now.
