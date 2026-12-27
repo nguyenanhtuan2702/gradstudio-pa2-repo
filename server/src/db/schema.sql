@@ -25,7 +25,11 @@ CREATE TABLE staff_unavailability (
   day date NOT NULL, start_min smallint NOT NULL, end_min smallint NOT NULL, reason text
 );
 -- position: display order in the catalogue (added column, TN Phụ lục A allows new columns)
-CREATE TABLE services (id text PRIMARY KEY, name text NOT NULL, from_price integer NOT NULL, position smallint NOT NULL DEFAULT 0);
+CREATE TABLE services (
+  id text PRIMARY KEY, name text NOT NULL, from_price integer NOT NULL,
+  description text NOT NULL, image_url text NOT NULL, image_alt text NOT NULL,
+  position smallint NOT NULL DEFAULT 0
+);
 CREATE TABLE packages (
   id text PRIMARY KEY, service_id text NOT NULL REFERENCES services(id), name text NOT NULL,
   shoot_minutes smallint NOT NULL, edited_photos smallint NOT NULL,

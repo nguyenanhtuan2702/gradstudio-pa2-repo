@@ -9,29 +9,6 @@ import useResource from '../hooks/useResource.js'
 
 const fetchCatalogue = () => apiRequest('/api/catalogue')
 
-const localPhotoAssets = Object.freeze({
-  'photo-1': '/assets/images/TotNghiep.jpg',
-})
-
-const servicePresentation = Object.freeze({
-  'svc-yearbook': {
-    image: '/assets/images/KyYeu.jpg',
-    alt: 'Ba con mèo ngồi cạnh nhau trên nền lá khô',
-    description: 'Một người đại diện đặt lịch cho cả lớp.',
-  },
-  'svc-graduation': {
-    image: '/assets/images/TotNghiep.jpg',
-    alt: 'Mèo con nhìn nghiêng giữa những tán cây xanh',
-    description:
-      'Chụp cá nhân hoặc nhóm nhỏ, tùy chọn makeup. Gói Tốt nghiệp Premium gồm 2 giờ chụp và 30 ảnh chỉnh.',
-  },
-  'svc-portrait': {
-    image: '/assets/images/ChanDung.jpg',
-    alt: 'Chân dung cận cảnh mèo lông sáng trên nền tối',
-    description: 'Buổi chụp ngắn, chọn ảnh cần chỉnh và nhận file.',
-  },
-})
-
 function formatPrice(value) {
   if (typeof value !== 'number' || !Number.isFinite(value)) return 'Liên hệ studio'
   return `${new Intl.NumberFormat('vi-VN').format(value)}đ`
@@ -73,22 +50,20 @@ function CatalogueSections({ catalogue, onSelectPackage }) {
           <div className="card-grid">
             {services.map((service) => (
               <article className="gs-card catalogue-card" key={service.id}>
-                {servicePresentation[service.id] && (
+                {service.imageUrl && (
                   <div
                     className={`service-art${service.id === 'svc-graduation' ? ' service-art--b' : service.id === 'svc-portrait' ? ' service-art--c' : ''}`}
                   >
                     <img
                       className="service-art__image"
-                      src={servicePresentation[service.id].image}
-                      alt={servicePresentation[service.id].alt}
+                      src={service.imageUrl}
+                      alt={service.imageAlt || ''}
                       loading="lazy"
                     />
                   </div>
                 )}
                 <h3>{service.name}</h3>
-                {servicePresentation[service.id] && (
-                  <p>{servicePresentation[service.id].description}</p>
-                )}
+                {service.description && <p>{service.description}</p>}
                 <p className="price">
                   Từ {formatPrice(service.fromPrice)}
                   {packages.some(
@@ -178,7 +153,7 @@ function CatalogueSections({ catalogue, onSelectPackage }) {
         {photos.length ? (
           <div className="photo-grid">
             {photos.map((photo, index) => {
-              const src = photo.url || localPhotoAssets[photo.id]
+              const src = photo.url
               return (
                 <figure className="gs-card sample-photo" key={photo.id}>
                   {src ? (

@@ -52,8 +52,17 @@ async function loadData(client, data) {
   // position = order in seedData, so the catalogue keeps the contract's order after edits.
   for (const [position, service] of data.services.entries()) {
     await client.query(
-      'INSERT INTO services (id, name, from_price, position) VALUES ($1, $2, $3, $4)',
-      [service.id, service.name, service.fromPrice, position],
+      `INSERT INTO services (id, name, from_price, description, image_url, image_alt, position)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [
+        service.id,
+        service.name,
+        service.fromPrice,
+        service.description,
+        service.imageUrl,
+        service.imageAlt,
+        position,
+      ],
     )
   }
   for (const [position, pkg] of data.packages.entries()) {

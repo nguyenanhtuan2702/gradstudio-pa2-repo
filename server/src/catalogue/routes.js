@@ -8,7 +8,9 @@ export const router = Router()
 
 export async function readCatalogue(db) {
   const [services, packages, extras, photos, reviews] = await Promise.all([
-    db.query('SELECT id, name, from_price FROM services ORDER BY position, id'),
+    db.query(
+      'SELECT id, name, from_price, description, image_url, image_alt FROM services ORDER BY position, id',
+    ),
     db.query(
       `SELECT id, service_id, name, shoot_minutes, edited_photos, price, pricing,
               min_headcount, max_headcount, includes_makeup
@@ -23,6 +25,9 @@ export async function readCatalogue(db) {
       id: row.id,
       name: row.name,
       fromPrice: row.from_price,
+      description: row.description,
+      imageUrl: row.image_url,
+      imageAlt: row.image_alt,
     })),
     packages: packages.rows.map((row) => ({
       id: row.id,
