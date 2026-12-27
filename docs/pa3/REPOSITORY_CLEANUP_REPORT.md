@@ -102,3 +102,11 @@ README, FRONTEND, client README, brief, AI log, self-assessment, AGENTS và các
 | `docs/pa5/SELF_ASSESSMENT_REPORT.md` (khung PA#5) | `SELF_ASSESSMENT_REPORT.md` | |
 
 **Giữ nguyên ở gốc:** `BACKEND.md` — `tools/contract-check.mjs` đọc bảng "Demo accounts" ở `BACKEND.md` **tại gốc repo**, và đây vẫn là tài liệu chạy back end của bản build cuối (PA#6). `README.md`, `AGENTS.md`, `AI-LOG.md`, `HARNESS.md`, `checks/`.
+
+## 8. PA#5 — gỡ trang thanh toán giả của PA#3 (27/12/2026)
+
+| File | Xử lý | Lý do |
+|---|---|---|
+| `client/src/pages/TestPaymentPage.jsx` | Xóa | Cổng giả của PA#3. Từ PA#4 (`24d06f2`) không route hay file nào import nó; thanh toán chạy qua VNPay sandbox. Bản cũ vẫn xem được bằng `git show c82736f:client/src/pages/TestPaymentPage.jsx`. |
+
+Các script hồi quy PA#3 (`client/tests/responsive-supplement.mjs`, `w3c-validation.mjs`) có nhắc trang này; đó là script chạy với mock của PA#3, giữ làm hồ sơ, không thuộc bộ gate.
