@@ -1,0 +1,10 @@
+Client linter with --deny-warnings: first run, on the code as it was (one warning left since PA#3).
+node v24.15.0, oxlint 1.94.0, 2026-12-27, local run in client/.
+
+$ npm run lint
+
+> client@0.0.0 lint
+> oxlint --deny-warnings
+
+tests/mock-mode-regression.mjs:827:10: warning eslint(no-unused-vars): Function 'resultFor' is declared but never used. help: Consider removing this declaration.
+exit code: 1

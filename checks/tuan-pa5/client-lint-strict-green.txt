@@ -1,0 +1,9 @@
+Client linter with --deny-warnings: after the unused helper resultFor was removed.
+node v24.15.0, oxlint 1.94.0, 2026-12-27, local run in client/.
+
+$ npm run lint
+
+> client@0.0.0 lint
+> oxlint --deny-warnings
+
+exit code: 0

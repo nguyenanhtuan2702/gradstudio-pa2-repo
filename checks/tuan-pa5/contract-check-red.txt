@@ -1,0 +1,31 @@
+Contract gate on commit d7994d5: the contract is changed, the code is not yet (red); green from e6acb7e on, see gates-final.txt.
+Copy from git archive with the later tools/contract-check-all.mjs added, node v24.15.0, postgres:17, 2026-12-27.
+
+$ node tools/contract-check-all.mjs
+PASS  01-auth.md: 23 example(s) answered as written
+FAIL  02-catalogue.md: 0 example(s) answered as written
+contract-check — 97 example(s) in 8 file(s) of docs\api, sent to http://localhost:39302
+sign-in example: POST /api/auth/login (01-auth.md:16)
+
+FAIL  02-catalogue.md:22  GET /api/catalogue → 200 (211 ms)
+        $.services[0].description: in the example, missing from the answer
+        $.services[0].imageUrl: in the example, missing from the answer
+        $.services[0].imageAlt: in the example, missing from the answer
+        $.services[1].description: in the example, missing from the answer
+        $.services[1].imageUrl: in the example, missing from the answer
+        $.services[1].imageAlt: in the example, missing from the answer
+        $.services[2].description: in the example, missing from the answer
+        $.services[2].imageUrl: in the example, missing from the answer
+        $.services[2].imageAlt: in the example, missing from the answer
+
+
+0/1 examples answered as written; 1 FAIL line(s)
+
+PASS  03-chat.md: 8 example(s) answered as written
+PASS  04-bookings.md: 7 example(s) answered as written
+PASS  05-staff.md: 18 example(s) answered as written
+PASS  06-admin.md: 21 example(s) answered as written
+PASS  07-payments.md: 19 example(s) answered as written
+
+FAIL: 02-catalogue.md
+exit code: 1
