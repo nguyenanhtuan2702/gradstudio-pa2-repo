@@ -55,7 +55,7 @@ The workflow configures these eight gate commands on every push and pull request
 
 Local verification for Minh's changes before the delivery commits is documented in [checks/minh-pa5/README.md](checks/minh-pa5/README.md). It is not an Actions run or final-tag evidence. The server lint step ran on GitHub for the first time in run `49591320626` (`26aaa78`, 15/12), green. The initial delivery had no commits; the later git am request authorized separate delivery commits. These were prepared after the implementation and local checks, not recorded during those earlier steps.
 
-Output of every gate on the final commit in a fresh copy: [`checks/gates-final.txt`](checks/gates-final.txt). Actions page: [`checks/ci-runs.png`](checks/ci-runs.png).
+Output of every gate on the final commit in a fresh copy: [`checks/gates-final.txt`](checks/gates-final.txt). Actions page: [`checks/ci-runs.png`](checks/ci-runs.png) (27/12, runs #1–#20; red #4 and #5, green again from #6). One run with its three jobs: [`checks/ci-run-jobs.png`](checks/ci-run-jobs.png) (#19, `2685b55`).
 
 ## 4. Rules file timeline
 
