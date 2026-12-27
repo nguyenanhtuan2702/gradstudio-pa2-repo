@@ -32,11 +32,25 @@ export function issuesToFields(issues, root = 'body') {
   return fields
 }
 
+// PostgreSQL cannot store U+0000 in text: without this check such a value ends in a 500.
+export const hasNullCharacter = (value) => typeof value === 'string' && value.includes('\u0000')
+
+// { 'staff.1': message } for every string with a null character. Runs only on data that passed
+// its schema, so the depth is the schema's, not whatever the client nested.
+function nullCharacterFields(value, path = []) {
+  if (hasNullCharacter(value)) return { [path.join('.')]: MESSAGES.nullCharacter }
+  if (value === null || typeof value !== 'object') return {}
+  return Object.assign(
+    {},
+    ...Object.entries(value).map(([key, item]) => nullCharacterFields(item, [...path, key])),
+  )
+}
+
 function check(schema, value, part, valid) {
   const result = schema.safeParse(value)
   if (result.success) {
     valid[part] = result.data
-    return {}
+    return nullCharacterFields(result.data)
   }
   return issuesToFields(result.error.issues, part)
 }

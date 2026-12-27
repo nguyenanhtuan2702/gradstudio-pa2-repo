@@ -13,8 +13,9 @@ import { getById } from '../bookings/repo.js'
 import { config } from '../config.js'
 import { pool } from '../db/pool.js'
 import { withTx } from '../db/tx.js'
-import { badRequest, conflict, forbidden, notFound } from '../http/errors.js'
+import { badRequest, conflict, forbidden, MESSAGES, notFound } from '../http/errors.js'
 import { checkIds } from '../http/ids.js'
+import { hasNullCharacter } from '../http/validate.js'
 import { getUploadedPhoto, insertUploadedPhoto, isAssignedStaff } from './repo.js'
 import { CONTENT_TYPES, detectImageType } from './sniff.js'
 import { kindOfKey, readUpload, removeUpload, saveUpload } from './storage.js'
@@ -50,6 +51,7 @@ function checkUploadBody(req) {
   const rawTitle = req.body?.title
   const title = typeof rawTitle === 'string' ? rawTitle.trim() : ''
   if (title.length > 100) fields.title = TITLE_MESSAGE
+  else if (hasNullCharacter(title)) fields.title = MESSAGES.nullCharacter
   let kind = null
   if (!req.file) fields.file = FILE_MISSING_MESSAGE
   else {

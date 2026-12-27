@@ -32,6 +32,7 @@ export const MESSAGES = Object.freeze({
   tooLarge: 'Dữ liệu gửi lên vượt quá giới hạn.',
   internal: 'Máy chủ gặp lỗi, vui lòng thử lại sau.',
   serverPrice: 'Giá do máy chủ tính.',
+  nullCharacter: 'Nội dung có ký tự không hợp lệ.',
 })
 
 export const badRequest = (message = MESSAGES.validation, fields) =>
