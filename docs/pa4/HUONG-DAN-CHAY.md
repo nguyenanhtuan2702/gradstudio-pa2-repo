@@ -277,7 +277,7 @@ Mở http://localhost:8025 để xem thư (có mã booking, ngày giờ, phòng)
 3. Trên trang VNPay chọn ngân hàng **NCB**, thẻ `9704198526191432198`, tên `NGUYEN VAN A`, ngày phát hành `07/15`, OTP `123456` (kiểm lại trên trang cổng vì có thể đổi).
 4. VNPay chuyển về `http://localhost:4173/thanh-toan/ket-qua?vnp_…`; trang gọi `confirm`, booking thành `Đã đặt lịch`.
 
-Hiện (13/12) nút cọc trên `BookingPage` còn chờ Phúc sửa; thử cổng thật sau khi bản sửa được push.
+Đã trả thật trên sandbox ngày 14/12 và 15/12 (`BACKEND.md` §8, `AI-LOG.md` 2026-12-15 T11).
 
 ### 9.2. Giả lập kết quả trả về (không cần cổng)
 
