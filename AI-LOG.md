@@ -1334,3 +1334,12 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Changed:** `8a48292` `README.md`: bỏ ghi chú "Đang làm (Ngày 1/7)" và chữ "khung" ở dòng tự đánh giá; tiêu đề và phần giới thiệu không còn gọi đây là bản PA#4. Không đổi code, test, contract hay gate.
 - **Checked:** `git show --stat` của `7cf391e` và `61a183d`; các liên kết trong `README.md` đều mở được.
 - **Rejected:** không sửa mục nhật ký cũ, không viết lại lịch sử để tách `7cf391e`.
+
+### 2026-12-28 — Đóng gói lại bản nộp PA#5 — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.6; Docker `node:22-slim` và `postgres:17`.
+- **Request:** Prompt 19 trong `docs/pa5/brief.md`.
+- **Changed:** `checks/gates-final.txt` (commit ngay sau mục này, cũng là commit gắn lại tag `final`; tag cũ ở `fb51507`). Không đổi code, test, contract hay gate.
+- **Checked:** kết quả từng lệnh gate nằm trong `checks/gates-final.txt`.
+- **Giới hạn:** push, dời tag và tạo zip làm sau commit đó nên kết quả không nằm trong mục này.
+- **Rejected:** không có.

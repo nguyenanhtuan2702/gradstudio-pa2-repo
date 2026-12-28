@@ -379,3 +379,17 @@ Bối cảnh: người dùng nhờ kiểm file zip PA#5 theo rubric; trợ lý b
 
 > Sửa hai lỗi
 > Sửa README và thêm đính chính nhật ký, chưa push, chưa đổi tag hay zip
+
+---
+
+## Prompt 19 — Tuấn — Đóng gói lại bản nộp PA#5 (28/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.6.
+
+Yêu cầu nguyên văn (theo thứ tự):
+
+> Đóng gói lại
+
+> 1. Chạy lại gate và cập nhật checks/gates-final.txt.
+> 2. Push và dời tag `final`. Tag này đã có trên GitHub nên phải ghi đè tag cũ.
+> 3. Tạo zip mới. nhớ làm đủ lun nhen
