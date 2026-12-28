@@ -1325,3 +1325,12 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Checked:** đối chiếu ảnh với `gh run list`: 20 run, đỏ #4 và #5, còn lại xanh.
 - **Giới hạn:** ảnh chụp trước lần push cuối, nên run của chính commit nộp không có trong ảnh.
 - **Rejected:** không có.
+
+### 2026-12-28 — Sửa README lỗi thời, đính chính mã commit xóa `TestPaymentPage.jsx` — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.6.
+- **Request:** Prompt 18 trong `docs/pa5/brief.md`.
+- **Đính chính (mục 2026-12-27 "Sửa nốt điểm yếu sau nhận xét PA#3", để nguyên):** file `client/src/pages/TestPaymentPage.jsx` bị xóa trong `7cf391e`, chung commit với bản sửa token của mock, dù message của commit đó không nhắc tới. `61a183d` chỉ sửa `BACKEND.md` và ghi việc xóa vào `docs/pa3/REPOSITORY_CLEANUP_REPORT.md`.
+- **Changed:** `8a48292` `README.md`: bỏ ghi chú "Đang làm (Ngày 1/7)" và chữ "khung" ở dòng tự đánh giá; tiêu đề và phần giới thiệu không còn gọi đây là bản PA#4. Không đổi code, test, contract hay gate.
+- **Checked:** `git show --stat` của `7cf391e` và `61a183d`; các liên kết trong `README.md` đều mở được.
+- **Rejected:** không sửa mục nhật ký cũ, không viết lại lịch sử để tách `7cf391e`.

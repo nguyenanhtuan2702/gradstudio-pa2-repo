@@ -368,3 +368,14 @@ Bối cảnh: người dùng nhờ chấm thử bản PA#4 đã nộp; khi gửi
 Bối cảnh: người dùng gửi ảnh một góp ý rằng `checks/ci-runs.png` dừng ở `cd1073e`, chưa có các run ngày 27/12 với job `contract`. Yêu cầu nguyên văn:
 
 > bo sung anh vo zip dumf toi
+
+---
+
+## Prompt 18 — Tuấn — Sửa README lỗi thời và đính chính một mã commit trong nhật ký (28/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.6.
+
+Bối cảnh: người dùng nhờ kiểm file zip PA#5 theo rubric; trợ lý báo hai lỗi tài liệu. Yêu cầu nguyên văn:
+
+> Sửa hai lỗi
+> Sửa README và thêm đính chính nhật ký, chưa push, chưa đổi tag hay zip
