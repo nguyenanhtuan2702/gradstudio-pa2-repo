@@ -1,10 +1,10 @@
-# GradStudio — PA#4 Back end in Express
+# GradStudio — Đặt lịch chụp ảnh tốt nghiệp
 
 GradStudio là hệ thống đặt lịch chụp ảnh tốt nghiệp: khách hàng tư vấn và đặt lịch, studio xử lý trùng lịch, cọc 30% qua VNPay sandbox, nhân viên nhận việc và tải ảnh xem trước, hệ thống nhắc lịch qua e-mail.
 
-PA#4 thay mock API của PA#3 bằng back end thật: **Node 22 + Express 5 + PostgreSQL 17** trong [`server/`](server/), theo hợp đồng API trong [`docs/api/`](docs/api/). Front end React/Vite của PA#3 trong [`client/`](client/) gọi API bằng đường dẫn tương đối `/api/...`.
+Back end là **Node 22 + Express 5 + PostgreSQL 17** trong [`server/`](server/), theo hợp đồng API trong [`docs/api/`](docs/api/). Front end React/Vite trong [`client/`](client/) gọi API bằng đường dẫn tương đối `/api/...`.
 
-> **Đang làm (Ngày 1/7).** Đã có khung server, seed, đăng nhập/đăng xuất JWT. Các endpoint khác đang được làm theo [`docs/pa4/PhanCongPA4.md`](docs/pa4/PhanCongPA4.md); phần chưa xong ghi ở mục 10 của [`BACKEND.md`](BACKEND.md).
+> **Trạng thái:** các luồng G1–G11 đã chạy trên back end thật. Phần chưa làm ghi ở mục 10 của [`BACKEND.md`](BACKEND.md); cách chạy các gate ở mục 3 của [`HARNESS.md`](HARNESS.md).
 
 ## Chạy nhanh
 
@@ -42,7 +42,7 @@ node tools/contract-check.mjs --only 01-auth.md
 | [`docs/api/`](docs/api/) | Hợp đồng API — nguồn sự thật cho endpoint, ví dụ và mã lỗi. |
 | [`client/`](client/) | Front end React/Vite kế thừa PA#3; `client/dist/` build lại ở cuối PA#4. |
 | [`BACKEND.md`](BACKEND.md) | Hồ sơ nộp PA#4: nhóm, cách chạy, tài khoản demo, dữ liệu, quy tắc R1–R9 và S1–S5, upload, đăng nhập, thanh toán, quyết định, phần chưa làm. |
-| [`SELF_ASSESSMENT_REPORT.md`](SELF_ASSESSMENT_REPORT.md) | Tự đánh giá PA#5 (khung). Bản PA#4: [`docs/pa4/SELF_ASSESSMENT_REPORT.md`](docs/pa4/SELF_ASSESSMENT_REPORT.md). |
+| [`SELF_ASSESSMENT_REPORT.md`](SELF_ASSESSMENT_REPORT.md) | Tự đánh giá PA#5. Bản PA#4: [`docs/pa4/SELF_ASSESSMENT_REPORT.md`](docs/pa4/SELF_ASSESSMENT_REPORT.md). |
 | [`HARNESS.md`](HARNESS.md), [`checks/`](checks/) | Hồ sơ harness PA#5: gate, cách chạy, lịch sử rules file, sự cố, human gates; output gate và ảnh CI. |
 | [`AGENTS.md`](AGENTS.md) | Quy tắc cho trợ lý AI và thành viên (stack, thứ tự làm việc, danh sách "never"). |
 | [`AI-LOG.md`](AI-LOG.md) | Nhật ký AI cả dự án (PA#2, PA#3, `## PA#4`, `## PA#5`). Prompt thật: PA#4 ở [`docs/pa4/brief.md`](docs/pa4/brief.md), PA#5 ở [`docs/pa5/brief.md`](docs/pa5/brief.md). |
