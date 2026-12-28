@@ -890,7 +890,7 @@ Decisions we rely on (codes B1–B9 are the product-owner answers listed in `doc
 
 ## 10. Not done
 
-- No automatic refund through the gateway: a late successful payment (`received_late`), a deposit received after the slot was taken (`Đã nhận cọc, chờ đổi giờ`) and money of a cancelled booking are shown to the Admin and refunded outside the system.
+- No automatic refund through the gateway: a late successful payment (`received_late`) and money of a cancelled booking are shown to the Admin and refunded outside the system. A deposit received after the slot was taken is not refunded: it is kept (`Đã nhận cọc, chờ đổi giờ`) until the Admin moves the booking to a free time, which turns it `Đã đặt lịch` (§9, B1.8).
 - A reminder whose e-mail failed (`Gửi lỗi`) is not retried and has no resend button.
 - After a booking is created its package, headcount, staff and extras cannot be changed (only times, room, cancellation and the file link); costume clashes are not checked.
 - The success paths of R4 and R8 can only be produced by VNPay's signature: §5.1 shows them by their refusals, the tests cover them with results signed by the test helper (`server/test/helpers/vnpay.js`), and §8 lists the real sandbox runs.
