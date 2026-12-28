@@ -1,8 +1,8 @@
 Output of every gate command in HARNESS.md section 3.
 
 Date      2026-12-28
-Commit    c67fa6a, fresh git clone, npm ci --ignore-scripts in server/ and client/
-Final     the tag "final" adds only this file: git diff --stat c67fa6a final
+Commit    589a000, fresh git clone, npm ci --ignore-scripts in server/ and client/
+Final     the tag "final" adds only this file: git diff --stat 589a000 final
 Machine   node:22-slim containers, postgres:17, one empty database per group
 Note      the output is pasted as printed; only trailing spaces are removed
 
@@ -26,7 +26,7 @@ $ (cd server && npm run lint)
 > oxlint --deny-warnings src test
 
 Found 0 warnings and 0 errors.
-Finished in 149ms on 78 files with 96 rules using 12 threads.
+Finished in 125ms on 78 files with 96 rules using 12 threads.
 [exit code: 0]
 
 $ (cd server && npm test)
@@ -40,439 +40,439 @@ TAP version 13
 # Subtest: ADMIN superadmin lists only Admin accounts, without any password data
 ok 1 - ADMIN superadmin lists only Admin accounts, without any password data
   ---
-  duration_ms: 2064.157735
+  duration_ms: 1686.241892
   type: 'test'
   ...
 # Subtest: ADMIN superadmin creates an Admin who can sign in at once; ids are u-admin-2, u-admin-3
 ok 2 - ADMIN superadmin creates an Admin who can sign in at once; ids are u-admin-2, u-admin-3
   ---
-  duration_ms: 128.426711
+  duration_ms: 115.986507
   type: 'test'
   ...
 # Subtest: ADMIN creating an Admin refuses a role field and bad fields, and stores nothing
 ok 3 - ADMIN creating an Admin refuses a role field and bad fields, and stores nothing
   ---
-  duration_ms: 93.067153
+  duration_ms: 104.509761
   type: 'test'
   ...
 # Subtest: ADMIN an e-mail or a name already in use gives 409 and creates nothing
 ok 4 - ADMIN an e-mail or a name already in use gives 409 and creates nothing
   ---
-  duration_ms: 81.352599
+  duration_ms: 68.814954
   type: 'test'
   ...
 # Subtest: ADMIN settings show weekday and weekend hours; PUT without weekend fields keeps them
 ok 5 - ADMIN settings show weekday and weekend hours; PUT without weekend fields keeps them
   ---
-  duration_ms: 62.167027
+  duration_ms: 64.21874
   type: 'test'
   ...
 # Subtest: ADMIN bad settings give 400 with one message per field and change nothing
 ok 6 - ADMIN bad settings give 400 with one message per field and change nothing
   ---
-  duration_ms: 132.372206
+  duration_ms: 156.619998
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: APP unknown route answers 404 in the error shape without X-Powered-By
 ok 7 - APP unknown route answers 404 in the error shape without X-Powered-By
   ---
-  duration_ms: 733.986502
+  duration_ms: 954.481985
   type: 'test'
   ...
 # Subtest: APP broken JSON answers 400 and a body over 100 KB answers 413
 ok 8 - APP broken JSON answers 400 and a body over 100 KB answers 413
   ---
-  duration_ms: 49.722259
+  duration_ms: 56.16406
   type: 'test'
   ...
 # Subtest: APP every protected prefix answers 401 without a token
 ok 9 - APP every protected prefix answers 401 without a token
   ---
-  duration_ms: 91.090084
+  duration_ms: 50.852117
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: APP a null character in a text field answers 400 with a message for that field, not 500
 ok 10 - APP a null character in a text field answers 400 with a message for that field, not 500
   ---
-  duration_ms: 1745.424073
+  duration_ms: 1342.162388
   type: 'test'
   ...
 # Subtest: APP a null character in an upload title answers 400 for the title, not 500
 ok 11 - APP a null character in an upload title answers 400 for the title, not 500
   ---
-  duration_ms: 81.731247
+  duration_ms: 52.169095
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: AUTH login answers a HS256 JWT with sub, role, jti and exp at most 24 hours ahead
 ok 12 - AUTH login answers a HS256 JWT with sub, role, jti and exp at most 24 hours ahead
   ---
-  duration_ms: 1254.743487
+  duration_ms: 842.197425
   type: 'test'
   ...
 # Subtest: AUTH a wrong password and an unknown e-mail get the same 401 answer
 ok 13 - AUTH a wrong password and an unknown e-mail get the same 401 answer
   ---
-  duration_ms: 66.216446
+  duration_ms: 56.406534
   type: 'test'
   ...
 # Subtest: AUTH login fields must be strings and unknown fields such as role are refused
 ok 14 - AUTH login fields must be strings and unknown fields such as role are refused
   ---
-  duration_ms: 87.235735
+  duration_ms: 57.255614
   type: 'test'
   ...
 # Subtest: AUTH every protected prefix answers 401 to a missing, foreign, alg:none, expired or edited token
 ok 15 - AUTH every protected prefix answers 401 to a missing, foreign, alg:none, expired or edited token
   ---
-  duration_ms: 253.651969
+  duration_ms: 159.334478
   type: 'test'
   ...
 # Subtest: AUTH logout revokes that token on every protected endpoint, a new sign-in works
 ok 16 - AUTH logout revokes that token on every protected endpoint, a new sign-in works
   ---
-  duration_ms: 248.59697
+  duration_ms: 119.675489
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: AUTH every Superadmin endpoint answers 403 to customers, Admins and staff, and works for superadmin
 ok 17 - AUTH every Superadmin endpoint answers 403 to customers, Admins and staff, and works for superadmin
   ---
-  duration_ms: 1657.733961
+  duration_ms: 1767.702697
   type: 'test'
   ...
 # Subtest: AUTH the role is never taken from the query, a header or the body
 ok 18 - AUTH the role is never taken from the query, a header or the body
   ---
-  duration_ms: 32.418585
+  duration_ms: 29.467221
   type: 'test'
   ...
 # Subtest: AUTH a 403 comes before validation: a forbidden caller learns nothing about the body
 ok 19 - AUTH a 403 comes before validation: a forbidden caller learns nothing about the body
   ---
-  duration_ms: 27.706616
+  duration_ms: 17.626343
   type: 'test'
   ...
 # Subtest: AUTH a token stops working when its account changes role or is locked
 ok 20 - AUTH a token stops working when its account changes role or is locked
   ---
-  duration_ms: 150.843254
+  duration_ms: 116.215347
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: CAT GET /api/catalogue is public and lists the six seeded packages in contract order
 ok 21 - CAT GET /api/catalogue is public and lists the six seeded packages in contract order
   ---
-  duration_ms: 1093.244642
+  duration_ms: 1312.355438
   type: 'test'
   ...
 # Subtest: CAT the catalogue is read from the database, not from a list in the code
 ok 22 - CAT the catalogue is read from the database, not from a list in the code
   ---
-  duration_ms: 47.192481
+  duration_ms: 41.70914
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: G8 GET /api/staff/jobs returns only caller jobs with bookingStatus, locked and lockReason
 ok 23 - G8 GET /api/staff/jobs returns only caller jobs with bookingStatus, locked and lockReason
   ---
-  duration_ms: 1312.722298
+  duration_ms: 1294.56611
   type: 'test'
   ...
 # Subtest: G8 PATCH /api/staff/jobs/:id transitions in any order among 3 closed statuses and rejects bad status
 ok 24 - G8 PATCH /api/staff/jobs/:id transitions in any order among 3 closed statuses and rejects bad status
   ---
-  duration_ms: 447.129424
+  duration_ms: 409.755327
   type: 'test'
   ...
 # Subtest: G8 job locks enforce cancelled, completed, paid 70%, pending 70%, edit before 70% and finalFileLink
 ok 25 - G8 job locks enforce cancelled, completed, paid 70%, pending 70%, edit before 70% and finalFileLink
   ---
-  duration_ms: 509.622297
+  duration_ms: 549.948571
   type: 'test'
   ...
 # Subtest: S4 staff cannot update another staff member's job and non-staff roles get 403
 ok 26 - S4 staff cannot update another staff member's job and non-staff roles get 403
   ---
-  duration_ms: 374.363009
+  duration_ms: 457.791115
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R1 Mai at 09:00 names the busy range and suggests 13:00 makeup then 14:00 shoot
 ok 27 - R1 Mai at 09:00 names the busy range and suggests 13:00 makeup then 14:00 shoot
   ---
-  duration_ms: 1222.895015
+  duration_ms: 1411.995435
   type: 'test'
   ...
 # Subtest: R1 only booked and completed bookings block people and room; touching ranges are free
 ok 28 - R1 only booked and completed bookings block people and room; touching ranges are free
   ---
-  duration_ms: 590.545622
+  duration_ms: 742.405289
   type: 'test'
   ...
 # Subtest: R1 staff conflicts include their other timed role; room is free during makeup only
 ok 29 - R1 staff conflicts include their other timed role; room is free during makeup only
   ---
-  duration_ms: 359.957314
+  duration_ms: 405.930093
   type: 'test'
   ...
 # Subtest: R1 weekend opening differs from weekday and a booking without makeup ignores Mai
 ok 30 - R1 weekend opening differs from weekday and a booking without makeup ignores Mai
   ---
-  duration_ms: 382.209936
+  duration_ms: 410.992489
   type: 'test'
   ...
 # Subtest: R1 suggestions honor the package duration and never invent staff or rooms
 ok 31 - R1 suggestions honor the package duration and never invent staff or rooms
   ---
-  duration_ms: 483.389327
+  duration_ms: 386.101701
   type: 'test'
   ...
 # Subtest: R1 deposit recheck does not apply opening hours changed after the booking was agreed
 ok 32 - R1 deposit recheck does not apply opening hours changed after the booking was agreed
   ---
-  duration_ms: 636.160004
+  duration_ms: 407.449335
   type: 'test'
   ...
 # Subtest: S1 S4 clash check validates resources and input and only allows Admin
 ok 33 - S1 S4 clash check validates resources and input and only allows Admin
   ---
-  duration_ms: 420.921548
+  duration_ms: 533.676864
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R2 chat and booking creation on one agreed conversation both commit without deadlock
 ok 34 - R2 chat and booking creation on one agreed conversation both commit without deadlock
   ---
-  duration_ms: 1327.994053
+  duration_ms: 1478.329838
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R2 create requires agreement and creates GS-1024 once with server money and no jobs/reminders/photos
 ok 35 - R2 create requires agreement and creates GS-1024 once with server money and no jobs/reminders/photos
   ---
-  duration_ms: 1415.874049
+  duration_ms: 1926.941779
   type: 'test'
   ...
 # Subtest: R2 concurrent creates from one agreed proposal produce one booking and a 409
 ok 36 - R2 concurrent creates from one agreed proposal produce one booking and a 409
   ---
-  duration_ms: 361.150929
+  duration_ms: 431.429069
   type: 'test'
   ...
 # Subtest: R2 replacing pending or agreed proposals preserves superseded history and rejects old replies
 ok 37 - R2 replacing pending or agreed proposals preserves superseded history and rejects old replies
   ---
-  duration_ms: 484.611899
+  duration_ms: 457.455441
   type: 'test'
   ...
 # Subtest: R2 routing current prioritizes an open conversation; pinned chat and new requests respect booking links
 ok 38 - R2 routing current prioritizes an open conversation; pinned chat and new requests respect booking links
   ---
-  duration_ms: 490.24408
+  duration_ms: 539.375723
   type: 'test'
   ...
 # Subtest: R2 current chat falls back to the latest booked conversation and parallel first chats create one open thread
 ok 39 - R2 current chat falls back to the latest booked conversation and parallel first chats create one open thread
   ---
-  duration_ms: 383.639589
+  duration_ms: 386.782681
   type: 'test'
   ...
 # Subtest: R2 booking request refuses busy staff without writing and ignores opening hours for wishes
 ok 40 - R2 booking request refuses busy staff without writing and ignores opening hours for wishes
   ---
-  duration_ms: 329.351672
+  duration_ms: 349.470816
   type: 'test'
   ...
 # Subtest: R2 changed request supersedes agreement but costume-only additions preserve it
 ok 41 - R2 changed request supersedes agreement but costume-only additions preserve it
   ---
-  duration_ms: 399.148561
+  duration_ms: 464.751173
   type: 'test'
   ...
 # Subtest: R3 per-person booking computes totals from headcount, has no makeup and snapshots its unit price
 ok 42 - R3 per-person booking computes totals from headcount, has no makeup and snapshots its unit price
   ---
-  duration_ms: 486.733386
+  duration_ms: 455.76849
   type: 'test'
   ...
 # Subtest: R3 booking refuses client money, mismatched schedule/customer/duration/staff and preserves fixed pricing
 ok 43 - R3 booking refuses client money, mismatched schedule/customer/duration/staff and preserves fixed pricing
   ---
-  duration_ms: 510.545396
+  duration_ms: 356.468015
   type: 'test'
   ...
 # Subtest: S1 S4 lists whitelist filters/sort and enforce ownership before body validation
 ok 44 - S1 S4 lists whitelist filters/sort and enforce ownership before body validation
   ---
-  duration_ms: 586.960969
+  duration_ms: 474.802342
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R2 current display order follows latest messages even after a proposal updates an older thread
 ok 45 - R2 current display order follows latest messages even after a proposal updates an older thread
   ---
-  duration_ms: 1709.616649
+  duration_ms: 1247.937392
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R2 repeating an old wish after agreeing a different proposal invalidates that agreement
 ok 46 - R2 repeating an old wish after agreeing a different proposal invalidates that agreement
   ---
-  duration_ms: 1321.490457
+  duration_ms: 1732.316712
   type: 'test'
   ...
 # Subtest: R2 selecting a package for a legacy agreement requires a fresh proposal
 ok 47 - R2 selecting a package for a legacy agreement requires a fresh proposal
   ---
-  duration_ms: 361.215461
+  duration_ms: 305.10054
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R4 successful deposit on makeup booking (GS-1024) holds slot, creates 3 jobs and 13:00 reminder
 ok 48 - R4 successful deposit on makeup booking (GS-1024) holds slot, creates 3 jobs and 13:00 reminder
   ---
-  duration_ms: 1050.941557
+  duration_ms: 892.437551
   type: 'test'
   ...
 # Subtest: R4 successful deposit on non-makeup booking creates photo and edit jobs only
 ok 49 - R4 successful deposit on non-makeup booking creates photo and edit jobs only
   ---
-  duration_ms: 348.976175
+  duration_ms: 315.969821
   type: 'test'
   ...
 # Subtest: R4 deposit confirmed after slot was taken keeps booking awaiting deposit and records deposit received
 ok 50 - R4 deposit confirmed after slot was taken keeps booking awaiting deposit and records deposit received
   ---
-  duration_ms: 329.569818
+  duration_ms: 325.496937
   type: 'test'
   ...
 # Subtest: R4 failed deposit creates no jobs and no reminders
 ok 51 - R4 failed deposit creates no jobs and no reminders
   ---
-  duration_ms: 322.016185
+  duration_ms: 278.452077
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R5 PUT /api/bookings/:id/selection validates non-empty, unique, in-booking photos and maxEditedPhotos limit
 ok 52 - R5 PUT /api/bookings/:id/selection validates non-empty, unique, in-booking photos and maxEditedPhotos limit
   ---
-  duration_ms: 1290.363315
+  duration_ms: 1117.111976
   type: 'test'
   ...
 # Subtest: R5 selection is locked after full payment, cancelled, completed or before deposit
 ok 53 - R5 selection is locked after full payment, cancelled, completed or before deposit
   ---
-  duration_ms: 455.732511
+  duration_ms: 287.291388
   type: 'test'
   ...
 # Subtest: R6 remaining payment requires completed shoot job, saved photo selection, refuses money/scenario fields and prevents parallel sessions
 ok 54 - R6 remaining payment requires completed shoot job, saved photo selection, refuses money/scenario fields and prevents parallel sessions
   ---
-  duration_ms: 468.549439
+  duration_ms: 361.17551
   type: 'test'
   ...
 # Subtest: R6 remaining payment accepts optional selectedPhotoIds and confirmed 70% locks selection, zeroes remaining and unlocks edit job
 ok 55 - R6 remaining payment accepts optional selectedPhotoIds and confirmed 70% locks selection, zeroes remaining and unlocks edit job
   ---
-  duration_ms: 403.480959
+  duration_ms: 334.12534
   type: 'test'
   ...
 # Subtest: S4 another customer cannot save selection or start remaining payment on someone else's booking
 ok 56 - S4 another customer cannot save selection or start remaining payment on someone else's booking
   ---
-  duration_ms: 327.41617
+  duration_ms: 261.297957
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R6 verified remaining payment persists zero due and replay keeps it zero
 ok 57 - R6 verified remaining payment persists zero due and replay keeps it zero
   ---
-  duration_ms: 884.599704
+  duration_ms: 963.110309
   type: 'test'
   ...
 # Subtest: R6 partial state updates preserve amounts and cancellation leaves conversation open
 ok 58 - R6 partial state updates preserve amounts and cancellation leaves conversation open
   ---
-  duration_ms: 240.264236
+  duration_ms: 233.518687
   type: 'test'
   ...
 # Subtest: R6 completing booking completes only its linked conversation and can be repeated
 ok 59 - R6 completing booking completes only its linked conversation and can be repeated
   ---
-  duration_ms: 327.569168
+  duration_ms: 228.186919
   type: 'test'
   ...
 # Subtest: R6 completion rolls back booking and conversation together when the transaction fails
 ok 60 - R6 completion rolls back booking and conversation together when the transaction fails
   ---
-  duration_ms: 325.589297
+  duration_ms: 282.52093
   type: 'test'
   ...
 # Subtest: R8 payment list stays an array and owner view resumes the active signed session
 ok 61 - R8 payment list stays an array and owner view resumes the active signed session
   ---
-  duration_ms: 457.983434
+  duration_ms: 345.426583
   type: 'test'
   ...
 # Subtest: R4 received deposit awaiting reschedule has a notice until the slot is resolved
 ok 62 - R4 received deposit awaiting reschedule has a notice until the slot is resolved
   ---
-  duration_ms: 370.230553
+  duration_ms: 345.686597
   type: 'test'
   ...
 # Subtest: S4 only the booking owner gets a pending gateway URL and only Admin gets late receipts
 ok 63 - S4 only the booking owner gets a pending gateway URL and only Admin gets late receipts
   ---
-  duration_ms: 360.384409
+  duration_ms: 348.331574
   type: 'test'
   ...
 # Subtest: R8 late successful receipt is visible to Admin and does not count as a deposit
 ok 64 - R8 late successful receipt is visible to Admin and does not count as a deposit
   ---
-  duration_ms: 352.496672
+  duration_ms: 380.436447
   type: 'test'
   ...
 # Subtest: R8 reading a booking expires an abandoned pending session without changing money
 ok 65 - R8 reading a booking expires an abandoned pending session without changing money
   ---
-  duration_ms: 241.714661
+  duration_ms: 396.743077
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R6 HTTP receive completes the paid booking and only its linked conversation; replay is refused
 ok 66 - R6 HTTP receive completes the paid booking and only its linked conversation; replay is refused
   ---
-  duration_ms: 1213.308948
+  duration_ms: 1212.900447
   type: 'test'
   ...
 # Subtest: R6 HTTP receive refuses missing payment, link or booked state without changing either state
 ok 67 - R6 HTTP receive refuses missing payment, link or booked state without changing either state
   ---
-  duration_ms: 477.173161
+  duration_ms: 339.256002
   type: 'test'
   ...
 # Subtest: S4 HTTP receive requires the booking customer and refuses missing bookings
 ok 68 - S4 HTTP receive requires the booking customer and refuses missing bookings
   ---
-  duration_ms: 391.957135
+  duration_ms: 453.383973
   type: 'test'
   ...
 # Subtest: R6 HTTP receive validates body, path and query before completing the booking
 ok 69 - R6 HTTP receive validates body, path and query before completing the booking
   ---
-  duration_ms: 304.821778
+  duration_ms: 413.621023
   type: 'test'
   ...
 # Subtest: R6 concurrent HTTP receipts allow one success and persist matching completed states
 ok 70 - R6 concurrent HTTP receipts allow one success and persist matching completed states
   ---
-  duration_ms: 302.762562
+  duration_ms: 317.989487
   type: 'test'
   ...
-# [2026-12-28T04:55:18.712Z] POST /api/bookings/GS-1002/receive error: Simulated conversation write failure
+# [2026-12-28T08:32:00.451Z] POST /api/bookings/GS-1002/receive error: Simulated conversation write failure
 #     at /w/server/node_modules/pg/lib/client.js:694:17
 #     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
 #     at async setState (file:///w/server/src/bookings/repo.js:27:5)
@@ -500,268 +500,268 @@ ok 70 - R6 concurrent HTTP receipts allow one success and persist matching compl
 # Subtest: R6 HTTP receive rolls back the booking when the linked conversation update fails
 ok 71 - R6 HTTP receive rolls back the booking when the linked conversation update fails
   ---
-  duration_ms: 394.068905
+  duration_ms: 351.519053
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R7 reschedule rechecks clashes and moves jobs/reminders without changing money
 ok 72 - R7 reschedule rechecks clashes and moves jobs/reminders without changing money
   ---
-  duration_ms: 651.669721
+  duration_ms: 795.541858
   type: 'test'
   ...
 # Subtest: R7 cancellation releases people and room but preserves jobs, received money and conversation state
 ok 73 - R7 cancellation releases people and room but preserves jobs, received money and conversation state
   ---
-  duration_ms: 449.571748
+  duration_ms: 264.485921
   type: 'test'
   ...
 # Subtest: R7 an active pending payment blocks actual changes/cancel until expiry
 ok 74 - R7 an active pending payment blocks actual changes/cancel until expiry
   ---
-  duration_ms: 247.750683
+  duration_ms: 321.750302
   type: 'test'
   ...
 # Subtest: R7 no-op fields bypass job/pending/opening locks and do not create reminders
 ok 75 - R7 no-op fields bypass job/pending/opening locks and do not create reminders
   ---
-  duration_ms: 231.426147
+  duration_ms: 182.626024
   type: 'test'
   ...
 # Subtest: R7 received deposit awaiting reschedule becomes booked without another payment
 ok 76 - R7 received deposit awaiting reschedule becomes booked without another payment
   ---
-  duration_ms: 239.755377
+  duration_ms: 276.330996
   type: 'test'
   ...
 # Subtest: R7 sent reminders are preserved and a new reminder follows an actual reschedule
 ok 77 - R7 sent reminders are preserved and a new reminder follows an actual reschedule
   ---
-  duration_ms: 297.053261
+  duration_ms: 243.056755
   type: 'test'
   ...
 # Subtest: R6 R7 final link requires full payment and completed editing; customer receipt completes the linked conversation
 ok 78 - R6 R7 final link requires full payment and completed editing; customer receipt completes the linked conversation
   ---
-  duration_ms: 334.399248
+  duration_ms: 260.235585
   type: 'test'
   ...
 # Subtest: S1 S4 PATCH refuses status jumps, invalid fields and unauthorized callers before writing
 ok 79 - S1 S4 PATCH refuses status jumps, invalid fields and unauthorized callers before writing
   ---
-  duration_ms: 119.010006
+  duration_ms: 426.829533
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R3 deposit payment computes vnp_Amount on the server and refuses money or scenario fields
 ok 80 - R3 deposit payment computes vnp_Amount on the server and refuses money or scenario fields
   ---
-  duration_ms: 308.124654
+  duration_ms: 637.650929
   type: 'test'
   ...
 # Subtest: R8 confirm rejects missing, forged, wrong TmnCode and wrong amount signatures without changing state
 ok 81 - R8 confirm rejects missing, forged, wrong TmnCode and wrong amount signatures without changing state
   ---
-  duration_ms: 111.904882
+  duration_ms: 131.807533
   type: 'test'
   ...
 # Subtest: R8 confirm is idempotent when the same signed callback arrives twice
 ok 82 - R8 confirm is idempotent when the same signed callback arrives twice
   ---
-  duration_ms: 147.379903
+  duration_ms: 231.664864
   type: 'test'
   ...
 # Subtest: R8 failed or cancelled gateway result marks payment failed, leaves booking unchanged and allows retry
 ok 83 - R8 failed or cancelled gateway result marks payment failed, leaves booking unchanged and allows retry
   ---
-  duration_ms: 147.498752
+  duration_ms: 240.394757
   type: 'test'
   ...
 # Subtest: R8 expired payment confirmed after deadline records received_late and leaves booking unchanged
 ok 84 - R8 expired payment confirmed after deadline records received_late and leaves booking unchanged
   ---
-  duration_ms: 170.915198
+  duration_ms: 357.029518
   type: 'test'
   ...
 # Subtest: R8 parallel deposit starts on the same booking allow only one pending payment
 ok 85 - R8 parallel deposit starts on the same booking allow only one pending payment
   ---
-  duration_ms: 191.453217
+  duration_ms: 142.218608
   type: 'test'
   ...
 # Subtest: S4 another customer cannot start or confirm payment on someone else's booking
 ok 86 - S4 another customer cannot start or confirm payment on someone else's booking
   ---
-  duration_ms: 155.607325
+  duration_ms: 265.644224
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: R9 runDueReminders sends due email with booking code, date, time and room and does not resend on repeat
 ok 87 - R9 runDueReminders sends due email with booking code, date, time and room and does not resend on repeat
   ---
-  duration_ms: 308.821153
+  duration_ms: 918.364315
   type: 'test'
   ...
 # Subtest: R9 future reminder scheduled after APP_NOW is not sent yet
 ok 88 - R9 future reminder scheduled after APP_NOW is not sent yet
   ---
-  duration_ms: 152.598274
+  duration_ms: 108.86261
   type: 'test'
   ...
 # Subtest: R9 cancelled booking reminder is never sent
 ok 89 - R9 cancelled booking reminder is never sent
   ---
-  duration_ms: 180.082793
+  duration_ms: 138.788788
   type: 'test'
   ...
 # Subtest: R9 rebuildFor supersedes unsent reminder and sends an additional email when an earlier reminder was already sent
 ok 90 - R9 rebuildFor supersedes unsent reminder and sends an additional email when an earlier reminder was already sent
   ---
-  duration_ms: 172.443322
+  duration_ms: 244.917531
   type: 'test'
   ...
 # Subtest: R9 SMTP failure marks reminder as Gửi lỗi without retrying and keeps it visible in account
 ok 91 - R9 SMTP failure marks reminder as Gửi lỗi without retrying and keeps it visible in account
   ---
-  duration_ms: 249.021732
+  duration_ms: 206.022057
   type: 'test'
   ...
 # Subtest: R9 CLI npm run reminders executes one pass against SMTP and exits 0
 ok 92 - R9 CLI npm run reminders executes one pass against SMTP and exits 0
   ---
-  duration_ms: 324.815362
+  duration_ms: 650.823481
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: S1 login treats SQL text as a plain value: no sign-in, no 500, users table intact
 ok 93 - S1 login treats SQL text as a plain value: no sign-in, no 500, users table intact
   ---
-  duration_ms: 828.793036
+  duration_ms: 400.836892
   type: 'test'
   ...
 # Subtest: S1 every path id refuses quotes, spaces and SQL text with 400 before any query
 ok 94 - S1 every path id refuses quotes, spaces and SQL text with 400 before any query
   ---
-  duration_ms: 771.928647
+  duration_ms: 287.470614
   type: 'test'
   ...
 # Subtest: S1 ?status= and ?sort= accept only listed values: SQL text gives 400, never 500 or extra rows
 ok 95 - S1 ?status= and ?sort= accept only listed values: SQL text gives 400, never 500 or extra rows
   ---
-  duration_ms: 474.337888
+  duration_ms: 381.730876
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: S2 the server starts with JWT_SECRET and stops with a message without it
 ok 96 - S2 the server starts with JWT_SECRET and stops with a message without it
   ---
-  duration_ms: 638.453371
+  duration_ms: 348.926949
   type: 'test'
   ...
 # Subtest: S2 only src/config.js reads process.env and no secret has a fallback in code
 ok 97 - S2 only src/config.js reads process.env and no secret has a fallback in code
   ---
-  duration_ms: 11.87528
+  duration_ms: 2.84941
   type: 'test'
   ...
 # Subtest: S2 .env.example lists every variable the server reads, secrets left empty
 ok 98 - S2 .env.example lists every variable the server reads, secrets left empty
   ---
-  duration_ms: 1.73595
+  duration_ms: 0.481351
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: S3 with CORS_ORIGIN empty no origin ever gets a CORS header
 ok 99 - S3 with CORS_ORIGIN empty no origin ever gets a CORS header
   ---
-  duration_ms: 388.433825
+  duration_ms: 279.863451
   type: 'test'
   ...
 # Subtest: S3 the server refuses to start with CORS_ORIGIN="*"
 ok 100 - S3 the server refuses to start with CORS_ORIGIN="*"
   ---
-  duration_ms: 155.562367
+  duration_ms: 40.386686
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: S3 a request from http://attacker.example gets no CORS header, even with a valid token
 ok 101 - S3 a request from http://attacker.example gets no CORS header, even with a valid token
   ---
-  duration_ms: 740.52186
+  duration_ms: 949.990023
   type: 'test'
   ...
 # Subtest: S3 the configured origin is echoed exactly, never "*", with Vary: Origin
 ok 102 - S3 the configured origin is echoed exactly, never "*", with Vary: Origin
   ---
-  duration_ms: 5.592553
+  duration_ms: 11.483794
   type: 'test'
   ...
 # Subtest: S3 a preflight is answered only for the configured origin
 ok 103 - S3 a preflight is answered only for the configured origin
   ---
-  duration_ms: 3.466008
+  duration_ms: 7.430751
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: S5 assigned staff uploads a JPEG and a PNG: server-made names, served back as images
 ok 104 - S5 assigned staff uploads a JPEG and a PNG: server-made names, served back as images
   ---
-  duration_ms: 669.525015
+  duration_ms: 819.445067
   type: 'test'
   ...
 # Subtest: S5 the type comes from the first bytes: HTML named photo.jpg is refused and nothing is stored
 ok 105 - S5 the type comes from the first bytes: HTML named photo.jpg is refused and nothing is stored
   ---
-  duration_ms: 123.300548
+  duration_ms: 120.663112
   type: 'test'
   ...
 # Subtest: S5 one byte over MAX_UPLOAD_BYTES answers 413 and stores nothing; exactly the limit is accepted
 ok 106 - S5 one byte over MAX_UPLOAD_BYTES answers 413 and stores nothing; exactly the limit is accepted
   ---
-  duration_ms: 344.777148
+  duration_ms: 422.71275
   type: 'test'
   ...
 # Subtest: S5 a file name like ../../index.js never becomes a path
 ok 107 - S5 a file name like ../../index.js never becomes a path
   ---
-  duration_ms: 48.861882
+  duration_ms: 21.698099
   type: 'test'
   ...
 # Subtest: S5 only Staff with a job on an open booking may upload
 ok 108 - S5 only Staff with a job on an open booking may upload
   ---
-  duration_ms: 162.452704
+  duration_ms: 128.414716
   type: 'test'
   ...
 # Subtest: S5 an uploaded file opens only for the owner, Admins and assigned Staff, always with a token
 ok 109 - S5 an uploaded file opens only for the owner, Admins and assigned Staff, always with a token
   ---
-  duration_ms: 120.807279
+  duration_ms: 149.167904
   type: 'test'
   ...
 # .env not found. Continuing without it.
 # Subtest: SEED gives the same state on an empty and on a seeded database
 ok 110 - SEED gives the same state on an empty and on a seeded database
   ---
-  duration_ms: 411.414968
+  duration_ms: 863.897159
   type: 'test'
   ...
 # Subtest: SEED creates the 7 demo accounts with hashed passwords only
 ok 111 - SEED creates the 7 demo accounts with hashed passwords only
   ---
-  duration_ms: 86.93559
+  duration_ms: 207.690072
   type: 'test'
   ...
 # Subtest: SEED tells the brief story: conv-linh pending, Mai busy, GS-1024 not created yet
 ok 112 - SEED tells the brief story: conv-linh pending, Mai busy, GS-1024 not created yet
   ---
-  duration_ms: 76.928017
+  duration_ms: 145.805559
   type: 'test'
   ...
 # Subtest: SEED customer2 bookings GS-1001, GS-1002, GS-1003 carry the late-flow states
 ok 113 - SEED customer2 bookings GS-1001, GS-1002, GS-1003 carry the late-flow states
   ---
-  duration_ms: 73.754243
+  duration_ms: 200.059536
   type: 'test'
   ...
 1..113
@@ -772,7 +772,7 @@ ok 113 - SEED customer2 bookings GS-1001, GS-1002, GS-1003 carry the late-flow s
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 55692.389741
+# duration_ms 56305.407975
 [exit code: 0]
 
 ==============================================================================
@@ -794,7 +794,7 @@ $ (cd client && npm run lint)
 > oxlint --deny-warnings
 
 Found 0 warnings and 0 errors.
-Finished in 281ms on 48 files with 104 rules using 12 threads.
+Finished in 297ms on 48 files with 104 rules using 12 threads.
 [exit code: 0]
 
 $ (cd client && npm run build)
@@ -811,7 +811,7 @@ dist/index.html                   0.55 kB │ gzip:   0.36 kB
 dist/assets/index-CXimVuVC.css   32.75 kB │ gzip:   5.97 kB
 dist/assets/index-CXLkzd3f.js   374.58 kB │ gzip: 110.65 kB
 
-✓ built in 538ms
+✓ built in 762ms
 [exit code: 0]
 
 $ (cd client && npm run test:pa4)
@@ -823,55 +823,55 @@ TAP version 13
 # Subtest: G10 the Admin booking card says "Không có" for a booking without make-up
 ok 1 - G10 the Admin booking card says "Không có" for a booking without make-up
   ---
-  duration_ms: 2983.355813
+  duration_ms: 3199.510202
   type: 'test'
   ...
 # Subtest: R2 R3 changing a proposal package synchronizes the booking form through agreement and creation
 ok 2 - R2 R3 changing a proposal package synchronizes the booking form through agreement and creation
   ---
-  duration_ms: 2715.909239
+  duration_ms: 2976.116999
   type: 'test'
   ...
 # Subtest: R2 R3 refreshing a changed headcount synchronizes without a new proposal and keeps edits on unchanged refresh
 ok 3 - R2 R3 refreshing a changed headcount synchronizes without a new proposal and keeps edits on unchanged refresh
   ---
-  duration_ms: 866.775665
+  duration_ms: 835.251839
   type: 'test'
   ...
 # Subtest: R2 current chat stays on the displayed thread when another thread receives a newer message
 ok 4 - R2 current chat stays on the displayed thread when another thread receives a newer message
   ---
-  duration_ms: 2779.657861
+  duration_ms: 2733.122077
   type: 'test'
   ...
 # Subtest: R2 current request stays on the displayed unbooked thread after another thread becomes newer
 ok 5 - R2 current request stays on the displayed unbooked thread after another thread becomes newer
   ---
-  duration_ms: 872.440843
+  duration_ms: 689.771968
   type: 'test'
   ...
 # Subtest: CAT the service cards show the name, text and picture the API sends, not a list in the page
 ok 6 - CAT the service cards show the name, text and picture the API sends, not a list in the page
   ---
-  duration_ms: 1925.549016
+  duration_ms: 1636.455696
   type: 'test'
   ...
 # Subtest: R2 superseded notices show each old shoot date and time instead of internal proposal IDs
 ok 7 - R2 superseded notices show each old shoot date and time instead of internal proposal IDs
   ---
-  duration_ms: 1974.442659
+  duration_ms: 2034.153536
   type: 'test'
   ...
 # Subtest: R2 old proposals still refuse replies while the latest pending proposal can be agreed from the UI
 ok 8 - R2 old proposals still refuse replies while the latest pending proposal can be agreed from the UI
   ---
-  duration_ms: 696.311515
+  duration_ms: 962.488906
   type: 'test'
   ...
 # Subtest: R2 superseded notices handle missing date or shoot in an isolated read-only response fixture
 ok 9 - R2 superseded notices handle missing date or shoot in an isolated read-only response fixture
   ---
-  duration_ms: 548.445074
+  duration_ms: 423.304598
   type: 'test'
   ...
 1..9
@@ -882,7 +882,7 @@ ok 9 - R2 superseded notices handle missing date or shoot in an isolated read-on
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 25057.561714
+# duration_ms 25288.274053
 [exit code: 0]
 
 ==============================================================================
