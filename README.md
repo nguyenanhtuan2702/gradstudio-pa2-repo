@@ -40,7 +40,7 @@ node tools/contract-check.mjs --only 01-auth.md
 |---|---|
 | [`server/`](server/) | Back end PA#4: `package.json`, `package-lock.json`, `.env.example`, `src/` (module theo phần việc), `test/` (`node:test`). |
 | [`docs/api/`](docs/api/) | Hợp đồng API — nguồn sự thật cho endpoint, ví dụ và mã lỗi. |
-| [`client/`](client/) | Front end React/Vite kế thừa PA#3; `client/dist/` build lại ở cuối PA#4. |
+| [`client/`](client/) | Front end React/Vite kế thừa PA#3; `client/dist/` không nằm trong git; zip nộp có bản build của đúng commit nộp. |
 | [`BACKEND.md`](BACKEND.md) | Hồ sơ nộp PA#4: nhóm, cách chạy, tài khoản demo, dữ liệu, quy tắc R1–R9 và S1–S5, upload, đăng nhập, thanh toán, quyết định, phần chưa làm. |
 | [`SELF_ASSESSMENT_REPORT.md`](SELF_ASSESSMENT_REPORT.md) | Tự đánh giá PA#5. Bản PA#4: [`docs/pa4/SELF_ASSESSMENT_REPORT.md`](docs/pa4/SELF_ASSESSMENT_REPORT.md). |
 | [`HARNESS.md`](HARNESS.md), [`checks/`](checks/) | Hồ sơ harness PA#5: gate, cách chạy, lịch sử rules file, sự cố, human gates; output gate và ảnh CI. |
