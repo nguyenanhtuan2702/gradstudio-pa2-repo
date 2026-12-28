@@ -1343,3 +1343,13 @@ Mỗi tác vụ giao trợ lý là một mục: **Tool**, **Request**, **Changed
 - **Checked:** kết quả từng lệnh gate nằm trong `checks/gates-final.txt`.
 - **Giới hạn:** push, dời tag và tạo zip làm sau commit đó nên kết quả không nằm trong mục này.
 - **Rejected:** không có.
+
+### 2026-12-28 — Sửa tài liệu không khớp với code, đóng gói lại lần hai — Tuấn
+
+- **Tool:** Claude Code (desktop), Claude Opus 5.6; Docker `node:22-slim` và `postgres:17`.
+- **Request:** Prompt 20 trong `docs/pa5/brief.md`.
+- **Lỗi:** `BACKEND.md` §10 ghi tiền cọc nhận sau khi lịch bị chiếm được hoàn ngoài hệ thống. Code (`changeBooking` trong `server/src/bookings/service.js`), quyết định PO B1.8 và test `R7 received deposit awaiting reschedule becomes booked without another payment` đều giữ tiền, chờ Admin đổi giờ. Lần soát zip sáng 28/12 của trợ lý không thấy lỗi này; đến khi so với slide PA#6 mới thấy.
+- **Changed:** `d48e749` `BACKEND.md` §10 và cùng câu đó ở `docs/pa4/fragments/phuc.md`; `bcdb731` `docs/pa4/HUONG-DAN-CHAY.md` bỏ ghi chú 13/12 "nút cọc còn chờ Phúc sửa"; `27612cf` `README.md` ghi đúng về `client/dist/`. `checks/gates-final.txt` cập nhật ở commit ngay sau mục này, cũng là commit gắn lại tag `final` (tag cũ ở `90395da`). Không đổi code, test, contract hay gate.
+- **Checked:** mọi đường dẫn file và mã commit nhắc trong các tài liệu đang dùng đều tồn tại; kết quả từng lệnh gate nằm trong `checks/gates-final.txt`.
+- **Giới hạn:** push, dời tag và tạo zip làm sau commit đó nên kết quả không nằm trong mục này.
+- **Rejected:** không nhận đề xuất của trợ lý để `BACKEND.md` sai đến sau khi nộp PA#5. Không sửa hồ sơ PA#2, PA#3 và các mục nhật ký cũ.

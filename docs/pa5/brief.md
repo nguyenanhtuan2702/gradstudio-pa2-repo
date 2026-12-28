@@ -393,3 +393,17 @@ Yêu cầu nguyên văn (theo thứ tự):
 > 1. Chạy lại gate và cập nhật checks/gates-final.txt.
 > 2. Push và dời tag `final`. Tag này đã có trên GitHub nên phải ghi đè tag cũ.
 > 3. Tạo zip mới. nhớ làm đủ lun nhen
+
+---
+
+## Prompt 20 — Tuấn — Sửa các tài liệu không khớp với code, đóng gói lại (28/12/2026)
+
+**Công cụ:** Claude Code (desktop), Claude Opus 5.6.
+
+Bối cảnh: khi soát hồ sơ PA#6, trợ lý báo `BACKEND.md` §10 ghi sai về tiền cọc khi mất chỗ nhưng chưa sửa. Yêu cầu nguyên văn (`[…]` là chỗ lược chữ không liên quan):
+
+> […] sao không sửa từ trc mọi tài liệu phải khớp chứ
+
+Sau khi trợ lý nêu bốn bước đóng gói lại (commit, chạy đủ 8 gate, push và ghi đè tag `final`, tạo zip mới):
+
+> oke làm tiếp đi
